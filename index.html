@@ -62,7 +62,7 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            display: flex; height: 100vh;
+            display: flex; height: 100vh; height: 100dvh;
             font-family: 'Plus Jakarta Sans', sans-serif;
             background: var(--bg); color: var(--text);
             overflow: hidden;
@@ -122,7 +122,7 @@
         @keyframes spin { to { transform: rotate(360deg); } }
 
         /* HUB */
-        #hub-screen { display: none; height: 100vh; overflow: hidden; }
+        #hub-screen { display: none; height: 100vh; height: 100dvh; overflow: hidden; }
         #hub-screen.visible { display: flex; }
 
         nav {
@@ -676,7 +676,7 @@
 
         /* ── PC : plein écran ── */
         html, body { width: 100%; height: 100%; overflow: hidden; }
-        #hub-screen { width: 100vw; height: 100vh; }
+        #hub-screen { width: 100vw; height: 100vh; height: 100dvh; }
 
         /* ── SIDEBAR TOGGLE ── */
         nav { transition: width .3s cubic-bezier(.4,0,.2,1), opacity .3s; }
@@ -1074,6 +1074,28 @@
             background: var(--bg3); border-radius: 10px; border: 1px solid var(--border);
         }
 
+
+        /* ── VOLET SOMMAIRE (survol d'une matière) ── */
+        #chap-flyout {
+            position: fixed; z-index: 9000; width: 340px; max-height: calc(100vh - 32px);
+            display: none; flex-direction: column;
+            background: var(--bg2); border: 1px solid rgba(168,85,247,.35);
+            border-radius: 14px; padding: 14px 8px 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.45);
+        }
+        #chap-flyout.open { display: flex; }
+        #chap-flyout .cf-head { padding: 0 10px 10px; }
+        #chap-flyout .cf-kicker { font-size: .58rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+        #chap-flyout .cf-title { font-size: .95rem; font-weight: 700; color: var(--white); margin-top: 2px; }
+        #chap-flyout .cf-list { overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 2px; }
+        #chap-flyout .cf-item {
+            display: block; width: 100%; text-align: left; border: 0; background: transparent;
+            color: var(--text); font: inherit; font-size: .8rem; font-weight: 500;
+            padding: 10px 12px; border-radius: 9px; cursor: pointer; min-height: 40px;
+        }
+        #chap-flyout .cf-item:hover, #chap-flyout .cf-item:focus-visible { background: var(--bg3); color: var(--white); outline: none; }
+        #chap-flyout .cf-empty { padding: 10px 12px; font-size: .78rem; color: var(--muted); }
+        @media (hover: none), (max-width: 768px) { #chap-flyout { display: none !important; } }
         </style>
 </head>
 <body>
@@ -1143,7 +1165,7 @@
             </div>
             <div class="sem-items" id="sem-s1">
                 <li class="menu-item" onclick="loadPage('FIS1.html',this,'Finance')"><div class="item-icon">💰</div><span class="item-label">Finance</span><button class="notes-toggle-btn" id="ntb-m1" onclick="openNotes(event,'Finance')" title="Mes notes">📝</button></li>
-                <li class="menu-item" onclick="loadPage('MANASIS1.html',this,'Management SI')"><div class="item-icon">💻</div><span class="item-label">Management SI</span><button class="notes-toggle-btn" id="ntb-m1" onclick="openNotes(event,'Management SI')" title="Mes notes">📝</button></li>
+                <li class="menu-item" onclick="loadPage('MANASIS1.html',this,'Management des SI')"><div class="item-icon">💻</div><span class="item-label">Management des SI</span><button class="notes-toggle-btn" id="ntb-m2" onclick="openNotes(event,'Management des SI')" title="Mes notes">📝</button></li>
                 <li class="menu-item" onclick="loadPage('CGS1.html',this,'Contrôle de gestion')"><div class="item-icon">📊</div><span class="item-label">Contrôle de gestion</span><button class="notes-toggle-btn" id="ntb-m3" onclick="openNotes(event,'Contrôle de gestion')" title="Mes notes">📝</button></li>
                 <li class="menu-item" onclick="loadPage('ANGS1.html',this,'Anglais des affaires')"><div class="item-icon"><span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;overflow:hidden;flex-shrink:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="22" height="22"><clipPath id="a"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="b"><path d="M30 15h30v15zv15H0zM0 0h30z"/></clipPath><g clip-path="url(#a)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#b)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></span></div><span class="item-label">Anglais des affaires</span><button class="notes-toggle-btn" id="ntb-m4" onclick="openNotes(event,'Anglais des affaires')" title="Mes notes">📝</button></li>
             </div>
@@ -1268,9 +1290,9 @@
                     <div class="welcome-card-label">Contrôle de Gestion</div>
                     <div class="welcome-card-sub">Fiches & exercices</div>
                 </div>
-                <div class="welcome-card" onclick="loadPage('MANASIS1.html',null,'Management SI')">
+                <div class="welcome-card" onclick="loadPage('MANASIS1.html',null,'Management des SI')">
                     <div class="welcome-card-icon">💻</div>
-                    <div class="welcome-card-label">Management</div>
+                    <div class="welcome-card-label">Management des SI</div>
                     <div class="welcome-card-sub">Fiches & exercices</div>
                 </div>
                 <div class="welcome-card" onclick="loadPage('ANGS1.html',null,'Anglais des affaires')">
@@ -2211,6 +2233,10 @@ function loadPage(fileName,el,label){
             const theme = localStorage.getItem(THEME_KEY) || 'dark';
             frame.contentWindow.postMessage({ type: 'theme', theme }, '*');
         } catch(e) {}
+        if (pendingScroll && pendingScroll.file === fileName) {
+            const id = pendingScroll.id; pendingScroll = null;
+            setTimeout(() => scrollFicheTo(id), 500);
+        }
     };
     frame.src=fileName;
 }
@@ -2425,7 +2451,7 @@ function renderFichesChart(sessions) {
         'FIS1.html': '💰 Finance S1',
         'CGS1.html': '📊 Contrôle de gestion S1',
         'ANGS1.html': '🇬🇧 Anglais S1',
-        'MANASIS1.html': '💻 Management SI S1',
+        'MANASIS1.html': '💻 Management des SI S1',
     };
 
     const fichesMap = {};
@@ -2870,6 +2896,109 @@ function checkPrenom() {
         setTimeout(() => document.getElementById('prenom-input').focus(), 300);
     }
 }
+
+// ── VOLET SOMMAIRE : chapitres lus dans chaque fiche, affichés au survol ──
+const CHAP_FILES = {
+    'FIS1.html': 'Finance',
+    'MANASIS1.html': 'Management des SI',
+    'CGS1.html': 'Contrôle de gestion',
+    'ANGS1.html': 'Anglais des affaires'
+};
+const CHAP_CACHE_KEY = 'hub_chapters_cache';
+let chapData = {};
+let pendingScroll = null;
+let chapHideTimer = null;
+try { chapData = JSON.parse(localStorage.getItem(CHAP_CACHE_KEY) || '{}'); } catch(e) { chapData = {}; }
+
+async function loadChaptersFor(file) {
+    try {
+        const res = await fetch(file, { cache: 'no-cache' });
+        if (!res.ok) return;
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        const list = [...doc.querySelectorAll('.chnav-btn[data-target]')].map(b => ({
+            id: b.getAttribute('data-target'),
+            label: b.textContent.replace(/\s+/g, ' ').trim()
+        })).filter(c => c.id && c.label);
+        if (list.length) {
+            chapData[file] = list;
+            try { localStorage.setItem(CHAP_CACHE_KEY, JSON.stringify(chapData)); } catch(e) {}
+        }
+    } catch(e) {}
+}
+function loadAllChapters() { Object.keys(CHAP_FILES).forEach(loadChaptersFor); }
+
+function scrollFicheTo(id) {
+    const frame = document.getElementById('content-frame');
+    try {
+        const doc = frame.contentDocument;
+        const btn = doc && doc.querySelector('[data-target="' + id + '"]');
+        if (btn) { btn.click(); return; }
+        const el = doc && doc.getElementById(id);
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    } catch(e) {}
+    try { frame.contentWindow.postMessage({ type: 'scroll-to', id }, '*'); } catch(e) {}
+}
+
+function goToChapter(file, id) {
+    hideChapFlyout(true);
+    const item = [...document.querySelectorAll('.menu-item')].find(i => (i.getAttribute('onclick') || '').includes("'" + file + "'"));
+    if (currentFile === file) { scrollFicheTo(id); return; }
+    pendingScroll = { file, id };
+    loadPage(file, item, CHAP_FILES[file]);
+}
+
+function showChapFlyout(item, file) {
+    if (window.matchMedia('(hover: none)').matches || window.innerWidth <= 768) return;
+    clearTimeout(chapHideTimer);
+    const fly = document.getElementById('chap-flyout');
+    const list = chapData[file] || [];
+    fly.innerHTML = '';
+    const head = document.createElement('div'); head.className = 'cf-head';
+    const k = document.createElement('div'); k.className = 'cf-kicker'; k.textContent = 'Sommaire de la fiche';
+    const t = document.createElement('div'); t.className = 'cf-title'; t.textContent = CHAP_FILES[file];
+    head.appendChild(k); head.appendChild(t); fly.appendChild(head);
+    const box = document.createElement('div'); box.className = 'cf-list';
+    if (!list.length) {
+        const e = document.createElement('div'); e.className = 'cf-empty'; e.textContent = 'Sommaire indisponible pour le moment.';
+        box.appendChild(e);
+    } else {
+        list.forEach(c => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'cf-item'; b.setAttribute('role', 'menuitem');
+            b.textContent = c.label;
+            b.addEventListener('click', () => goToChapter(file, c.id));
+            box.appendChild(b);
+        });
+    }
+    fly.appendChild(box);
+    const r = item.getBoundingClientRect();
+    fly.classList.add('open');
+    const h = fly.offsetHeight;
+    const top = Math.max(16, Math.min(r.top, window.innerHeight - h - 16));
+    fly.style.left = (r.right + 6) + 'px';
+    fly.style.top = top + 'px';
+}
+function hideChapFlyout(now) {
+    clearTimeout(chapHideTimer);
+    const fly = document.getElementById('chap-flyout');
+    if (now) { fly.classList.remove('open'); return; }
+    chapHideTimer = setTimeout(() => fly.classList.remove('open'), 220);
+}
+function initChapFlyout() {
+    document.querySelectorAll('.menu-item').forEach(item => {
+        const oc = item.getAttribute('onclick') || '';
+        const file = Object.keys(CHAP_FILES).find(f => oc.includes("'" + f + "'"));
+        if (!file) return;
+        item.addEventListener('mouseenter', () => showChapFlyout(item, file));
+        item.addEventListener('mouseleave', () => hideChapFlyout(false));
+    });
+    const fly = document.getElementById('chap-flyout');
+    fly.addEventListener('mouseenter', () => clearTimeout(chapHideTimer));
+    fly.addEventListener('mouseleave', () => hideChapFlyout(false));
+    loadAllChapters();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChapFlyout);
+else initChapFlyout();
 </script>
 
 <!-- ── ONBOARDING ── -->
@@ -3004,5 +3133,7 @@ function checkPrenom() {
     </div>
 </div>
 
+
+    <div id="chap-flyout" role="menu" aria-label="Sommaire de la fiche"></div>
 </body>
 </html>
