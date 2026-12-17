@@ -1094,6 +1094,15 @@
             padding: 10px 12px; border-radius: 9px; cursor: pointer; min-height: 40px;
         }
         #chap-flyout .cf-item:hover, #chap-flyout .cf-item:focus-visible { background: var(--bg3); color: var(--white); outline: none; }
+        #chap-flyout .cf-item { display: flex; align-items: center; gap: 10px; }
+        #chap-flyout .cf-label { flex: 1; min-width: 0; }
+        #chap-flyout .cf-freq { flex: 0 0 auto; font-size: .68rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; border: 1px solid transparent; }
+        #chap-flyout .cf-freq.full { background: rgba(168,85,247,.2); color: #c4a1ff; border-color: rgba(168,85,247,.5); }
+        #chap-flyout .cf-freq.mid  { background: rgba(255,209,102,.15); color: #e0a93a; border-color: rgba(255,209,102,.4); }
+        #chap-flyout .cf-freq.low  { background: var(--bg3); color: var(--muted); border-color: var(--border); }
+        body.light-theme #chap-flyout .cf-freq.full { color: #7a2fd0; }
+        body.light-theme #chap-flyout .cf-freq.mid { color: #8a5a00; }
+        #chap-flyout .cf-legend { padding: 8px 12px 4px; font-size: .66rem; color: var(--muted); }
         #chap-flyout .cf-empty { padding: 10px 12px; font-size: .78rem; color: var(--muted); }
         @media (hover: none), (max-width: 768px) { #chap-flyout { display: none !important; } }
         </style>
@@ -2904,7 +2913,7 @@ const CHAP_FILES = {
     'CGS1.html': 'Contrôle de gestion',
     'ANGS1.html': 'Anglais des affaires'
 };
-const CHAP_CACHE_KEY = 'hub_chapters_cache';
+const CHAP_CACHE_KEY = 'hub_chapters_cache_v2';
 let chapData = {};
 let pendingScroll = null;
 let chapHideTimer = null;
@@ -2915,10 +2924,17 @@ async function loadChaptersFor(file) {
         const res = await fetch(file, { cache: 'no-cache' });
         if (!res.ok) return;
         const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-        const list = [...doc.querySelectorAll('.chnav-btn[data-target]')].map(b => ({
-            id: b.getAttribute('data-target'),
-            label: b.textContent.replace(/\s+/g, ' ').trim()
-        })).filter(c => c.id && c.label);
+        const list = [...doc.querySelectorAll('.chnav-btn[data-target]')].map(b => {
+            const id = b.getAttribute('data-target');
+            const sec = doc.getElementById(id);
+            let freq = null;
+            const bar = sec && sec.querySelector('.freqbar');
+            if (bar) {
+                const yrs = [...bar.querySelectorAll('.yr')].map(y => ({ y: y.textContent.trim(), hit: y.classList.contains('hit') }));
+                if (yrs.length) freq = { hit: yrs.filter(y => y.hit).length, total: yrs.length, years: yrs };
+            }
+            return { id, label: b.textContent.replace(/\s+/g, ' ').trim(), freq };
+        }).filter(c => c.id && c.label);
         if (list.length) {
             chapData[file] = list;
             try { localStorage.setItem(CHAP_CACHE_KEY, JSON.stringify(chapData)); } catch(e) {}
@@ -2965,12 +2981,28 @@ function showChapFlyout(item, file) {
         list.forEach(c => {
             const b = document.createElement('button');
             b.type = 'button'; b.className = 'cf-item'; b.setAttribute('role', 'menuitem');
-            b.textContent = c.label;
+            const lab = document.createElement('span'); lab.className = 'cf-label'; lab.textContent = c.label;
+            b.appendChild(lab);
+            if (c.freq) {
+                const f = document.createElement('span');
+                const ratio = c.freq.hit / c.freq.total;
+                f.className = 'cf-freq' + (ratio >= 1 ? ' full' : ratio >= 0.5 ? ' mid' : ' low');
+                f.textContent = c.freq.hit + '/' + c.freq.total;
+                const hits = c.freq.years.filter(y => y.hit).map(y => y.y).join(', ');
+                f.title = 'Tombé ' + c.freq.hit + ' année' + (c.freq.hit > 1 ? 's' : '') + ' sur ' + c.freq.total + (hits ? ' : ' + hits : '');
+                f.setAttribute('aria-label', f.title);
+                b.appendChild(f);
+            }
             b.addEventListener('click', () => goToChapter(file, c.id));
             box.appendChild(b);
         });
     }
     fly.appendChild(box);
+    if (list.some(c => c.freq)) {
+        const lg = document.createElement('div'); lg.className = 'cf-legend';
+        lg.textContent = 'Pastille : nombre d’années où le chapitre est tombé aux annales.';
+        fly.appendChild(lg);
+    }
     const r = item.getBoundingClientRect();
     fly.classList.add('open');
     const h = fly.offsetHeight;
