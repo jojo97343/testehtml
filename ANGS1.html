@@ -116,6 +116,9 @@ table.mini th,table.mini td{border:1px solid var(--border);padding:7px 10px;text
 table.mini th{background:var(--panel2);color:var(--text-faint);font-weight:700;font-size:12px;text-transform:uppercase;white-space:nowrap;}
 table.mini td{color:var(--text-dim);}
 table.mini td:first-child{white-space:nowrap;font-weight:600;color:var(--text);}
+table.mini.deli-table td:first-child{white-space:normal;}
+table.mini.deli-wide{min-width:620px;}
+.deli-link{color:var(--violet-soft);font-weight:600;text-decoration:underline;cursor:pointer;}
 
 .recap{margin-top:14px;}
 .recap summary{cursor:pointer;font-size:12.5px;color:var(--text-faint);font-weight:700;list-style:none;user-select:none;}
@@ -203,6 +206,7 @@ table.mini td:first-child{white-space:nowrap;font-weight:600;color:var(--text);}
       <button class="chnav-btn" data-target="ch8">8 · Banque passe-partout</button>
       <button class="chnav-btn" data-target="ch9">9 · Lexique complet</button>
       <button class="chnav-btn" data-target="potentiel">🎯 Pièges classiques</button>
+      <button class="chnav-btn" data-target="deli">Devoirs DELI</button>
       <button class="chnav-btn" data-target="finalquiz">Quiz final</button>
     </div>
     <button class="chnav-arrow" id="chnavRight" aria-label="Défiler à droite">›</button>
@@ -1165,6 +1169,243 @@ table.mini td:first-child{white-space:nowrap;font-weight:600;color:var(--text);}
   </div>
 </section>
 
+<!-- ================= DEVOIRS DELI ================= -->
+<section class="chapter" id="deli">
+  <div class="eyebrow-row"><span class="tag hot">Lié aux devoirs DELI</span></div>
+  <p class="partie-label">Devoirs 1 et 2 · 2026/2027</p>
+  <div class="chapter-head"><span class="chapter-num">DELI</span><h2>Devoirs DELI</h2></div>
+  <p class="chapter-sub">Les deux corrigés sont regroupés par type de question. Devoir 1 : la Fed et les taux d'intérêt (New York Times). Devoir 2 : PwC, le recrutement et l'IA (Financial Times).</p>
+
+  <div class="freqbar"><span class="flabel">Devoirs DELI</span><div class="years"><span class="yr hit">Devoir 1</span><span class="yr hit">Devoir 2</span></div><span style="color:var(--text-faint);font-size:13px;">Même format dans les deux : 4 questions, 20 points, de 4 à 6 points par question.</span></div>
+
+  <div class="notions">
+
+    <div class="card">
+      <div class="card-head"><h3>1 · Ce qui est tombé</h3><span class="tag hot">🔥 5 thèmes sur 7 tombés 2 fois</span></div>
+      <p>Chaque ligne est un type de question. Le repère « tombé 2 fois » veut dire qu'il est dans les deux devoirs. Le lien mène au chapitre du cours.</p>
+      <div class="table-scroll"><table class="mini deli-table deli-wide">
+        <tr><th>Type de question</th><th>Où</th><th>Repère</th><th>Cours</th></tr>
+        <tr><td>Présenter le texte et dire le ton</td><td>D1 Q1 · D2 Q1</td><td><span class="tag hot">tombé 2 fois</span></td><td><a class="deli-link" href="#ch7">ch. 7</a> · <a class="deli-link" href="#ch4">ch. 4</a></td></tr>
+        <tr><td>Reformuler une idée du texte</td><td>D1 Q2 · D2 Q2</td><td><span class="tag hot">tombé 2 fois</span></td><td><a class="deli-link" href="#ch6">ch. 6</a> · <a class="deli-link" href="#ch7">ch. 7</a></td></tr>
+        <tr><td>Citer le texte puis reformuler</td><td>D1 Q1 · D2 Q3, Q4</td><td><span class="tag hot">tombé 2 fois</span></td><td><a class="deli-link" href="#ch5">ch. 5</a> · <a class="deli-link" href="#ch6">ch. 6</a></td></tr>
+        <tr><td>Ajouter un exemple ou ses connaissances</td><td>D1 Q2, Q4 · D2 Q4</td><td><span class="tag hot">tombé 2 fois</span></td><td><a class="deli-link" href="#ch6">ch. 6</a></td></tr>
+        <tr><td>Expliquer une cause, un lien ou un problème</td><td>D1 Q3, Q4 · D2 Q2</td><td><span class="tag hot">tombé 2 fois</span></td><td><a class="deli-link" href="#ch8">ch. 8</a> · <a class="deli-link" href="#ch5">ch. 5</a></td></tr>
+        <tr><td>Comparer deux façons de faire</td><td>D2 Q3</td><td><span class="tag watch">devoir 2 seulement</span></td><td><a class="deli-link" href="#ch8">ch. 8</a></td></tr>
+        <tr><td>Dire si une stratégie marche</td><td>D2 Q4</td><td><span class="tag watch">devoir 2 seulement</span></td><td><a class="deli-link" href="#ch8">ch. 8</a></td></tr>
+      </table></div>
+      <p>Le sujet change (banque centrale, puis IA et recrutement). Les types de question reviennent. Apprends les méthodes plus que le sujet.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>2 · Barème et ce qui est attendu</h3><span class="tag hot">🔥 4 questions par devoir</span></div>
+      <p>Le corrigé ne donne pas le détail des points par critère. Il donne les points de la question et le nombre de lignes.</p>
+      <div class="table-scroll"><table class="mini deli-table deli-wide">
+        <tr><th>Question</th><th>Points</th><th>Lignes</th><th>Ce que le corrigé attend</th></tr>
+        <tr><td>D1 Q1</td><td>4</td><td>6-10</td><td>Le sujet et les arguments du journaliste. Le ton (neutre et descriptif), justifié avec un mot ou une citation.</td></tr>
+        <tr><td>D1 Q2</td><td>5</td><td>8-12</td><td>Pourquoi on baisse les taux (économie lente, plus d'emprunts et d'investissement, plus d'emplois, risque d'inflation) et pourquoi on les monte (l'économie se stabilise et l'inflation monte). Un exemple historique pour chaque cas : le Covid et la crise de 2008 pour la baisse, l'après-Covid pour la hausse.</td></tr>
+        <tr><td>D1 Q3</td><td>5</td><td>8-12</td><td>Les événements hors de la Fed : les attaques de Trump, la tentative de renvoyer Lisa D Cook, l'enquête pénale, le shutdown de 2025 qui peut fausser les données. Pourquoi c'est grave : la Fed doit rester neutre.</td></tr>
+        <tr><td>D1 Q4</td><td>6</td><td>10-14</td><td>Le lien entre taux, valeur du dollar et déficit commercial, expliqué étape par étape. Un exemple historique.</td></tr>
+        <tr><td>D2 Q1</td><td>4</td><td>5-7</td><td>L'idée principale (PwC garde les compétences humaines malgré l'IA) et le ton (neutre et informatif), justifié.</td></tr>
+        <tr><td>D2 Q2</td><td>5</td><td>6-8</td><td>Les pressions qui rendent la formation en interne difficile : moins d'embauches, la fin du modèle en pyramide, la pression financière. Réponse selon le contexte, avec tes mots.</td></tr>
+        <tr><td>D2 Q3</td><td>6</td><td>8-10</td><td>Les différences avec les concurrents, avec des citations puis ta reformulation : pas de tests avec IA, accent sur le caractère, travail de base pas laissé à l'IA, soft skills.</td></tr>
+        <tr><td>D2 Q4</td><td>5</td><td>8-10</td><td>Les stratégies de PwC (citation puis reformulation). Puis d'autres stratégies avec tes connaissances, et leur efficacité.</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>3 · Structures de phrases utiles</h3><span class="tag hot">🔥 Prises dans les corrigés</span></div>
+      <p>Les phrases viennent des deux corrigés. Remplace ce qui est entre crochets.</p>
+
+      <p><strong>Présenter le texte et le ton</strong></p>
+      <ul class="detail-list">
+        <li>"This article from [journal] by [author], dated [date], discusses [topic]." : première phrase du devoir 1.</li>
+        <li>"In this article from [journal], the journalist explores how [topic]." : première phrase du devoir 2.</li>
+        <li>"The tone of the article is neutral and descriptive: the situation is presented without comment." : le ton, justifié tout de suite.</li>
+        <li>"The writer gives a balanced account and does not take sides." : autre façon de justifier un ton neutre.</li>
+        <li>"Several experts are quoted throughout the piece." : la preuve du ton.</li>
+        <li>"Despite the neutrality of the piece, the reader may wonder to what extent [X] will be true in the future." : phrase de fin du devoir 2.</li>
+      </ul>
+
+      <p><strong>Expliquer une idée, une cause, une conséquence</strong></p>
+      <ul class="detail-list">
+        <li>"Typically, [actor] lowers/raises [X] when [condition]."</li>
+        <li>"A lower rate encourages [A], which in turn increases [B]."</li>
+        <li>"The downside is [X]."</li>
+        <li>"[Event] is a prime example of [X]."</li>
+        <li>"On the other hand, [actor] increases [X] once [condition]."</li>
+        <li>"First of all, [X] occurs when [Y]."</li>
+        <li>"If [A] is high, it is expensive for [B] to [C], and [D] decreases."</li>
+        <li>"The flip side is that [X]."</li>
+        <li>"These events are worrisome because [reason]."</li>
+        <li>"It is clear from the article that [X]."</li>
+        <li>"[X] will therefore be difficult to justify in a context of [Y]."</li>
+      </ul>
+
+      <p><strong>Comparer</strong></p>
+      <ul class="detail-list">
+        <li>"One key difference is [X]."</li>
+        <li>"This makes it clear that [firm] is taking a different path from [competitor]."</li>
+        <li>"While other firms [A], [firm] wants [B]."</li>
+        <li>"[Firm] is putting a greater emphasis on [X] as opposed to [Y]."</li>
+        <li>"[X] is another key point here."</li>
+      </ul>
+
+      <p><strong>Citer puis reformuler</strong></p>
+      <ul class="detail-list">
+        <li>"[Name] remarks: “[short quote]”."</li>
+        <li>"[Firm] wants to raise the bar, in [Name]'s words." : la citation dans la phrase.</li>
+        <li>"According to [Name]: “[short quote]”, showing that [your words]."</li>
+        <li>"This makes it clear that [your words]."</li>
+      </ul>
+
+      <p><strong>Ajouter ses connaissances, juger, conclure</strong></p>
+      <ul class="detail-list">
+        <li>"Examples of other strategies (own knowledge):" : titre avant une liste à puces.</li>
+        <li>"This can be fruitful but the costs are high."</li>
+        <li>"This can increase margins in the short term but introduces a risk of [X]."</li>
+        <li>"The strategy here is to [X]."</li>
+        <li>"Only the future will tell how successful this strategy can be."</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>4 · Vocabulaire utile : la Fed et les taux (devoir 1)</h3><span class="tag watch">⚡ Mots du corrigé 1</span></div>
+      <div class="table-scroll"><table class="mini deli-table">
+        <tr><th>Terme</th><th>Sens</th></tr>
+        <tr><td>central bank</td><td>banque centrale</td></tr>
+        <tr><td>the Federal Reserve (the Fed)</td><td>la Réserve fédérale, banque centrale américaine</td></tr>
+        <tr><td>interest rate</td><td>taux d'intérêt</td></tr>
+        <tr><td>to lower / to cut rates</td><td>baisser les taux</td></tr>
+        <tr><td>to raise rates</td><td>monter les taux</td></tr>
+        <tr><td>to maintain rates</td><td>maintenir les taux</td></tr>
+        <tr><td>inflation</td><td>inflation</td></tr>
+        <tr><td>recession</td><td>récession</td></tr>
+        <tr><td>sluggish</td><td>atone, qui avance au ralenti</td></tr>
+        <tr><td>stimulus</td><td>relance</td></tr>
+        <tr><td>to boost the economy</td><td>relancer l'économie</td></tr>
+        <tr><td>borrowing</td><td>emprunt</td></tr>
+        <tr><td>consumer spending</td><td>dépenses des consommateurs</td></tr>
+        <tr><td>to buffer</td><td>amortir (un choc)</td></tr>
+        <tr><td>supply chain disruptions</td><td>perturbations des chaînes d'approvisionnement</td></tr>
+        <tr><td>dissent</td><td>désaccord</td></tr>
+        <tr><td>governor</td><td>gouverneur, membre du conseil de la Fed</td></tr>
+        <tr><td>independence</td><td>indépendance</td></tr>
+        <tr><td>to fire</td><td>renvoyer, révoquer</td></tr>
+        <tr><td>politically neutral</td><td>politiquement neutre</td></tr>
+        <tr><td>downside</td><td>inconvénient</td></tr>
+        <tr><td>steep increase</td><td>forte hausse</td></tr>
+        <tr><td>trade deficit</td><td>déficit commercial</td></tr>
+        <tr><td>exchange rate</td><td>taux de change</td></tr>
+        <tr><td>bonds</td><td>obligations</td></tr>
+        <tr><td>return on investment</td><td>rendement</td></tr>
+        <tr><td>to widen / to narrow</td><td>se creuser / se réduire</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>5 · Vocabulaire utile : IA, recrutement et emploi (devoir 2)</h3><span class="tag watch">⚡ Mots du corrigé 2</span></div>
+      <div class="table-scroll"><table class="mini deli-table">
+        <tr><th>Terme</th><th>Sens</th></tr>
+        <tr><td>graduate recruitment</td><td>recrutement de jeunes diplômés</td></tr>
+        <tr><td>graduate intake</td><td>nombre de diplômés recrutés chaque année</td></tr>
+        <tr><td>vacancies</td><td>postes à pourvoir</td></tr>
+        <tr><td>applications</td><td>candidatures</td></tr>
+        <tr><td>job cuts</td><td>suppressions d'emplois</td></tr>
+        <tr><td>headcount</td><td>effectif</td></tr>
+        <tr><td>trainee</td><td>jeune recrue en formation</td></tr>
+        <tr><td>grunt work</td><td>travail de base, ingrat</td></tr>
+        <tr><td>drudgery</td><td>corvée</td></tr>
+        <tr><td>pyramid model</td><td>modèle en pyramide (beaucoup de juniors, peu de seniors)</td></tr>
+        <tr><td>flattening growth</td><td>croissance qui stagne</td></tr>
+        <tr><td>shareholders</td><td>actionnaires</td></tr>
+        <tr><td>upskilling</td><td>monter en compétences</td></tr>
+        <tr><td>reskilling</td><td>se former à un autre métier</td></tr>
+        <tr><td>soft skills</td><td>qualités humaines (écoute, empathie, souplesse)</td></tr>
+        <tr><td>empathy</td><td>empathie</td></tr>
+        <tr><td>judgement</td><td>jugement</td></tr>
+        <tr><td>to replicate</td><td>reproduire</td></tr>
+        <tr><td>to prompt</td><td>donner des instructions à une IA</td></tr>
+        <tr><td>to raise the bar</td><td>relever le niveau d'exigence</td></tr>
+        <tr><td>offshoring</td><td>délocalisation</td></tr>
+        <tr><td>to build skills internally</td><td>former ses équipes en interne</td></tr>
+        <tr><td>to be borne out</td><td>être confirmé par les faits</td></tr>
+        <tr><td>AI-savvy</td><td>qui s'y connaît en IA</td></tr>
+        <tr><td>employer branding</td><td>marque employeur</td></tr>
+        <tr><td>to take a dim view of</td><td>voir d'un mauvais œil</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>6 · Exemples de réponses courtes (niveau simple)</h3><span class="tag hot">🔥 À adapter</span></div>
+      <p>Des modèles en anglais simple. Ils reprennent les idées des corrigés avec des phrases plus courtes.</p>
+
+      <div class="example"><b>Présenter le texte et le ton (modèle du devoir 2, Q1)</b><br>
+      This article from the Financial Times is about PwC UK and artificial intelligence. More young people apply to PwC (+35%), but there are fewer graduate jobs because of AI. PwC says that human skills, like empathy and judgement, are now more important, because AI cannot copy them. The tone is neutral. The journalist gives facts and does not take sides. For example, the journalist quotes Phillippa O'Connor at length, but also explains what is happening in the whole industry.</div>
+      <p>Ordre à garder : source, sujet, idée principale, ton, preuve du ton.</p>
+
+      <div class="example"><b>Expliquer un lien de cause à conséquence (modèle du devoir 1, Q4)</b><br>
+      Interest rates change the value of the dollar. When rates are high, investors want US bonds, because they get a better return. The dollar becomes stronger. Then US goods are more expensive for other countries, so the US exports less. At the same time, imports are cheaper, so the US imports more. As a result, the trade deficit gets bigger. For example, in the early 1980s, US rates were very high, the dollar was very strong and the trade deficit grew.</div>
+      <p>La chaîne : taux, dollar, exportations et importations, déficit. Quand les taux sont bas, tout va dans l'autre sens. La dernière phrase donne un exemple historique. Il ne vient pas du corrigé.</p>
+
+      <div class="example"><b>Comparer avec une citation (modèle du devoir 2, Q3)</b><br>
+      One key difference is the use of AI in hiring. McKinsey asks candidates to use an AI assistant in some tests, but PwC does not. Phillippa O'Connor says: “We can teach people to prompt.” So PwC wants people who fit its culture, not only people who are good with AI. In other words, PwC puts character before AI skills.</div>
+      <p>Une différence claire, une courte citation, puis tes mots.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>7 · Méthode de réponse</h3><span class="tag hot">🔥 Dans l'ordre du corrigé</span></div>
+
+      <p><strong>Question « présente le texte »</strong> (D1 Q1, D2 Q1)</p>
+      <ul class="detail-list">
+        <li>1. Une phrase avec le journal, l'auteur, la date et le sujet.</li>
+        <li>2. Deux ou trois idées du journaliste, avec tes mots.</li>
+        <li>3. Le ton en un mot : neutral, critical...</li>
+        <li>4. La preuve : un mot ou une courte citation du texte.</li>
+      </ul>
+
+      <p><strong>Question « explique » ou « pourquoi »</strong> (D1 Q2, Q3, Q4 · D2 Q2)</p>
+      <ul class="detail-list">
+        <li>1. Reformule l'idée du texte.</li>
+        <li>2. Explique le lien : la cause, puis la conséquence.</li>
+        <li>3. Ajoute un exemple ou une connaissance si la question le demande.</li>
+        <li>4. Finis par la conséquence ou par le problème.</li>
+      </ul>
+
+      <p><strong>Question « cite puis reformule »</strong> (D2 Q3, Q4)</p>
+      <ul class="detail-list">
+        <li>1. Une courte citation entre guillemets.</li>
+        <li>2. « This makes it clear that... » puis ton explication.</li>
+        <li>3. Recommence pour chaque point.</li>
+      </ul>
+
+      <p><strong>Question « tes connaissances et ton avis »</strong> (D2 Q4)</p>
+      <ul class="detail-list">
+        <li>1. D'abord les idées du texte, citées puis reformulées.</li>
+        <li>2. Une liste « own knowledge » avec 2 à 4 exemples.</li>
+        <li>3. Pour chaque exemple : ce que ça apporte et une limite si tu en vois une.</li>
+        <li>4. Une phrase de fin prudente : « Only the future will tell... ».</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>8 · Pièges</h3><span class="tag watch">⚡ Points perdus</span></div>
+      <ul class="detail-list">
+        <li>Oublier une partie de la question. Le devoir 1 Q2 demande la baisse et la hausse des taux, avec un exemple pour chaque cas. Le devoir 2 Q4 a trois parties : les stratégies du texte, tes connaissances, l'efficacité.</li>
+        <li>Ne pas citer quand la consigne le dit (« quote explicitly », « first quote from the article »). Pour le ton, un mot ou une citation du texte suffit.</li>
+        <li>Mettre la citation sans l'expliquer. Dans le corrigé, il y a toujours tes mots après.</li>
+        <li>Oublier l'exemple historique quand il est demandé (D1 Q2 et Q4).</li>
+        <li>Mélanger le texte et tes connaissances. Le corrigé écrit « (own knowledge) » avant ses exemples.</li>
+        <li>Inverser le sens du lien. Taux hauts : dollar fort, exportations en baisse, déficit plus grand. Taux bas : l'inverse.</li>
+        <li>Ignorer la fourchette de lignes. Les corrigés sont des modèles complets, souvent plus longs que la fourchette demandée. Vise la fourchette de la consigne, pas la longueur du corrigé.</li>
+        <li>Écrire « more ... that » au lieu de « more ... than ». Exemple : a country imports more goods than it exports.</li>
+        <li>Donner ton avis dans un résumé quand le ton est neutre. Le résumé reste factuel.</li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="quizcta"><button class="quizbtn" onclick="openQuiz('deli')">Mini-quiz Devoirs DELI (facultatif) →</button></div>
+</section>
+
 <!-- ================= QUIZ FINAL ================= -->
 <section class="chapter" id="finalquiz">
   <div class="chapter-head"><span class="chapter-num">Bilan</span><h2>Quiz final — grammaire, syntaxe et vocabulaire mélangés</h2></div>
@@ -1249,7 +1490,7 @@ navBtns.forEach(function(btn){
     var offset = chnavEl.offsetHeight + 12;
     var current = chapterSections[0];
     chapterSections.forEach(function(sec){
-      if(sec.getBoundingClientRect().top - offset <= 0) current = sec;
+      if(sec.getBoundingClientRect().top - offset <= 4) current = sec;
     });
     setActiveButton(current.id);
   }
@@ -1467,6 +1708,16 @@ var QUIZ = {
     {q:"Quelle formule introduit le mieux une statistique ?", opts:["'Statistics from [source] indicate that...'","'Someone said that...'","'Numbers are numbers.'"], correct:0, exp:"Citer la source des chiffres ('Statistics from...') donne plus de crédibilité et de précision académique à l'argument."},
     {q:"Quelle formule permet de nuancer une affirmation sans la rendre trop absolue ?", opts:["'This seems to suggest that...'","'This is 100% true in every case.'","'Everyone agrees that...'"], correct:0, exp:"Le hedging ('seems to suggest', 'tends to indicate') évite les généralisations abusives, souvent pénalisées à l'écrit académique."},
     {q:"Quelle formule convient pour présenter un contre-argument en Q4 ?", opts:["'One could argue, however, that...'","'This is obviously wrong.'","'No one thinks that.'"], correct:0, exp:"'One could argue, however, that...' introduit un contre-argument de façon nuancée et académique, adapté au commentaire de citation."}
+  ],
+  deli: [
+    {q:"Dans le devoir 1, quel ton le corrigé donne-t-il à l'article sur la Fed ?", opts:["Neutre et descriptif","Critique envers Trump","Ironique"], correct:0, exp:"Le corrigé écrit « neutral and descriptive » : la situation est présentée sans commentaire et plusieurs experts sont cités."},
+    {q:"Quand la Fed baisse-t-elle ses taux, d'après le corrigé du devoir 1 ?", opts:["Quand l'économie est lente ou en récession","Quand l'inflation monte","Quand le chômage est très bas"], correct:0, exp:"Un taux bas encourage l'emprunt et l'investissement, donc plus d'emplois et de consommation. L'inconvénient est plus d'inflation."},
+    {q:"Quels exemples historiques le corrigé du devoir 1 donne-t-il pour de fortes baisses de taux ?", opts:["Le Covid (2020-2022) et la crise de 2008","Le choc pétrolier de 1973","La crise de 1929"], correct:0, exp:"Le corrigé cite le Covid et la crise financière de 2008, avec des baisses proches de zéro."},
+    {q:"Pourquoi les attaques contre la Fed posent-elles problème (devoir 1, Q3) ?", opts:["La Fed doit rester politiquement neutre, sinon elle perd son indépendance","La Fed perd de l'argent à chaque attaque","Les gouverneurs sont trop nombreux"], correct:0, exp:"La Fed est faite pour ajuster les taux selon l'économie, sans biais politique. Sous pression, elle peut prendre des décisions mauvaises pour l'économie."},
+    {q:"Si le dollar est fort, que devient le déficit commercial américain (devoir 1, Q4) ?", opts:["Il augmente : les exportations coûtent plus cher, les importations moins cher","Il diminue","Il ne change pas"], correct:0, exp:"Dollar fort : les autres pays achètent moins de produits américains et les États-Unis importent plus. Le déficit se creuse."},
+    {q:"Quelle différence entre PwC et McKinsey pour le recrutement (devoir 2, Q3) ?", opts:["McKinsey demande d'utiliser une IA dans certains tests, pas PwC","PwC fait passer tous ses tests avec une IA","McKinsey ne recrute plus de diplômés"], correct:0, exp:"Le corrigé cite le texte : PwC ne suit pas les cabinets comme McKinsey qui demandent aux candidats d'utiliser un assistant IA pour certains tests."},
+    {q:"On te demande « quote explicitly from the text and then rephrase ». Que fais-tu ?", opts:["Une courte citation entre guillemets, puis je l'explique avec mes mots","Je recopie tout le paragraphe","Je reformule sans citer"], correct:0, exp:"Dans le devoir 2, chaque point du corrigé a une courte citation puis une phrase du type « This makes it clear that... » avec les mots de l'auteur du corrigé."},
+    {q:"Quelle stratégie de PwC face à l'IA apparaît dans le corrigé du devoir 2, Q4 ?", opts:["Retirer les tâches de faible valeur et former les juniors au jugement professionnel","Remplacer tous les diplômés par l'IA","Arrêter tout recrutement"], correct:0, exp:"PwC dit « removing lower-value activities » : les diplômés sont poussés vers le jugement, les qualités humaines et le raisonnement éthique."}
   ]
 };
 QUIZ.final = [].concat(
@@ -1479,6 +1730,17 @@ QUIZ.final = [].concat(
   [QUIZ.ch7[0]],
   [QUIZ.ch8[0]]
 );
+
+/* ============ LIENS DEVOIRS DELI ============ */
+document.querySelectorAll('.deli-link').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var id = a.getAttribute('href').slice(1);
+    var btn = document.querySelector('.chnav-btn[data-target="' + id + '"]');
+    if(btn){ btn.click(); }
+    else { var t = document.getElementById(id); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
 
 /* ============ QUIZ ENGINE ============ */
 var currentQuiz = [], currentIndex = 0, currentScore = 0, answered = false, currentQuizTitle = 'Quiz';

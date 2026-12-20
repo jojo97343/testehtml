@@ -238,6 +238,32 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:7px;
 }
 
+/* ---------- DEVOIRS DELI ---------- */
+.deli-badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;
+  padding:8px 16px;border-radius:100px;color:#fff;background:var(--grad);
+  box-shadow:0 6px 20px rgba(139,92,246,.35);
+}
+.deli-sub{font-size:19px;font-weight:600;margin:38px 0 14px;color:var(--text);}
+.deli-link{color:var(--violet-soft);font-weight:700;text-decoration:none;border-bottom:1px solid var(--border);}
+.deli-link:hover{border-bottom-color:var(--violet-soft);}
+table.deli-low th{text-transform:none;}
+ol.deli-steps{margin:8px 0;padding-left:22px;}
+ol.deli-steps li{font-size:14.5px;color:var(--text-dim);line-height:1.6;margin-bottom:5px;}
+.deli-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:center;}
+.deli-svg{width:100%;height:auto;display:block;}
+.deli-svg .s-axis{stroke:var(--text-faint);stroke-width:1.5;}
+.deli-svg .s-grp{fill:rgba(139,92,246,.16);stroke:var(--violet);stroke-width:1.5;}
+.deli-svg text{font-family:'Plus Jakarta Sans',sans-serif;fill:var(--text-dim);}
+.deli-svg .s-lbl{font-size:11px;font-weight:700;fill:var(--text-faint);}
+.deli-svg .s-tick{font-size:10px;fill:var(--text-faint);}
+.deli-svg .s-txt{font-size:11.5px;font-weight:700;fill:var(--text);}
+.deli-svg .s-pos{font-size:11px;font-weight:700;fill:var(--text-faint);}
+.deli-svg .s-who{font-size:12.5px;font-weight:800;fill:var(--cyan);}
+@media(max-width:640px){
+  .deli-grid{grid-template-columns:1fr;}
+}
+
 @media(max-width:640px){
   .badge{min-width:90px;padding:8px 12px;}
   .badge .num{font-size:18px;}
@@ -288,6 +314,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
     <button class="chnav-btn" data-target="ch4">4 · Pilotage &amp; coûts</button>
     <button class="chnav-btn" data-target="potentiel">🎯 À surveiller</button>
     <button class="chnav-btn" data-target="methodo">📐 Méthodologie</button>
+    <button class="chnav-btn" data-target="deli">Devoirs DELI</button>
     <button class="chnav-btn" data-target="finalquiz">Quiz final</button>
   </div>
 </div>
@@ -1014,6 +1041,348 @@ b. Appliquer la grille au cas — l'organisation X se rapproche du type Y ; déc
   </div>
 </section>
 
+<!-- ================= DEVOIRS DELI ================= -->
+<section class="chapter" id="deli">
+  <div class="chapter-head">
+    <span class="chapter-num">DELI</span>
+    <h2>Devoirs DELI</h2>
+  </div>
+  <div style="margin:0 0 14px;"><span class="deli-badge">📝 Lié aux devoirs DELI</span></div>
+  <p class="chapter-sub">Les notions qui sont tombées aux devoirs 1 et 2, expliquées simplement : définition, formule, quand l'utiliser. Pas de corrigé ici. Les thèmes sont regroupés par sujet.</p>
+
+  <div class="freqbar">
+    <span class="flabel">Fréquence aux devoirs</span>
+    <div class="years">
+      <span class="yr hit">Devoir 1</span><span class="yr hit">Devoir 2</span>
+    </div>
+    <span style="color:var(--text-faint);font-size:13px;">Devoir 1 : gouvernance et coûts. Devoir 2 : stratégie, risques et écarts sur chiffre d'affaires.</span>
+  </div>
+
+  <!-- 1. Ce qui est tombé -->
+  <h3 class="deli-sub">1 · Ce qui est tombé</h3>
+  <div class="chrecap-table-wrap">
+    <table class="chrecap-table">
+      <tr><th>Thème</th><th class="yr-col">Devoir 1</th><th class="yr-col">Devoir 2</th><th>Chapitre du cours</th></tr>
+      <tr><td>Système de direction (dissocié)</td><td class="yr-col yes">✓</td><td class="yr-col no">—</td><td><a class="deli-link" href="#ch1" onclick="goToChapter('ch1');return false;">Chapitre 1</a> · 1.5</td></tr>
+      <tr><td>Coalitions interne et externe, configurations</td><td class="yr-col yes">✓</td><td class="yr-col no">—</td><td><a class="deli-link" href="#ch1" onclick="goToChapter('ch1');return false;">Chapitre 1</a> · 1.1 à 1.3</td></tr>
+      <tr><td>Comités spécialisés, comité d'audit</td><td class="yr-col yes">✓</td><td class="yr-col no">—</td><td><a class="deli-link" href="#ch1" onclick="goToChapter('ch1');return false;">Chapitre 1</a> · pas détaillé dans le chapitre</td></tr>
+      <tr><td>Matrice de double matérialité et criticité <span class="tag hot" style="margin-left:6px;">🔥 tombé 2 fois</span></td><td class="yr-col yes">✓</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch1" onclick="goToChapter('ch1');return false;">Chapitre 1</a> · 1.6, notion pas détaillée dans le chapitre</td></tr>
+      <tr><td>DAS et segmentation stratégique</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch2" onclick="goToChapter('ch2');return false;">Chapitre 2</a> · 2.1</td></tr>
+      <tr><td>PESTEL, menaces et opportunités</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch2" onclick="goToChapter('ch2');return false;">Chapitre 2</a> · 2.3</td></tr>
+      <tr><td>5+1 forces de Porter et FCS</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch2" onclick="goToChapter('ch2');return false;">Chapitre 2</a> · 2.4 et 2.6</td></tr>
+      <tr><td>Groupes stratégiques</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch2" onclick="goToChapter('ch2');return false;">Chapitre 2</a> · pas détaillé dans le chapitre</td></tr>
+      <tr><td>Stratégie générique et horloge stratégique</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch3" onclick="goToChapter('ch3');return false;">Chapitre 3</a> · 3.1 et 3.2</td></tr>
+      <tr><td>Diversification</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch3" onclick="goToChapter('ch3');return false;">Chapitre 3</a> · 3.4</td></tr>
+      <tr><td>Centres d'analyse, marges sur coûts directs et complets, profitabilité</td><td class="yr-col yes">✓</td><td class="yr-col no">—</td><td><a class="deli-link" href="#ch4" onclick="goToChapter('ch4');return false;">Chapitre 4</a> · 4.1 et 4.2</td></tr>
+      <tr><td>Écarts sur chiffre d'affaires (prix, volume, composition)</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch4" onclick="goToChapter('ch4');return false;">Chapitre 4</a> · pas détaillé dans le chapitre</td></tr>
+    </table>
+  </div>
+
+  <!-- 2. Notions à connaître -->
+  <h3 class="deli-sub">2 · Notions à connaître</h3>
+  <div class="notions">
+
+    <div class="card">
+      <div class="card-head"><h3>Système de direction</h3><span class="tag watch">Devoir 1</span></div>
+      <p>Dans un système <strong>dissocié</strong>, une personne dirige l'entreprise et une autre préside le conseil qui la contrôle. Dans un système <strong>unifié</strong>, une seule personne fait les deux (le PDG).</p>
+      <ul class="detail-list">
+        <li>Le système dissocié s'inspire du modèle allemand : un directoire qui dirige, un conseil de surveillance qui contrôle.</li>
+        <li>Dans la réponse : nommer le système, puis dire qui dirige et qui contrôle.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Coalitions et configurations</h3><span class="tag watch">Devoir 1</span></div>
+      <p>La <strong>coalition interne</strong> dit qui a le pouvoir dans l'entreprise : personnalisée, bureaucratique, idéologique ou professionnelle. La <strong>coalition externe</strong> dit qui a le pouvoir à l'extérieur, chez les actionnaires ou l'État : dominée, divisée ou passive. Le croisement des deux donne la <strong>configuration</strong> de Mintzberg (instrument, méritocratie, autocratie…).</p>
+      <ul class="detail-list">
+        <li>Quand une question donne deux périodes (avant et après un changement), il faut répondre pour chaque période et pour chaque coalition.</li>
+        <li>Chaque forme se justifie par un fait du texte (culture de service public, capital éclaté, État actionnaire…).</li>
+        <li>Le détail des formes est dans les notions 1.1 à 1.3.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Comités spécialisés et comité d'audit</h3><span class="tag watch">Devoir 1</span></div>
+      <p>Les comités sont formés d'administrateurs. Ils <strong>préparent les décisions</strong> du conseil d'administration. Le <strong>comité d'audit</strong> surveille les rapports financiers, le contrôle interne et l'audit externe. Il garantit que les comptes sont fiables.</p>
+      <ul class="detail-list">
+        <li>Un comité n'a <strong>aucun pouvoir de décision</strong> sur la direction. Son rôle est de conseiller et d'informer le conseil.</li>
+        <li>Autres comités classiques : rémunérations, nominations.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Matrice de double matérialité et criticité</h3><span class="tag watch">Devoir 1</span><span class="tag hot">🔥 tombé 2 fois</span></div>
+      <p>La matrice classe les <strong>enjeux</strong> de l'entreprise (climat, données personnelles, conditions de travail…) sur deux axes. Elle répond aux normes ESRS de la directive CSRD et montre aux parties prenantes ce que l'entreprise juge important.</p>
+      <ul class="detail-list">
+        <li><strong>Double sens</strong> : l'environnement agit sur l'entreprise (matérialité financière), et l'entreprise agit sur son environnement (impact social et environnemental).</li>
+        <li><strong>Double analyse</strong> : une lecture financière, une lecture sociale et environnementale.</li>
+        <li><strong>Les deux axes</strong> : l'importance financière de l'enjeu pour l'entreprise, et son impact sur la société et les parties prenantes.</li>
+        <li><strong>Criticité</strong> : un enjeu est critique s'il est fort sur les deux axes, donc en haut à droite de la matrice. Voir la formule plus bas.</li>
+        <li>Pour expliquer la matrice, prendre un enjeu en exemple (par exemple les émissions de gaz à effet de serre) et dire sur quel axe il pèse.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>DAS et segmentation stratégique</h3><span class="tag watch">Devoir 2</span></div>
+      <p>Un <strong>DAS</strong> (domaine d'activité stratégique) est une activité avec ses propres clients, sa technologie et ses concurrents. On le repère avec la segmentation stratégique, qui regarde l'entreprise (technologie, compétences, coûts partagés, synergies) et le marché (clients, distribution, concurrents).</p>
+      <ul class="detail-list">
+        <li>Trois critères sont retenus en pratique : la <strong>technologie</strong>, les <strong>clients</strong>, la <strong>fonction</strong> remplie par le produit.</li>
+        <li>Deux activités sont des DAS distincts si elles ont <strong>au maximum une</strong> de ces trois dimensions en commun.</li>
+        <li>Des concurrents propres à une activité confirment qu'elle forme un DAS.</li>
+        <li>Dans la réponse : passer les trois critères un par un, conclure, puis lister les DAS.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>PESTEL</h3><span class="tag watch">Devoir 2</span></div>
+      <p>Le PESTEL analyse le <strong>macro-environnement</strong> en six dimensions. On en déduit des <strong>opportunités</strong> (ce qui aide l'entreprise) et des <strong>menaces</strong> (ce qui la gêne), à moyen et long terme.</p>
+      <table class="mini">
+        <tr><th>Lettre</th><th>Dimension</th><th>Questions à se poser</th></tr>
+        <tr><td>P</td><td>Politique</td><td>Régulation, rôle de l'État, stabilité des pays</td></tr>
+        <tr><td>E</td><td>Économique</td><td>Croissance, inflation, pouvoir d'achat, maturité du marché</td></tr>
+        <tr><td>S</td><td>Socio-culturel</td><td>Attentes et habitudes des clients</td></tr>
+        <tr><td>T</td><td>Technologique</td><td>Innovations, vitesse de renouvellement</td></tr>
+        <tr><td>E</td><td>Environnemental</td><td>Empreinte carbone, normes écologiques</td></tr>
+        <tr><td>L</td><td>Légal</td><td>Lois, licences, protection des données, barrières à l'entrée</td></tr>
+      </table>
+      <ul class="detail-list">
+        <li>Une idée par dimension, puis la classer en menace ou en opportunité.</li>
+        <li>Finir par une liste claire. Le devoir demandait au moins deux opportunités et deux menaces.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>5+1 forces de Porter et FCS</h3><span class="tag watch">Devoir 2</span></div>
+      <p>Les forces de Porter mesurent les <strong>rapports de pouvoir</strong> dans un DAS : fournisseurs, clients, nouveaux entrants, produits de substitution, intensité concurrentielle, plus l'<strong>État</strong> (la sixième force). Les <strong>FCS</strong> (facteurs clés de succès) sont ce qu'il faut maîtriser pour contrer les forces les plus fortes.</p>
+      <ul class="detail-list">
+        <li>Le devoir demandait de noter chaque force de 0 à 10 : plus la note est haute, plus la force est puissante.</li>
+        <li>Chaque note se justifie par une phrase.</li>
+        <li>Les FCS se déduisent des forces les plus élevées (innovation, coûts, sécurité, qualité de service…).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Groupes stratégiques</h3><span class="tag watch">Devoir 2</span></div>
+      <p>Un <strong>groupe stratégique</strong> réunit les entreprises d'un DAS qui suivent la même trajectoire stratégique. On choisit deux dimensions, souvent deux FCS (maîtrise des coûts, innovation), et on place les entreprises sur un plan à deux axes. Chaque groupe est dessiné par un cercle.</p>
+      <ul class="detail-list">
+        <li>Choisir deux dimensions et les nommer sur les axes.</li>
+        <li>Placer toutes les entreprises demandées.</li>
+        <li>Nommer chaque groupe et dire ce qui le caractérise.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Stratégie générique et horloge stratégique</h3><span class="tag watch">Devoir 2</span></div>
+      <p>Porter distingue trois <strong>stratégies génériques</strong> : la <strong>différenciation</strong> (offrir mieux), le <strong>volume et coût</strong> (offrir moins cher), la <strong>focalisation</strong> (viser un segment précis). L'<strong>horloge stratégique</strong> de Bowman et Faulkner les affine en croisant le prix et la valeur perçue par le client.</p>
+      <ul class="detail-list">
+        <li>Pour trouver la stratégie d'une entreprise : regarder son prix et sa qualité par rapport à l'offre standard du marché.</li>
+        <li>Haut de gamme, qualité et prix supérieurs : différenciation avec surprix, position 5 de l'horloge.</li>
+        <li>Justifier avec des faits : réseau, fiabilité, image de marque, service client, investissements.</li>
+        <li>Le tableau des positions est dans la notion 3.2.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Diversification</h3><span class="tag watch">Devoir 2</span></div>
+      <p>Une entreprise présente sur <strong>plusieurs DAS</strong> est diversifiée. La question demande aussi de la <strong>qualifier</strong> : on regarde ce que les activités partagent.</p>
+      <ul class="detail-list">
+        <li>Si les activités partagent des compétences, des données, des clients ou une technologie, il y a des <strong>synergies</strong> (commerciales, technologiques).</li>
+        <li>Cela veut dire qu'un ou plusieurs maillons de leurs chaînes de valeur partagent des ressources.</li>
+        <li>Les types (verticale, concentrique, conglomérale) sont dans la notion 3.4.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Charges indirectes, marges et profitabilité</h3><span class="tag watch">Devoir 1</span></div>
+      <p>Les <strong>charges indirectes</strong> ne vont pas directement à un produit. On les répartit par <strong>centre d'analyse</strong> (fabrication, distribution) grâce à une <strong>unité d'œuvre</strong> (la minute de main-d'œuvre, le nombre de produits…). On calcule ensuite la marge sur coûts directs, puis la marge sur coûts complets, puis la profitabilité.</p>
+      <ul class="detail-list">
+        <li>Le tableau de répartition donne, pour chaque centre : le total des charges, l'unité d'œuvre, le nombre d'UO, le coût de l'UO.</li>
+        <li>Si une question dit qu'une charge baisse de 20 %, on la multiplie par 0,8 et on refait le tableau.</li>
+        <li>Après les chiffres, on <strong>commente</strong> : le résultat est-il positif ou négatif, grand ou petit, que faire ensuite (vendre plus, jouer sur les prix…).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Écarts sur chiffre d'affaires</h3><span class="tag watch">Devoir 2</span></div>
+      <p>L'écart sur chiffre d'affaires est la différence entre les ventes <strong>réelles</strong> et les ventes <strong>prévues</strong>. On cherche pourquoi : le prix a changé, ou les quantités ont changé. On sépare donc un <strong>écart sur prix</strong> et un <strong>écart sur volume</strong>. L'écart sur volume se coupe lui-même en <strong>volume global</strong> (on a vendu plus ou moins en tout) et <strong>composition</strong> (on a vendu un autre mélange de produits).</p>
+      <ul class="detail-list">
+        <li>Un écart est <strong>favorable</strong> s'il augmente le chiffre d'affaires, <strong>défavorable</strong> sinon.</li>
+        <li>Le devoir demandait d'abord de remplir un tableau (CA prévu et réel, marge unitaire prévue et réelle).</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- 3. Formules -->
+  <h3 class="deli-sub">3 · Formules</h3>
+  <p class="chapter-sub" style="margin-top:-4px;">Les exemples ci-dessous ont des chiffres simples inventés pour comprendre. Ce ne sont pas ceux des devoirs.</p>
+  <div class="notions">
+
+    <div class="card">
+      <div class="card-head"><h3>Coûts : unité d'œuvre, marges, profitabilité</h3><span class="tag watch">Devoir 1</span></div>
+      <div class="formula">Coût de l'UO = Total des charges du centre ÷ Nombre d'UO
+<small>Sens : ce que coûte « une unité » du centre (une minute, un produit). Quand : pour répartir les charges indirectes entre les produits.</small></div>
+      <div class="formula">Marge sur coûts directs = Ventes − Charges directes
+<small>Charges directes : main-d'œuvre directe et autres charges directes du produit.</small></div>
+      <div class="formula">Marge sur coûts complets (MCC) = Marge sur coûts directs − Charges des centres
+<small>Charges d'un centre pour un produit = Nombre d'UO du produit × Coût de l'UO. On retire fabrication et distribution.</small></div>
+      <div class="formula">Profitabilité = MCC ÷ Ventes
+<small>Sens : le résultat en pourcentage des ventes. Quand : pour comparer des offres de tailles différentes.</small></div>
+      <div class="example"><b>Petit exemple</b> : un atelier coûte 60 000 € pour 3 000 heures de machine. Coût de l'UO = 60 000 ÷ 3 000 = 20 € par heure. Un produit qui utilise 1 000 heures reçoit 1 000 × 20 = 20 000 €. S'il a 100 000 € de ventes et 50 000 € de marge sur coûts directs : MCC = 50 000 − 20 000 = 30 000 €. Profitabilité = 30 000 ÷ 100 000 = 30 %.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Criticité</h3><span class="tag watch">Devoir 2</span><span class="tag hot">🔥 tombé 2 fois</span></div>
+      <div class="formula">Criticité = Impact × Probabilité
+<small>Sens : la gravité d'un risque ou d'un enjeu. Impact : ce que ça coûte si ça arrive. Probabilité : les chances que ça arrive. Quand : pour classer des risques et décider lesquels traiter en premier.</small></div>
+      <div class="example"><b>Petit exemple</b> : une panne a un impact de 5 et une probabilité de 2, donc une criticité de 10. Un départ de salarié clé a un impact de 3 et une probabilité de 3, donc 9. La panne passe en premier. On classe toujours par criticité décroissante.</div>
+      <p>À quoi ça sert : repérer les risques à traiter, orienter le contrôle interne vers les risques prioritaires, mieux décider pour réduire leur probabilité ou leur impact.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Écarts sur chiffre d'affaires</h3><span class="tag watch">Devoir 2</span></div>
+      <div class="formula">Écart sur CA = Vr × Pr − Vp × Pp
+<small>V : volume (quantité vendue). P : prix de vente. r : réel. p : prévu.</small></div>
+      <div class="formula">Écart sur prix = (Pr − Pp) × Vr
+<small>Sens : l'effet du changement de prix, sur les quantités réellement vendues.</small></div>
+      <div class="formula">Écart sur volume = (Vr − Vp) × Pp
+<small>Sens : l'effet du changement de quantités, au prix prévu. Écart sur CA = écart sur prix + écart sur volume.</small></div>
+      <div class="formula">Écart sur volume global = (ΣVr − ΣVp) × Prix moyen prévu
+<small>Prix moyen prévu = CA prévu total ÷ ΣVp. Sens : ce qu'on aurait gagné ou perdu en vendant plus ou moins, avec le même mélange de produits.</small></div>
+      <div class="formula">Écart sur composition = Σ [ (Vr − Vp × ΣVr ÷ ΣVp) × Pp ]
+<small>Vp × ΣVr ÷ ΣVp = ce qu'on aurait vendu du produit si le mélange prévu avait été respecté. Écart sur volume = écart sur volume global + écart sur composition.</small></div>
+      <div class="example"><b>Petit exemple</b> : prévu, 100 produits A à 10 € et 50 produits B à 20 € (CA prévu 2 000 €). Réel, 120 A à 9 € et 40 B à 22 € (CA réel 1 960 €).<br>
+        Écart sur CA = 1 960 − 2 000 = −40 €.<br>
+        Prix : A (9 − 10) × 120 = −120, B (22 − 20) × 40 = +80, total −40 €.<br>
+        Volume : A (120 − 100) × 10 = +200, B (40 − 50) × 20 = −200, total 0 €.<br>
+        Volume global : prix moyen prévu = 2 000 ÷ 150 = 13,33. (160 − 150) × 13,33 = +133,33 €.<br>
+        Composition = 0 − 133,33 = −133,33 €. On a vendu plus en tout, mais davantage du produit le moins cher.<br>
+        Contrôle : −120 + 80 + 133,33 − 133,33 = −40 €.</div>
+    </div>
+
+  </div>
+
+  <!-- 4. Schémas -->
+  <h3 class="deli-sub">4 · Schémas</h3>
+  <p class="chapter-sub" style="margin-top:-4px;">Deux schémas du devoir 2, redessinés sans les réponses. La matrice de double matérialité n'est pas redessinée : elle était dans l'énoncé du devoir 1.</p>
+  <div class="notions">
+
+    <div class="card">
+      <div class="card-head"><h3>Carte des groupes stratégiques</h3><span class="tag watch">Devoir 2</span></div>
+      <div class="deli-grid">
+        <svg class="deli-svg" viewBox="0 0 400 270" role="img" aria-label="Carte des groupes stratégiques : trois groupes placés selon deux dimensions stratégiques">
+          <line class="s-axis" x1="50" y1="230" x2="380" y2="230"/>
+          <line class="s-axis" x1="50" y1="230" x2="50" y2="14"/>
+          <text class="s-lbl" x="215" y="262" text-anchor="middle">Dimension 1 : maîtrise des coûts (0 à 10)</text>
+          <text class="s-lbl" transform="translate(14,122) rotate(-90)" text-anchor="middle">Dimension 2 : innovation et qualité</text>
+          <text class="s-tick" x="50" y="244" text-anchor="middle">0</text>
+          <text class="s-tick" x="380" y="244" text-anchor="end">10</text>
+          <text class="s-tick" x="44" y="232" text-anchor="end">0</text>
+          <text class="s-tick" x="44" y="20" text-anchor="end">10</text>
+          <ellipse class="s-grp" cx="146" cy="66" rx="68" ry="44"/>
+          <text class="s-txt" x="146" y="70" text-anchor="middle">Groupe 1</text>
+          <ellipse class="s-grp" cx="252" cy="98" rx="52" ry="38"/>
+          <text class="s-txt" x="252" y="102" text-anchor="middle">Groupe 2</text>
+          <ellipse class="s-grp" cx="336" cy="186" rx="42" ry="30"/>
+          <text class="s-txt" x="336" y="190" text-anchor="middle">Groupe 3</text>
+        </svg>
+        <div class="example"><b>Exemple simple</b><br>Dans la restauration, avec les mêmes deux axes : un fast-food mise sur les coûts bas, un restaurant étoilé sur la qualité. Chaque groupe réunit des concurrents qui se ressemblent.<br><br><b>À retenir</b> : un cercle par groupe, toutes les entreprises placées dedans, et les deux axes nommés.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Horloge stratégique (Bowman et Faulkner, 1996)</h3><span class="tag watch">Devoir 2</span></div>
+      <div class="deli-grid">
+        <svg class="deli-svg" viewBox="0 0 540 300" role="img" aria-label="Horloge stratégique : six positions autour de l'offre standard, selon le prix et la valeur perçue">
+          <line class="s-axis" x1="40" y1="270" x2="525" y2="270"/>
+          <line class="s-axis" x1="40" y1="270" x2="40" y2="12"/>
+          <text class="s-lbl" x="525" y="288" text-anchor="end">Prix élevé</text>
+          <text class="s-lbl" x="40" y="288" text-anchor="start">Faible</text>
+          <text class="s-lbl" x="46" y="22" text-anchor="start">Valeur élevée</text>
+          <polygon class="s-grp" points="235,112 325,112 360,145 360,185 325,218 235,218 200,185 200,145"/>
+          <text class="s-txt" x="280" y="160" text-anchor="middle">Offre standard</text>
+          <text class="s-txt" x="280" y="176" text-anchor="middle">des concurrents</text>
+          <text class="s-pos" x="280" y="40" text-anchor="middle">Sophistication sans surprix (4)</text>
+          <text class="s-pos" x="345" y="86" text-anchor="start">Sophistication avec surprix (5)</text>
+          <text class="s-pos" x="195" y="86" text-anchor="end">Hybride (3)</text>
+          <text class="s-pos" x="192" y="150" text-anchor="end">Prix (2)</text>
+          <text class="s-pos" x="195" y="230" text-anchor="end">Épuration (1)</text>
+          <text class="s-pos" x="355" y="230" text-anchor="start">3 stratégies vouées</text>
+          <text class="s-pos" x="355" y="245" text-anchor="start">à l'échec (6)</text>
+        </svg>
+        <div class="example"><b>Exemple simple</b><br>Position 1 : une compagnie très économique comme easyJet. Position 4 : une VW Golf, plus de qualité au même prix. Position 5 : BMW ou Mercedes, qualité et prix supérieurs.<br><br><b>À retenir</b> : on place une entreprise selon son prix et sa valeur perçue comparés à l'offre standard, au centre.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 5. Méthode de réponse -->
+  <h3 class="deli-sub">5 · Méthode de réponse</h3>
+  <div class="notions">
+
+    <div class="card">
+      <div class="card-head"><h3>Questions de gouvernance</h3></div>
+      <ol class="deli-steps">
+        <li>Nommer la notion demandée (système, coalition, configuration, comité).</li>
+        <li>Donner la définition en une phrase.</li>
+        <li>Appliquer au cas : citer un nom, une date ou un fait du texte.</li>
+        <li>Si la question distingue deux périodes ou deux niveaux, répondre aux deux.</li>
+        <li>Pour une matrice : décrire les axes, prendre un enjeu en exemple, puis donner l'utilité.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Questions de diagnostic et de stratégie</h3></div>
+      <ol class="deli-steps">
+        <li>DAS : passer les trois critères un par un, conclure, puis lister les DAS.</li>
+        <li>PESTEL : une idée par dimension, la classer en menace ou en opportunité, finir par la liste.</li>
+        <li>Porter : une phrase et une note par force, puis déduire les FCS des forces les plus fortes.</li>
+        <li>Groupes stratégiques : choisir deux FCS, nommer les groupes, placer toutes les entreprises.</li>
+        <li>Stratégie générique : nommer la stratégie, la justifier avec des faits, puis placer sur l'horloge.</li>
+        <li>Diversification : constater les DAS multiples, puis qualifier avec les synergies.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>Questions de calcul</h3></div>
+      <ol class="deli-steps">
+        <li>Charges indirectes : compter les UO de chaque centre, calculer le coût de l'UO, puis imputer à chaque produit.</li>
+        <li>Marges : ventes, charges directes, marge sur coûts directs, charges des centres, MCC, profitabilité.</li>
+        <li>Si une charge change de 20 %, multiplier ce centre par 0,8 (ou 1,2) et refaire tout le tableau.</li>
+        <li>Commenter : signe du résultat, ordre de grandeur, suite possible.</li>
+        <li>Risques : calculer impact × probabilité, classer par ordre décroissant, puis donner l'utilité.</li>
+        <li>Écarts sur CA : tableau d'abord, puis prix, volume, volume global, composition. Vérifier que prix + volume = écart sur CA.</li>
+      </ol>
+    </div>
+
+  </div>
+
+  <!-- 6. Pièges -->
+  <h3 class="deli-sub">6 · Pièges</h3>
+  <div class="notions">
+    <div class="card">
+      <div class="card-head"><h3>Erreurs fréquentes</h3></div>
+      <ul class="detail-list">
+        <li><strong>Arrondis</strong> : quand la question donne un nombre de chiffres après la virgule, le respecter dès le coût de l'UO.</li>
+        <li><strong>Unité d'œuvre</strong> : si c'est la minute de main-d'œuvre, il faut multiplier les minutes par produit par les quantités, pas compter les produits.</li>
+        <li><strong>Marge sur coûts directs et MCC</strong> : la MCC retire en plus les charges des centres. S'arrêter avant donne un résultat faux.</li>
+        <li><strong>Pas de commentaire</strong> : une question « commentez » demande plus que de recalculer.</li>
+        <li><strong>Double matérialité à moitié expliquée</strong> : donner le double sens et la double analyse.</li>
+        <li><strong>PESTEL sans conclusion</strong> : il faut en tirer des menaces et des opportunités.</li>
+        <li><strong>Groupes stratégiques incomplets</strong> : placer toutes les entreprises de l'énoncé.</li>
+        <li><strong>Diversification sans qualification</strong> : dire « diversifiée » ne suffit pas.</li>
+        <li><strong>Classement des risques</strong> : respecter l'ordre demandé (décroissant).</li>
+        <li><strong>Écarts sur CA</strong> : le prix se calcule avec le volume réel, le volume avec le prix prévu. Inverser donne un écart faux. Contrôler le signe et la somme.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. Mini-quiz -->
+  <h3 class="deli-sub">7 · Mini-quiz facultatif</h3>
+  <p class="chapter-sub" style="margin-top:-4px;">8 questions sur les notions tombées. Tu peux passer cette étape et fermer le quiz à tout moment avec la croix.</p>
+  <div class="quizcta"><button class="quizbtn" onclick="openQuiz('deli')">Lancer le mini-quiz DELI →</button></div>
+</section>
+
 <!-- ================= FINAL QUIZ ================= -->
 <section class="chapter" id="finalquiz">
   <div class="chapter-head">
@@ -1071,11 +1440,58 @@ navBtns.forEach(function(btn){
       target.scrollIntoView({behavior:'smooth', block:'start'});
       // Ignore scroll-based updates for a moment while the smooth-scroll animates,
       // so the click target doesn't get overridden mid-flight.
-      navClickTimer = setTimeout(function(){ navClickScroll = false; }, 700);
+      navClickTimer = setTimeout(endNavGuard, 700);
     }
   });
 });
 
+/* === Sommaire des chapitres (hub) === */
+var SOMMAIRE = [
+  {id:'ch1', num:'1', title:'Gouvernance'},
+  {id:'ch2', num:'2', title:'Diagnostic stratégique'},
+  {id:'ch3', num:'3', title:'Stratégies et développement'},
+  {id:'ch4', num:'4', title:'Pilotage et coûts'},
+  {id:'potentiel', num:'🎯', title:'À surveiller'},
+  {id:'methodo', num:'📐', title:'Méthodologie'},
+  {id:'deli', num:'📝', title:'Devoirs DELI'},
+  {id:'finalquiz', num:'🏁', title:'Quiz final'}
+];
+function sendSommaire(){
+  try{ window.parent.postMessage({type:'sommaire', chapters:SOMMAIRE}, '*'); }catch(err){}
+}
+function goToChapter(id){
+  var t = document.getElementById(id); if(!t) return;
+  navClickScroll = true; clearTimeout(navClickTimer);
+  t.scrollIntoView({behavior:'smooth', block:'start'});
+  navClickTimer = setTimeout(endNavGuard, 700);
+  navBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.target === id); });
+}
+window.addEventListener('message', function(e){
+  var d = e.data; if(!d || typeof d !== 'object') return;
+  if(d.type === 'goto-chapter' && d.id) goToChapter(d.id);
+  else if(d.type === 'get-sommaire') sendSommaire();
+});
+window.addEventListener('load', function(){
+  sendSommaire();
+  var h = (location.hash||'').replace('#','');
+  if(h && document.getElementById(h)) setTimeout(function(){ goToChapter(h); }, 300);
+});
+/* Active chapter by position: the last section whose top has passed the sticky bar. */
+function computeActiveNav(){
+  var doc = document.documentElement;
+  if(window.innerHeight + window.pageYOffset >= doc.scrollHeight - 4) return navSections[navSections.length-1].id;
+  var cur = navSections[0].id;
+  for(var i=0;i<navSections.length;i++){
+    if(navSections[i].getBoundingClientRect().top <= 110) cur = navSections[i].id;
+  }
+  return cur;
+}
+function endNavGuard(){ navClickScroll = false; setActiveNav(computeActiveNav()); }
+var navScrollTick = false;
+window.addEventListener('scroll', function(){
+  if(navClickScroll){ clearTimeout(navClickTimer); navClickTimer = setTimeout(endNavGuard, 150); return; }
+  if(!navScrollTick){ navScrollTick = true; requestAnimationFrame(function(){ navScrollTick = false; setActiveNav(computeActiveNav()); }); }
+}, {passive:true});
 function setActiveNav(id){
   navBtns.forEach(function(b){
     b.classList.toggle('active', b.dataset.target === id);
@@ -1085,14 +1501,7 @@ function setActiveNav(id){
 if('IntersectionObserver' in window && navSections.length){
   var navObserver = new IntersectionObserver(function(entries){
     if(navClickScroll) return;
-    // Pick the section with the largest visible portion near the top of the viewport.
-    var best = null, bestScore = -1;
-    entries.forEach(function(entry){
-      if(!entry.isIntersecting) return;
-      var score = entry.intersectionRatio;
-      if(score > bestScore){ bestScore = score; best = entry.target; }
-    });
-    if(best) setActiveNav(best.id);
+    setActiveNav(computeActiveNav());
   }, {
     root: null,
     rootMargin: '-72px 0px -55% 0px',
@@ -1132,6 +1541,16 @@ var QUIZ = {
     {q:"Dans l'analyse des écarts sur main d'œuvre, l'écart sur volume se calcule par :", opts:["(Cur − Cup) × tr × Vr","(tr − tp) × Cup × Vr","(Vr − Vp) × tp × Cup","(qr − qp) × Pp × Vr"], correct:2, exp:"L'écart sur volume isole le simple effet du niveau d'activité (Vr−Vp), pondéré par le temps standard prévu (tp) et le coût horaire prévu (Cup)."}
   ]
 };
+QUIZ.deli = [
+  {q:"Dans un système de direction dissocié :", opts:["Une seule personne dirige et préside le conseil","Une personne dirige et une autre préside le conseil qui la contrôle","Les actionnaires dirigent directement","Il n'y a pas de conseil"], correct:1, exp:"Le système dissocié sépare la direction opérationnelle et le contrôle de cette direction. Il s'inspire du modèle allemand : directoire d'un côté, conseil de surveillance de l'autre."},
+  {q:"Une coalition externe où l'État impose ses décisions à l'entreprise est dite :", opts:["Dominée","Passive","Divisée","Personnalisée"], correct:0, exp:"Quand un acteur externe, ici l'État, est en position de force et impose ses décisions, la coalition externe est dominée."},
+  {q:"Quel pouvoir un comité d'audit a-t-il sur la direction ?", opts:["Il peut la révoquer","Il décide à la place du conseil","Aucun : il prépare et informe le conseil d'administration","Il fixe sa rémunération"], correct:2, exp:"Les comités préparent les décisions du conseil. Le comité d'audit surveille les rapports financiers, le contrôle interne et l'audit externe, mais n'a aucun pouvoir sur la direction."},
+  {q:"Une matrice de double matérialité analyse :", opts:["Seulement l'impact de l'environnement sur l'entreprise","Seulement l'impact financier de l'entreprise","L'effet de l'environnement sur l'entreprise et l'effet de l'entreprise sur son environnement et ses parties prenantes","Le prix et la qualité des offres"], correct:2, exp:"La relation est réciproque : c'est le double sens. Il y a aussi une double analyse, financière d'un côté, sociale et environnementale de l'autre."},
+  {q:"Deux activités sont des DAS distincts si elles ont en commun, parmi technologie, clients et fonction remplie :", opts:["Aucune dimension, jamais","Au maximum une des trois dimensions","Au moins deux dimensions","Les trois dimensions"], correct:1, exp:"On considère qu'on est face à des DAS distincts quand les activités ont au maximum une des trois dimensions en commun."},
+  {q:"Un risque a un impact de 4 et une probabilité de 3. Sa criticité est :", opts:["7","12","1,33","43"], correct:1, exp:"Criticité = impact × probabilité = 4 × 3 = 12. On classe ensuite les risques par ordre décroissant."},
+  {q:"Un centre d'analyse a 60 000 € de charges pour 3 000 heures de machine. Le coût de l'unité d'œuvre est :", opts:["0,05 € par heure","20 € par heure","180 000 000 € par heure","57 000 € par heure"], correct:1, exp:"Coût de l'UO = total des charges du centre ÷ nombre d'UO = 60 000 ÷ 3 000 = 20 € par heure."},
+  {q:"Prix prévu 10 €, prix réel 9 €, volume réel 120. L'écart sur prix vaut :", opts:["−120 € (défavorable)","−100 € (défavorable)","+120 € (favorable)","−10 € (défavorable)"], correct:0, exp:"Écart sur prix = (Pr − Pp) × Vr = (9 − 10) × 120 = −120 €, défavorable. Le prix se calcule avec le volume réel."}
+];
 QUIZ.final = [].concat(
   [QUIZ.ch1[1], QUIZ.ch1[4]],
   [QUIZ.ch2[0], QUIZ.ch2[2]],

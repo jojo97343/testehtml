@@ -166,6 +166,41 @@ table.mini td{color:var(--text-dim);}
 .toolbar{position:fixed;bottom:18px;right:18px;display:flex;gap:10px;z-index:60;}
 .tbtn{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:11px 18px;border-radius:100px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:7px;}
 
+/* ── Section Devoirs DELI ── */
+.deli-pill{display:inline-flex;align-items:center;background:var(--grad);color:#fff;font-weight:800;font-size:14px;letter-spacing:.02em;padding:9px 18px;border-radius:100px;box-shadow:0 6px 20px rgba(139,92,246,.35);margin:0 0 16px;}
+.card p.deli-src,.deli-src{font-size:12.5px;color:var(--text-faint);margin-top:8px;}
+.chapter-recap a{color:var(--violet-soft);font-weight:700;text-decoration:none;}
+.chapter-recap a:hover{text-decoration:underline;}
+.deli-two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start;margin-top:8px;}
+.deli-two > *{min-width:0;}
+.deli-two .example{margin:0;}
+.deli-tl{display:grid;grid-template-columns:repeat(7,minmax(74px,1fr));min-width:560px;text-align:center;font-size:12.5px;}
+.deli-tl .d{background:var(--panel2);border:1px solid var(--border);padding:7px 4px;color:var(--text-faint);font-weight:700;}
+.deli-tl .f{background:var(--panel);border:1px solid var(--border);padding:10px 4px;color:var(--text-dim);font-weight:700;min-height:38px;}
+.deli-tl .f.on{color:var(--cyan);}
+.deli-u{position:relative;min-width:560px;height:54px;}
+.deli-u::before{content:"";position:absolute;top:0;bottom:18px;border:2px solid var(--violet-soft);border-top:none;border-radius:0 0 10px 10px;}
+.deli-u::after{content:"▲";position:absolute;top:-3px;color:var(--violet-soft);font-size:11px;line-height:1;transform:translateX(-50%);}
+.deli-u span{position:absolute;bottom:0;text-align:center;font-size:12.5px;font-weight:700;color:var(--violet-soft);line-height:16px;}
+.deli-u-long::before{left:21.428%;right:7.143%;}
+.deli-u-long::after{left:21.428%;}
+.deli-u-long span{left:21.428%;right:7.143%;}
+.deli-u-short::before{left:7.143%;right:78.571%;}
+.deli-u-short::after{left:7.143%;}
+.deli-u-short span{left:7.143%;right:78.571%;}
+.deli-fm{font-family:'Clash Display',sans-serif;font-size:16px;line-height:2;background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:12px 15px;color:var(--text);white-space:nowrap;margin-bottom:10px;}
+.deli-fm .k1{border-bottom:3px solid var(--cyan);color:var(--cyan);padding:0 2px;}
+.deli-fm .k2{border-bottom:3px solid var(--yellow);color:var(--yellow);padding:0 2px;}
+.deli-lg{border-left:3px solid var(--border);padding:8px 12px;border-radius:0 9px 9px 0;background:var(--panel2);font-size:13.5px;color:var(--text-dim);margin:8px 0;line-height:1.5;}
+.deli-lg b{color:var(--text);}
+.deli-lg .arrow{font-weight:800;margin-right:4px;}
+.deli-lg.k1{border-left-color:var(--cyan);}
+.deli-lg.k1 .arrow{color:var(--cyan);}
+.deli-lg.k2{border-left-color:var(--yellow);}
+.deli-lg.k2 .arrow{color:var(--yellow);}
+@media(max-width:760px){.deli-two{grid-template-columns:1fr;}}
+body.pdf-export .deli-pill{box-shadow:none !important;}
+
 /* Pendant la capture pour l'export PDF : neutralise ce qu'html2canvas rend mal */
 body.pdf-export .title-block h1,
 body.pdf-export .score-num{
@@ -227,6 +262,7 @@ body.pdf-export .chnav{ backdrop-filter:none !important; }
       <button class="chnav-btn" data-target="ch11">11 · Évaluations spécifiques</button>
       <button class="chnav-btn" data-target="ch12">12 · Synthèse évaluation</button>
       <button class="chnav-btn" data-target="potentiel">🎯 À surveiller</button>
+      <button class="chnav-btn" data-target="deli">Devoirs DELI</button>
       <button class="chnav-btn" data-target="finalquiz">Quiz final</button>
     </div>
     <div class="chnav-fade left" id="chnavFadeLeft"></div>
@@ -913,6 +949,196 @@ body.pdf-export .chnav{ backdrop-filter:none !important; }
   </div>
 </section>
 
+<section class="chapter" id="deli">
+  <div class="deli-pill">Lié aux devoirs DELI</div>
+  <div class="chapter-head"><span class="chapter-num">DELI</span><h2>Devoirs DELI : les notions tombées</h2></div>
+  <p class="chapter-sub">Les notions qui sont tombées dans les devoirs 1 et 2, regroupées par thème. Pour chacune : la définition, les formules, quand les utiliser, et ce qui a été demandé, expliqué simplement.</p>
+  <div class="freqbar"><span class="flabel">Fréquence aux annales</span><div class="years"><span class="yr hit">2023</span><span class="yr hit">2024</span><span class="yr hit">2025</span><span class="yr hit">2026</span></div><span style="color:var(--text-faint);font-size:13px;">Chaque année contient au moins un thème des devoirs. Le détail est dans la colonne « Annales » du tableau.</span></div>
+
+  <p class="partie-label">Ce qui est tombé</p>
+  <div class="chapter-recap">
+    <div class="chapter-recap-title">Un thème par ligne, avec le devoir concerné et le chapitre à relire</div>
+    <table>
+      <tr><th>Thème</th><th>Devoir 1</th><th>Devoir 2</th><th>Annales</th><th>Chapitre du cours</th></tr>
+      <tr><td>1 · Taux et valeur dans le temps</td><td class="yes">✓</td><td class="no">·</td><td>4/4</td><td><a href="#ch1" data-goto="ch1">Chapitre 1</a></td></tr>
+      <tr><td>2 · Obligations : prime de risque, Trab, sensibilité</td><td class="yes">✓</td><td class="no">·</td><td>4/4</td><td><a href="#ch2" data-goto="ch2">Chapitre 2</a></td></tr>
+      <tr><td>3 · Rentabilité, écart-type, ETF</td><td class="yes">✓</td><td class="no">·</td><td>4/4</td><td><a href="#ch3" data-goto="ch3">Chapitre 3</a></td></tr>
+      <tr><td>4 · MEDAF, alpha, prime d'illiquidité <span class="tag hot">tombé 2 fois</span></td><td class="yes">✓</td><td class="yes">✓</td><td>4/4</td><td><a href="#ch3" data-goto="ch3">Chapitre 3</a> et <a href="#ch5" data-goto="ch5">5</a></td></tr>
+      <tr><td>5 · Valeur d'une action par les dividendes <span class="tag hot">tombé 2 fois</span></td><td class="yes">✓</td><td class="yes">✓</td><td>4/4</td><td><a href="#ch4" data-goto="ch4">Chapitre 4</a> et <a href="#ch8" data-goto="ch8">8</a></td></tr>
+      <tr><td>6 · Innovations financières</td><td class="yes">✓</td><td class="no">·</td><td>pas encore</td><td><a href="#potentiel" data-goto="potentiel">Notions à surveiller</a></td></tr>
+      <tr><td>7 · Flux d'un projet : CAF, DADP, BFRE</td><td class="no">·</td><td class="yes">✓</td><td>4/4</td><td><a href="#ch5" data-goto="ch5">Chapitre 5</a></td></tr>
+      <tr><td>8 · VAN, TIR, TIR global</td><td class="no">·</td><td class="yes">✓</td><td>4/4</td><td><a href="#ch5" data-goto="ch5">Chapitre 5</a></td></tr>
+      <tr><td>9 · Bêta des actifs et des capitaux propres</td><td class="no">·</td><td class="yes">✓</td><td>4/4</td><td><a href="#ch5" data-goto="ch5">Chapitre 5</a></td></tr>
+      <tr><td>10 · Financement : dette, dilution, DPS, OCA</td><td class="no">·</td><td class="yes">✓</td><td>2 à 3/4</td><td><a href="#ch6" data-goto="ch6">Chapitre 6</a></td></tr>
+      <tr><td>11 · Évaluation : FTDE, PER, comparables</td><td class="no">·</td><td class="yes">✓</td><td>4/4</td><td><a href="#ch8" data-goto="ch8">Chapitre 8</a> et <a href="#ch9" data-goto="ch9">9</a></td></tr>
+    </table>
+  </div>
+
+  <p class="partie-label" style="margin-top:34px;">Les notions, thème par thème</p>
+  <div class="notions">
+
+    <div class="card">
+      <div class="card-head"><h3>1 · Taux et valeur dans le temps</h3><span class="tag watch">Devoir 1</span></div>
+      <p>On ne peut pas additionner des sommes de dates différentes. On les ramène à la même date avec un taux. Le taux et la durée doivent toujours être dans la même unité de temps.</p>
+      <div class="formula">Taux mensuel équivalent : i<sub>m</sub> = (1 + i)<sup>1/12</sup> − 1<br>Intérêts simples (moins d'un an) : V = C × (1 + i × mois / 12)<br>Valeur actuelle de n montants identiques : V<sub>0</sub> = a × [1 − (1 + i)<sup>−n</sup>] / i<br>Rentabilité annualisée = (gain / capital) × 12 / mois</div>
+      <ul class="detail-list">
+        <li><strong>i</strong> : le taux annuel. <strong>C</strong> : le capital. <strong>a</strong> : le montant versé à chaque période.</li>
+        <li><strong>n</strong> : le nombre de versements. Il est toujours entier.</li>
+      </ul>
+      <p><strong>Quand les utiliser :</strong> le taux équivalent pour passer d'un taux annuel à un taux mensuel. Les intérêts simples pour un placement de moins d'un an. La valeur actuelle pour une série de montants constants, comme des coupons. La rentabilité annualisée pour comparer deux placements de durées différentes.</p>
+      <p><strong>Ce qui est tombé :</strong> repérer ce qui ne va pas dans deux calculs de valeur acquise et de valeur actuelle (taux mal écrit, durée en mois avec un taux annuel, n non entier). Retrouver combien de temps un actif a été détenu à partir du gain et d'un taux annuel.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>2 · Obligations : prime de risque, Trab, sensibilité</h3><span class="tag watch">Devoir 1</span></div>
+      <p>Une obligation est un emprunt que l'on peut revendre. Son Trab (taux de rendement actuariel brut) est le taux qui égalise son prix et ses flux futurs. Il rémunère le temps (taux sans risque) et le risque (prime de risque). La prime de risque paie le défaut de l'émetteur et le manque de liquidité. La sensibilité mesure de combien la valeur bouge quand les taux bougent.</p>
+      <div class="formula">Prix = coupons × [1 − (1 + Trab)<sup>−n</sup>] / Trab + remboursement × (1 + Trab)<sup>−n</sup><br>Sans prime de remboursement : Trab = taux sans risque + prime de risque<br>Sensibilité S = (variation de valeur / valeur initiale) / (variation du taux)</div>
+      <ul class="detail-list">
+        <li><strong>Trab</strong> : le rendement exigé par le marché. Il monte quand le prix baisse.</li>
+        <li><strong>S</strong> : toujours négative, car une hausse des taux fait baisser la valeur.</li>
+        <li><strong>Point de base</strong> : 0,01 %. 200 points de base valent 2 %.</li>
+      </ul>
+      <p><strong>Quand les utiliser :</strong> l'équation du prix pour trouver le Trab d'une obligation. La somme taux sans risque plus prime pour un Trab à l'émission. La sensibilité pour mesurer le risque de taux, ou pour savoir dans quel sens les taux ont bougé.</p>
+      <p><strong>Ce qui est tombé :</strong> cinq propositions à juger vraies ou fausses (prime de risque et sensibilité, obligation high yield, Trab à l'émission, deux obligations de même notation, signe de la sensibilité). Poser l'équation du Trab. Dire si les taux ont monté ou baissé à partir d'une sensibilité calculée.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>3 · Rentabilité, écart-type, ETF</h3><span class="tag watch">Devoir 1</span></div>
+      <p>Le rendement d'une action ne compte que le dividende. Le TSR compte aussi la hausse du cours. L'écart-type mesure le risque total : plus les rentabilités s'éloignent de leur moyenne, plus il est grand. Un ETF est un panier d'actions qui copie un indice. Il diversifie sans que l'investisseur choisisse les titres.</p>
+      <div class="formula">Rendement = DPA / cours début<br>TSR = [DPA + (cours fin − cours début)] / cours début<br>σ = √[ Σ p<sub>i</sub> × (R<sub>i</sub> − R̄)² ]</div>
+      <ul class="detail-list">
+        <li><strong>DPA</strong> : le dividende par action.</li>
+        <li><strong>p<sub>i</sub></strong> : la probabilité d'un scénario. <strong>R<sub>i</sub></strong> : sa rentabilité. <strong>R̄</strong> : la rentabilité moyenne.</li>
+        <li><strong>Risque spécifique</strong> : propre à une société, la diversification le réduit. <strong>Risque de marché</strong> : commun à tous les titres, il reste.</li>
+      </ul>
+      <p><strong>Quand les utiliser :</strong> le rendement et le TSR pour mesurer la performance d'une action. L'écart-type pour mesurer son risque. L'ETF pour diversifier à moindre coût, en gestion passive.</p>
+      <p><strong>Ce qui est tombé :</strong> voir pourquoi deux calculs (rendement et TSR) ne sont pas cohérents entre eux. Corriger un calcul d'écart-type. Dire quel risque un ETF réduit, et si acheter un ETF relève de la gestion active ou passive.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>4 · MEDAF, alpha de Jensen, prime d'illiquidité</h3><span class="tag hot">tombé 2 fois</span></div>
+      <p>Le MEDAF donne la rentabilité que les actionnaires exigent d'une action, selon son bêta. L'alpha de Jensen compare la rentabilité obtenue à cette rentabilité exigée. Une action difficile à revendre demande en plus une prime d'illiquidité.</p>
+      <div class="formula">R<sub>cp</sub> = R<sub>0</sub> + β<sub>cp</sub> × (R<sub>M</sub> − R<sub>0</sub>) + prime d'illiquidité<br>α = TSR − R<sub>cp</sub></div>
+      <ul class="detail-list">
+        <li><strong>R<sub>0</sub></strong> : le taux sans risque. <strong>R<sub>M</sub> − R<sub>0</sub></strong> : la prime de risque du marché.</li>
+        <li><strong>β<sub>cp</sub></strong> : la sensibilité de l'action au marché. Plus il est grand, plus la rentabilité exigée est forte.</li>
+        <li><strong>α</strong> : positif, l'action a rapporté plus que le nécessaire (sous-évaluée). Négatif, elle a rapporté moins (surévaluée).</li>
+      </ul>
+      <p><strong>Quand les utiliser :</strong> le MEDAF pour fixer le coût des capitaux propres. L'alpha pour juger si une action est chère ou bon marché. La prime d'illiquidité quand le titre est peu échangé.</p>
+      <p><strong>Ce qui est tombé :</strong> au devoir 1, une stratégie d'investisseur à critiquer (action sous-évaluée, support, alpha). Au devoir 2, retrouver la prime d'illiquidité d'un coût des capitaux propres, en points de base.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>5 · Valeur d'une action par les dividendes</h3><span class="tag hot">tombé 2 fois</span></div>
+      <p>Une action vaut la somme de ses dividendes futurs, actualisés. Si le dividende grandit au même taux g chaque année, la somme infinie se calcule avec la formule de Gordon-Shapiro.</p>
+      <div class="formula">V = D / (r − g)<small>donne la valeur une date avant le premier dividende D. Il faut ensuite actualiser : V<sub>0</sub> = V × (1 + r)<sup>−k</sup></small></div>
+      <ul class="detail-list">
+        <li><strong>D</strong> : le premier dividende de la série qui croît.</li>
+        <li><strong>r</strong> : le taux d'actualisation, c'est-à-dire le coût des capitaux propres. <strong>g</strong> : le taux de croissance du dividende, plus petit que r.</li>
+        <li><strong>k</strong> : le nombre de dates entre la date de la valeur et la date juste avant D.</li>
+      </ul>
+      <p><strong>Quand l'utiliser :</strong> quand l'énoncé donne des dividendes prévus qui croissent à taux constant, avec parfois des dividendes nuls au début.</p>
+      <p><strong>Ce qui est tombé :</strong> dans les deux devoirs, poser le calcul de la valeur d'une action à partir de dividendes prévus. Il faut placer les dividendes sur une frise de dates, puis choisir le bon décalage.</p>
+      <div class="table-scroll">
+        <div class="deli-tl">
+          <div class="d">Date 0</div><div class="d">Date 1</div><div class="d">Date 2</div><div class="d">Date 3</div><div class="d">Date 4</div><div class="d">Date 5</div><div class="d">∞</div>
+          <div class="f"></div><div class="f">0</div><div class="f on">D</div><div class="f on">D × (1+g)</div><div class="f on">D × (1+g)²</div><div class="f on">D × (1+g)³</div><div class="f on">…</div>
+        </div>
+        <div class="deli-u deli-u-long"><span>Gordon-Shapiro : D / (r − g), valeur à la date 1</span></div>
+        <div class="deli-u deli-u-short"><span>× (1+r)<sup>−1</sup></span></div>
+      </div>
+      <p class="deli-src">Schéma à lire de droite à gauche : la formule donne la valeur une date avant le premier dividende, puis on ramène cette valeur à la date 0.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>6 · Innovations financières</h3><span class="tag watch">Devoir 1</span></div>
+      <p>Dans cette fiche, ces sujets sont dans <a href="#potentiel" data-goto="potentiel" style="color:var(--violet-soft);font-weight:700;">Notions à surveiller</a>. Ils sont tombés au devoir 1.</p>
+      <ul class="detail-list">
+        <li><strong>Trading haute fréquence (THF)</strong> : des ordinateurs et des algorithmes passent des ordres en une fraction de seconde. Ils repèrent avant les autres un même actif coté à deux prix sur deux places. C'est un cas d'arbitrage : la loi du prix unique dit qu'un même actif doit avoir un seul prix.</li>
+        <li><strong>Crowdfunding</strong> : financement par une foule de particuliers, via une plateforme. Il prend la forme d'un don, d'un prêt sans intérêt, d'un prêt avec intérêt ou d'une prise de capital. Il sert aussi aux associations, aux micro-entrepreneurs et aux sociétés.</li>
+        <li><strong>Blockchain</strong> : registre décentralisé, sans autorité centrale. Les utilisateurs le contrôlent eux-mêmes, en réseau pair à pair.</li>
+      </ul>
+      <p><strong>Ce qui est tombé :</strong> expliquer comment le THF facilite l'arbitrage. Dire en quoi des propositions sur le crowdfunding et la blockchain sont fausses.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>7 · Flux d'un projet : CAF, DADP, BFRE</h3><span class="tag watch">Devoir 2</span></div>
+      <p>Un projet se juge sur ses flux de trésorerie. Au départ, l'entreprise paie l'immobilisation et finance le BFRE (le besoin en fonds de roulement d'exploitation). Chaque année, elle encaisse la CAF d'exploitation. À la fin, elle récupère le BFRE et la valeur résiduelle.</p>
+      <div class="formula">CAF = (CA × taux d'EBE − DADP) × (1 − t) + DADP<br>DADP = [CAF − CA × taux d'EBE × (1 − t)] / t<br>Décaissement initial X = immobilisation + ΔBFRE<br>Dernier flux = CAF + valeur résiduelle + récupération du BFRE</div>
+      <ul class="detail-list">
+        <li><strong>EBE</strong> : excédent brut d'exploitation, égal au CA fois le taux d'EBE.</li>
+        <li><strong>DADP</strong> : dotations aux amortissements et provisions. Ce n'est pas un décaissement, mais cela baisse l'impôt.</li>
+        <li><strong>t</strong> : le taux d'impôt sur les sociétés.</li>
+        <li>Amortissement linéaire : immobilisation = DADP × nombre d'années.</li>
+      </ul>
+      <p><strong>Quand les utiliser :</strong> pour construire les flux d'un projet, ou pour retrouver une donnée manquante (DADP, immobilisation, BFRE) à partir de la formule de la VAN déjà posée.</p>
+      <p><strong>Ce qui est tombé :</strong> à partir du calcul de la VAN posé, retrouver la valeur de l'immobilisation, puis le BFRE en pourcentage du chiffre d'affaires.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>8 · VAN, TIR, TIR global</h3><span class="tag watch">Devoir 2</span></div>
+      <p>La VAN est la somme des flux futurs actualisés, moins l'investissement. Si elle est positive, le projet crée de la valeur. Le TIR est le taux qui rend la VAN nulle. Le calcul du TIR suppose que les flux sont réinvestis au TIR. Le TIR global corrige cela en réinvestissant les flux à un taux réaliste.</p>
+      <div class="formula">VAN = −X + Σ flux<sub>t</sub> × (1 + i)<sup>−t</sup><br>TIR : le taux i qui donne VAN = 0<br>TIR global : X = [ Σ flux<sub>t</sub> × (1 + r)<sup>n − t</sup> ] × (1 + TIRG)<sup>−n</sup></div>
+      <ul class="detail-list">
+        <li><strong>i</strong> : le coût du capital. <strong>r</strong> : le taux de réinvestissement des flux, par exemple la rentabilité moyenne des actifs.</li>
+        <li><strong>Projets indépendants</strong> : la réalisation de l'un n'empêche pas l'autre. <strong>Rationnement en capital</strong> : l'entreprise manque de fonds pour tout financer.</li>
+      </ul>
+      <p><strong>Quand les utiliser :</strong> la VAN pour accepter ou refuser un projet. Le TIR pour comparer à un taux de référence. Le TIR global quand le TIR est très au-dessus du taux auquel on peut vraiment réinvestir.</p>
+      <p><strong>Ce qui est tombé :</strong> dans quels cas une entreprise réalise deux projets à VAN positive. Pourquoi le TIR n'est pas un bon critère quand il est très élevé par rapport à la rentabilité des actifs. Poser le calcul du TIR global.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>9 · Bêta des actifs et des capitaux propres</h3><span class="tag watch">Devoir 2</span></div>
+      <p>Le bêta des actifs mesure le risque lié au métier de l'entreprise. Le bêta des capitaux propres ajoute le risque lié à la dette : plus une société est endettée, plus ses actionnaires portent de risque. Deux sociétés qui font le même métier ont le même bêta des actifs.</p>
+      <div class="formula">β<sub>a</sub> = β<sub>cp</sub> × VCP/(VCP + VDF) + β<sub>d</sub> × VDF/(VCP + VDF)<br>β<sub>cp</sub> = β<sub>a</sub> + (β<sub>a</sub> − β<sub>d</sub>) × VDF / VCP</div>
+      <ul class="detail-list">
+        <li><strong>β<sub>d</sub></strong> : le bêta de la dette.</li>
+        <li><strong>VCP, VDF</strong> : la valeur de marché des capitaux propres et de la dette financière.</li>
+      </ul>
+      <p><strong>Quand les utiliser :</strong> pour estimer le bêta d'une société à partir de celui d'un comparable. On désendette le bêta du comparable (on retrouve β<sub>a</sub>), puis on le réendette avec la structure de la société étudiée.</p>
+      <p><strong>Ce qui est tombé :</strong> calculer le bêta des actifs. Expliquer sans calcul laquelle de deux sociétés a le bêta des capitaux propres le plus élevé. Écrire le bêta des capitaux propres d'un comparable en fonction de β<sub>a</sub>.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>10 · Financement : dette, dilution, DPS, OCA</h3><span class="tag watch">Devoir 2</span></div>
+      <p>La valeur de marché d'une dette est la valeur de ses flux futurs actualisés au taux du marché d'aujourd'hui. Une augmentation de capital crée des actions nouvelles : le dividende par action peut baisser, c'est la dilution. Le droit préférentiel de souscription (DPS) permet aux anciens actionnaires de souscrire en priorité. Une OCA est une obligation que l'on peut échanger contre des actions.</p>
+      <div class="formula">Valeur de la dette = intérêts × [1 − (1 + taux de marché)<sup>−n</sup>] / taux de marché + nominal × (1 + taux de marché)<sup>−n</sup><br>Dilution du DPA = (DPA après − DPA avant) / DPA avant<br>n × DPS + prix d'émission = valeur de l'action après l'opération<br>Conversion d'une OCA rentable si : nombre d'actions reçues × cours &gt; somme remboursée</div>
+      <ul class="detail-list">
+        <li><strong>Intérêts</strong> : calculés avec le taux d'intérêt du passé, celui du contrat.</li>
+        <li><strong>n</strong> (dans le DPS) : le nombre de droits qu'il faut pour souscrire une action nouvelle.</li>
+      </ul>
+      <p>Schéma de la valeur de la dette :</p>
+      <div class="deli-fm table-scroll"><span>Nominal × <span class="k1">taux du passé</span> × [1 − (1 + <span class="k2">taux de marché</span>)<sup>−n</sup>] / <span class="k2">taux de marché</span> + Nominal × (1 + <span class="k2">taux de marché</span>)<sup>−n</sup></span></div>
+      <div class="deli-lg k1"><span class="arrow">↑</span> <b>Taux du passé</b> : le taux auquel l'entreprise s'est endettée. Il fixe le montant des intérêts.</div>
+      <div class="deli-lg k2"><span class="arrow">↑</span> <b>Taux de marché</b> : le taux d'aujourd'hui, utilisé pour actualiser. S'il est plus haut que le taux du passé, la dette vaut moins que son nominal.</div>
+      <p><strong>Quand les utiliser :</strong> la valeur de marché pour calculer la valeur des capitaux propres d'une société. La dilution et le DPS pour mesurer l'effet d'une augmentation de capital. La condition de conversion pour décider si l'on échange son OCA.</p>
+      <p><strong>Ce qui est tombé :</strong> voir pourquoi une information sur une dette est incohérente avec son calcul de valeur. Calculer la dilution du DPA et le nombre d'actions émises. Poser la condition de conversion d'une OCA. Calculer la valeur d'un DPS.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>11 · Évaluation : FTDE, PER, comparables</h3><span class="tag watch">Devoir 2</span></div>
+      <p>La valeur des capitaux propres (VCP) est la valeur globale de l'entreprise (VGE) moins l'endettement financier net. On trouve la VGE avec les flux disponibles actualisés au coût du capital (FTDE), ou avec un comparable, ou avec le PER pour une action.</p>
+      <div class="formula">VGE = Σ FTDE × (1 + coût du capital)<sup>−t</sup> + valeur terminale actualisée<br>Valeur terminale = flux suivant / (coût du capital − croissance)<br>VCP = VGE − endettement financier net<br>PER = cours / BNPA, avec BNPA = DPA / taux de distribution<br>Inducteur = VGE / EBIT net d'IS du comparable. VGE de la cible = inducteur × son EBIT net d'IS</div>
+      <ul class="detail-list">
+        <li><strong>FTDE</strong> : flux de trésorerie disponibles pour l'entreprise, avant paiement de la dette.</li>
+        <li><strong>BNPA</strong> : le bénéfice net par action. <strong>Taux de distribution</strong> : la part du bénéfice versée en dividendes.</li>
+        <li><strong>EBIT net d'IS</strong> : le résultat d'exploitation après impôt.</li>
+      </ul>
+      <p><strong>Quand les utiliser :</strong> les FTDE quand on dispose de prévisions de flux. Les comparables quand on connaît une société proche et cotée. Le PER pour passer du cours au bénéfice par action, ou l'inverse.</p>
+      <p><strong>Ce qui est tombé :</strong> corriger un calcul de VCP par les FTDE (mauvais taux d'actualisation, valeur terminale incomplète, trésorerie comptée deux fois). Calculer un PER et en déduire la rentabilité attendue. Calculer la VCP avec un comparable.</p>
+    </div>
+  </div>
+
+  <p class="partie-label" style="margin-top:34px;">Mini-quiz facultatif</p>
+  <div class="chapter-recap" style="padding:20px 22px;">
+    <p style="margin:0 0 6px;font-size:14.5px;color:var(--text-dim);line-height:1.6;">8 questions sur les notions de cette section. Tu peux le sauter et passer directement au quiz final.</p>
+    <div class="quizcta" style="margin-top:14px;gap:12px;flex-wrap:wrap;">
+      <button class="quizbtn" onclick="openQuiz('deli')">Faire le mini-quiz DELI →</button>
+      <button class="navbtn" data-goto="finalquiz">Passer au quiz final</button>
+    </div>
+  </div>
+</section>
+
 <section class="chapter" id="finalquiz">
   <div class="chapter-head"><span class="chapter-num">Bilan</span><h2>Quiz final — toute l'UE</h2></div>
   <p class="chapter-sub">Un mélange de questions issues des 12 chapitres pour vérifier une compréhension d'ensemble avant l'épreuve.</p>
@@ -944,6 +1170,36 @@ window.addEventListener('message', (e) => {
         document.body.classList.toggle('light-theme', e.data.theme === 'light');
     }
 });
+
+/* ── VOLET SOMMAIRE DU HUB ──
+   La fiche envoie la liste de ses chapitres au hub (postMessage) et sait aller à un chapitre sur demande.
+   Hub -> fiche : {type:'goto', id:'ch6'} | {type:'getChapters'}
+   Fiche -> hub : {type:'chapters', title:'Finance', chapters:[{id, label}]} */
+function getChaptersList(){
+  var list = [];
+  document.querySelectorAll('.chnav-btn').forEach(function(b){
+    list.push({ id: b.dataset.target, label: b.textContent.trim() });
+  });
+  return list;
+}
+function sendChaptersToHub(){
+  try {
+    window.parent.postMessage({ type:'chapters', title:'Finance', chapters:getChaptersList() }, '*');
+  } catch(e) {}
+}
+window.addEventListener('message', function(e){
+  if(!e.data) return;
+  if(e.data.type === 'getChapters') sendChaptersToHub();
+  if(e.data.type === 'goto' && e.data.id){
+    var btn = document.querySelector('.chnav-btn[data-target="'+e.data.id+'"]');
+    if(btn) btn.click();
+    else {
+      var el = document.getElementById(e.data.id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+});
+window.addEventListener('load', sendChaptersToHub);
 
 /* Rend les tableaux scrollables horizontalement sans casser l'alignement des colonnes */
 document.querySelectorAll('.recap table, .chapter-recap table').forEach(function(t){
@@ -1013,6 +1269,17 @@ var sectionObserver = new IntersectionObserver(function(entries){
   });
 }, {root:null, rootMargin:'-15% 0px -70% 0px', threshold:0});
 chapterSections.forEach(function(sec){ sectionObserver.observe(sec); });
+
+/* Liens internes de la section Devoirs DELI */
+function goCh(id){
+  var b = document.querySelector('.chnav-btn[data-target="'+id+'"]');
+  if(b){ b.click(); return; }
+  var el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.querySelectorAll('[data-goto]').forEach(function(el){
+  el.addEventListener('click', function(e){ e.preventDefault(); goCh(el.dataset.goto); });
+});
 
 var QUIZ = {
   ch1: [
@@ -1085,6 +1352,17 @@ QUIZ.final = [].concat(
   [QUIZ.ch10[0]],
   [QUIZ.ch12[0]]
 );
+
+QUIZ.deli = [
+  {q:"On place 2 000 € pendant 3 mois avec un taux annuel de 6 %. Quelle formule utilise-t-on ?", opts:["Les intérêts simples : 2 000 × (1 + 0,06 × 3/12)","Les intérêts composés avec une puissance 3","La valeur actuelle de montants constants"], correct:0, exp:"Pour une durée de moins d'un an, on utilise les intérêts simples. Le taux et la durée doivent être dans la même unité de temps."},
+  {q:"La valeur d'une obligation baisse de 3 % quand son taux de rendement monte de 1 point. Quelle est sa sensibilité ?", opts:["3","−3","−0,33"], correct:1, exp:"S = variation relative de la valeur / variation du taux = −3 % / +1 % = −3. La sensibilité est toujours négative."},
+  {q:"Qu'est-ce que la prime de risque d'une obligation rémunère ?", opts:["Le risque de défaut et le manque de liquidité","Le risque de taux","La durée de vie de l'obligation"], correct:0, exp:"La prime de risque rémunère le défaut et la liquidité. Le risque de taux, mesuré par la sensibilité, n'est pas rémunéré."},
+  {q:"Un investisseur remplace ses actions de la zone euro par un ETF qui copie un grand indice européen. Quel risque réduit-il ?", opts:["Le risque spécifique","Le risque de marché","Les deux risques"], correct:0, exp:"L'ETF diversifie : il réduit le risque propre à chaque société. Le risque de marché reste. C'est de la gestion passive."},
+  {q:"Une action a un TSR de 10 %. Son coût des capitaux propres calculé avec le MEDAF est de 12 %. Que peut-on dire ?", opts:["Alpha de −2 points : l'action est surévaluée","Alpha de +2 points : l'action est sous-évaluée","Alpha nul : l'action est correctement évaluée"], correct:0, exp:"α = TSR − Rcp = 10 % − 12 % = −2 points. Un alpha négatif signifie que l'action a rapporté moins que ce qu'exige le MEDAF : elle est surévaluée."},
+  {q:"Pourquoi le TIR n'est-il pas pertinent quand il est de 25 % et que les actifs rapportent en moyenne 10 % ?", opts:["Il suppose un réinvestissement des flux à 25 %, ce qui n'est pas réaliste","Il est toujours inférieur à la rentabilité des actifs","Il ne tient pas compte du montant investi"], correct:0, exp:"Le calcul du TIR suppose que les flux sont réinvestis au TIR lui-même. Quand cette hypothèse n'est pas réaliste, on utilise le TIR global."},
+  {q:"Pour souscrire à une action nouvelle au prix de 10 €, il faut 5 DPS. Après l'opération, l'action vaut 10,50 €. Que vaut un DPS ?", opts:["0,10 €","0,50 €","1,05 €"], correct:0, exp:"5 × DPS + 10 = 10,50, donc DPS = 0,50 / 5 = 0,10 €."},
+  {q:"Les dividendes sont nuls à la date 1, puis D à la date 2, puis ils croissent de g par an. Quel calcul donne la valeur à la date 0 ?", opts:["D / (r − g) × (1 + r)^−1","D / (r − g)","D / r × (1 + r)^−2"], correct:0, exp:"Gordon-Shapiro donne la valeur une date avant le premier dividende, soit la date 1. Il faut ensuite actualiser d'un an pour arriver à la date 0."}
+];
 
 var currentQuiz = [], currentIndex = 0, currentScore = 0, answered = false;
 

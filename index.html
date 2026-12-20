@@ -2989,7 +2989,9 @@ function showChapFlyout(item, file) {
                 f.className = 'cf-freq' + (ratio >= 1 ? ' full' : ratio >= 0.5 ? ' mid' : ' low');
                 f.textContent = c.freq.hit + '/' + c.freq.total;
                 const hits = c.freq.years.filter(y => y.hit).map(y => y.y).join(', ');
-                f.title = 'Tombé ' + c.freq.hit + ' année' + (c.freq.hit > 1 ? 's' : '') + ' sur ' + c.freq.total + (hits ? ' : ' + hits : '');
+                const isYears = c.freq.years.every(y => /^\d{4}/.test(y.y));
+                const unit = isYears ? 'année' : 'devoir';
+                f.title = 'Tombé ' + c.freq.hit + ' ' + unit + (c.freq.hit > 1 ? 's' : '') + ' sur ' + c.freq.total + (hits ? ' : ' + hits : '');
                 f.setAttribute('aria-label', f.title);
                 b.appendChild(f);
             }
@@ -3000,7 +3002,7 @@ function showChapFlyout(item, file) {
     fly.appendChild(box);
     if (list.some(c => c.freq)) {
         const lg = document.createElement('div'); lg.className = 'cf-legend';
-        lg.textContent = 'Pastille : nombre d’années où le chapitre est tombé aux annales.';
+        lg.textContent = 'Pastille : nombre de fois où le chapitre est tombé (annales, devoirs).';
         fly.appendChild(lg);
     }
     const r = item.getBoundingClientRect();

@@ -263,6 +263,61 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
     -webkit-overflow-scrolling:touch;
   }
 }
+.card{scroll-margin-top:84px}
+
+/* ---------- DEVOIRS DELI ---------- */
+.deli-badge{
+  display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;
+  font-weight:800;font-size:14px;padding:8px 18px;border-radius:100px;margin:0 0 14px;
+  box-shadow:0 6px 20px rgba(139,92,246,.35);
+}
+.deli-h{font-family:'Clash Display',sans-serif;font-size:21px;font-weight:600;margin:44px 0 6px;color:var(--text);}
+.deli-h .n{
+  font-size:13px;color:var(--violet-soft);border:1px solid var(--border);
+  padding:2px 9px;border-radius:8px;margin-right:8px;vertical-align:2px;
+}
+.deli-help{color:var(--text-faint);font-size:13.5px;line-height:1.5;margin:0 0 16px;max-width:760px;}
+.deli-h4{font-size:15.5px;font-weight:700;margin:26px 0 10px;color:var(--text);}
+.deli-link{color:var(--cyan);font-weight:700;text-decoration:none;border-bottom:1px dashed var(--cyan);}
+.deli-grid{display:flex;flex-direction:column;gap:16px;}
+.deli-fig{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin:8px 0 6px;}
+.deli-fig .example{margin:0;}
+@media(max-width:760px){.deli-fig{grid-template-columns:1fr;}}
+.deli-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.dsvg{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:6px;}
+.dsvg.wide{min-width:760px;}
+.dsvg text{fill:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;}
+.dsvg text.bold{font-weight:800;}
+.dsvg text.it{font-style:italic;}
+.dsvg text.dim{fill:var(--text-faint);}
+.dsvg text.small{font-size:10px;}
+.dsvg text.tagtxt{font-weight:800;font-size:11.5px;fill:#1a1428;}
+.dsvg .box{fill:var(--panel);stroke:var(--violet-soft);stroke-width:1.4;}
+.dsvg .box.crit{stroke:var(--yellow);stroke-width:2.2;}
+.dsvg .ell{fill:var(--panel);stroke:var(--cyan);stroke-width:1.4;}
+.dsvg .cell{fill:var(--panel);stroke:var(--border);stroke-width:1.4;}
+.dsvg .cell.hl{stroke:var(--cyan);}
+.dsvg .tagbox{fill:var(--yellow);}
+.dsvg .ln{stroke:var(--text-faint);stroke-width:1.4;fill:none;}
+.dsvg .ln.dash{stroke-dasharray:5 4;}
+.dsvg .ln.crit{stroke:var(--yellow);stroke-width:2.2;}
+.dsvg .grid{stroke:var(--border);stroke-width:1;}
+.dsvg .bar.done{fill:var(--violet-soft);}
+.dsvg .bar.next{fill:var(--cyan);opacity:.6;}
+.dsvg .ahp{fill:var(--text-faint);}
+.dsvg .ahp.crit{fill:var(--yellow);}
+/* cartes de méthode en colonnes */
+.deli-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px;}
+ol.deli-steps{margin:8px 0 0;padding-left:22px;}
+ol.deli-steps li{font-size:14.5px;color:var(--text-dim);line-height:1.6;margin-bottom:4px;}
+.deli-note{
+  background:var(--panel2);border-radius:9px;padding:12px 15px;margin:12px 0 0;font-size:13.5px;
+  color:var(--text-dim);border-left:3px solid var(--cyan);line-height:1.55;
+}
+.deli-note b{color:var(--cyan);}
+#deli table.chrecap-table td.yr-col{white-space:nowrap;}
+table.mini td.num,table.mini th.num{text-align:right;white-space:nowrap;}
+.deli-skip{color:var(--text-faint);font-size:13.5px;text-align:center;margin:10px 0 0;}
 </style>
 </head>
 <body id="fiche-body">
@@ -303,6 +358,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
     <button class="chnav-btn" data-target="auteurs">👤 Auteurs</button>
     <button class="chnav-btn" data-target="potentiel">🎯 À surveiller</button>
     <button class="chnav-btn" data-target="methodo">✍️ Méthode</button>
+    <button class="chnav-btn" data-target="deli">Devoirs DELI</button>
     <button class="chnav-btn" data-target="finalquiz">Quiz final</button>
   </div>
   <button class="chnav-arrow" id="chnavRight" onclick="scrollNav(1)" aria-label="Chapitres suivants">›</button>
@@ -325,14 +381,14 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n1-1">
       <div class="card-head"><h3>1.1 · Le MSI et la notion de système</h3><span class="tag watch">Vocabulaire de base</span></div>
       <p>Le MSI (Management Information System) désigne un <strong>système intégré homme-machine</strong> qui fournit de l'information pour assister les fonctions opérationnelles de management et de prise de décision au sein d'une organisation. Le premier ordinateur de gestion date de 1954 (General Electric, EDP — Electronic Data Processing), mais le MSI marque un basculement : on passe d'une simple automatisation des calculs à une logique de finalité — fournir la bonne information, à la bonne personne, au bon moment.</p>
       <p>Un <strong>système</strong> est un ensemble de composants dotés d'une certaine autonomie, décomposable en sous-systèmes liés par des interfaces, délimité par une frontière, et régulé par des mécanismes de rétroaction qui ramènent le système à l'équilibre.</p>
       <div class="example"><b>Utilité pour l'examen :</b> ce vocabulaire (système, sous-système, interface, frontière, rétroaction) sert de socle à toutes les questions de gouvernance et d'urbanisation.</div>
     </div>
 
-    <div class="card">
+    <div class="card" id="n1-2">
       <div class="card-head"><h3>1.2 · Repères historiques de la discipline</h3><span class="tag watch">Culture générale</span></div>
       <p>1954 : premier ordinateur de gestion (comptabilité chez General Electric). Années 1960 : apparition progressive du terme « système d'information ». Années 1970 : deux approches concurrentes se développent pour organiser la fonction informatique dans l'entreprise (centralisée vs décentralisée), préfigurant les débats actuels sur la gouvernance du SI.</p>
     </div>
@@ -366,13 +422,13 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n2-1">
       <div class="card-head"><h3>2.1 · Environnement VICA et transformation numérique</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>Toute organisation évolue dans un environnement <strong>VICA</strong> : Volatile, Incertain, Complexe, Ambigu. 52 % des entreprises du classement Fortune 500 de l'an 2000 en avaient disparu en 2020 — la capacité à se transformer numériquement est devenue une condition de survie, pas seulement de rentabilité.</p>
       <p>La <strong>transformation numérique</strong> consiste à utiliser les technologies numériques pour reconfigurer fondamentalement l'offre, la relation client et les processus internes. Elle porte sur trois aspects : le business model, les interfaces/processus de relation client, les processus internes de production.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="n2-2">
       <div class="card-head"><h3>2.2 · Le modèle DMM (Digital Maturity Model)</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>Le diagnostic de maturité numérique consiste à situer l'entreprise sur une échelle, selon l'intensité d'usage des technologies et leur poids dans la prise de décision. Le modèle DMM identifie <strong>six dimensions</strong> :</p>
       <ul class="detail-list">
@@ -393,7 +449,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n2-3">
       <div class="card-head"><h3>2.3 · Les ruptures technologiques et leurs opportunités</h3><span class="tag watch">⚡ À surveiller</span></div>
       <p>Quatre capacités informatiques en croissance exponentielle (+vitesse de calcul, +autonomie, +données, +automatisation) génèrent des opportunités portées par des ruptures technologiques :</p>
       <table class="mini">
@@ -436,7 +492,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n3-1">
       <div class="card-head"><h3>3.1 · La gouvernance du SI : définition</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>La gouvernance désigne « l'art ou la manière de gouverner » un système : les moyens de gestion et de régulation du SI mis en place pour atteindre les objectifs stratégiques. Elle précise les rôles et responsabilités des acteurs, apporte une connaissance approfondie du SI pour le rendre moins complexe, et aide à la prise de décision. Elle doit être redéfinie à chaque transformation ou changement organisationnel qui impacte le SI (fusion, rapprochement, changement d'actionnariat…).</p>
       <p>Dans ce chapitre et dans toute l'UE, la <strong>DSI</strong> (Direction des Systèmes d'Information) désigne le service — ou la personne — chargé de piloter le SI de l'entreprise ; le <strong>DSI</strong> (sans article féminin) désigne son responsable.</p>
@@ -449,7 +505,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n3-2">
       <div class="card-head"><h3>3.2 · La place de la fonction SI dans l'organigramme</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Trois positionnements possibles pour la DSI :</p>
       <ul class="detail-list">
@@ -466,7 +522,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n3-3">
       <div class="card-head"><h3>3.3 · Les missions de la DSI : RUN / BUILD / VISION (CIGREF)</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Le CIGREF distingue trois axes de missions pour la DSI :</p>
       <div class="formula">RUN = exploitation de l'existant<small>BUILD = développement/construction de nouvelles applications · VISION = prise en compte des éléments stratégiques (veille, alignement)</small></div>
@@ -480,7 +536,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n3-4">
       <div class="card-head"><h3>3.4 · Conséquences d'un SI désaligné / de l'absence de DSI</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Conséquences d'un <strong>SI désaligné</strong> : problème de surcoût, problème de retard, problème de qualité/fiabilité, impact sur l'image de marque en cas de déception client.</p>
       <p>Conséquences de l'<strong>absence de DSI</strong> formalisée : pas de politique d'ensemble, structure hétérogène sans schéma directeur ni plan d'ensemble, surcoût par absence d'économies d'échelle, dépendance envers des tiers/sous-traitants.</p>
@@ -492,7 +548,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n3-5">
       <div class="card-head"><h3>3.5 · DSI centralisée vs décentralisée</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p><strong>Avantages d'une DSI centralisée</strong> : économies d'échelle sur achats et usages, uniformité des pratiques, effet d'expérience et diffusion des bonnes pratiques.<br><strong>Limites</strong> : solutions pas toujours adaptées aux besoins locaux, lourdeur/bureaucratie, manque d'innovation.</p>
       <p>À l'inverse, laisser chaque <strong>responsable métier gérer ses propres éléments SI</strong> rapproche l'IT des besoins réels mais engendre des effets pervers : absence de vision d'ensemble, redondances et effets silos, pas d'économies d'échelle sur les achats, pas de mutualisation des bonnes pratiques.</p>
@@ -504,7 +560,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n3-6">
       <div class="card-head"><h3>3.6 · Liens entre direction générale, DSI et directions métiers</h3><span class="tag watch">⚡ Fréquent</span></div>
       <p>Le bon positionnement place la DSI comme <strong>fonction transversale</strong>, en soutien de la direction générale, influençant les directions métiers pour une politique uniforme. Idéalement, DSI et directions métiers travaillent en autonomie et en confiance ; la DSI accompagne les changements attendus par les métiers, avec l'arbitrage possible de la direction générale en cas de désaccord.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2025 (Q9)</span>« Quels sont les liens efficaces à créer entre direction générale, DSI et direction métier ? »</div>
@@ -548,7 +604,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n4-1">
       <div class="card-head"><h3>4.1 · Le lien entre processus et SI</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>Un <strong>processus</strong> est un ensemble de tâches coordonnées qui répondent à un besoin. Le SI est intimement lié aux processus de l'entreprise pour plusieurs raisons :</p>
       <ul class="detail-list">
@@ -565,7 +621,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n4-2">
       <div class="card-head"><h3>4.2 · La digitalisation des processus</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>La digitalisation transforme des processus physiques en processus numériques, via des documents dématérialisés et des procédures automatisées grâce à des <strong>workflows</strong> (mécanismes de transfert automatisés).</p>
       <div class="formula">Avantages attendus<small>Économies de coûts · Accélération des délais · Hausse de la fiabilité · Hausse de la valeur pour les utilisateurs</small></div>
@@ -577,7 +633,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n4-3">
       <div class="card-head"><h3>4.3 · Jugement critique d'un processus existant</h3><span class="tag hot">Fréquent</span></div>
       <p>Analyser un processus consiste à repérer les <strong>incohérences de coordination des ressources</strong> : par exemple, un service qui engage du temps et des moyens sur un dossier avant qu'un contrôle de solvabilité (comptable) n'ait eu lieu en amont — mauvaise séquence. Une base de données commune permet de <strong>centraliser l'information</strong> tout en <strong>décentralisant la prise de décision</strong> : les opérationnels disposent d'une information fiable pour décider localement.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2023 (D3 Q3-4)</span>Processus de devis jugé incohérent (contrôle de solvabilité trop tardif) ; apport d'une BDD commune pour les opérationnels.</div>
@@ -632,7 +688,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n5-1">
       <div class="card-head"><h3>5.1 · Repérer le désalignement d'un SI</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Le désalignement correspond à une situation où le SI est <strong>incapable d'aider la firme à réaliser ses choix stratégiques</strong>. L'incapacité à répondre à la demande d'une partie prenante en est la preuve concrète. Symptômes classiques : doubles saisies entre applications non intégrées, incapacité d'accès à distance, absence de mise en commun de l'information entre services, SI « en silo » qui prive chaque acteur d'une information partagée.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2023 (Q3)</span>4 symptômes de désalignement identifiés chez Adalbert (on en valorise 3).<br><span class="src" style="margin-top:8px">2026 (D1 Q4)</span>Nuance importante — l'hétérogénéité du SI peut aussi apporter de la souplesse dans certains cas (facilite l'adhésion de nouveaux membres), même si le SI reste globalement désaligné vis-à-vis du client.</div>
@@ -643,7 +699,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n5-2">
       <div class="card-head"><h3>5.2 · Le SI comme ressource stratégique</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>Pour procurer un avantage concurrentiel durable, une ressource doit être <strong>rare, non imitable et non substituable</strong> (approche par les ressources). Or les technologies et applications sont facilement accessibles et se diffusent très vite : la seule maîtrise technologique ne peut donc pas être suffisamment discriminante. En revanche, le SI est plus complexe qu'une simple technologie : il comprend des aspects humains, informationnels et organisationnels, ce qui rend un avantage durable beaucoup plus envisageable.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2023 (Q5)</span>« Une firme peut-elle faire de son SI une ressource stratégique ? » — la qualité de l'argumentation est valorisée au-delà d'un simple oui/non.</div>
@@ -654,7 +710,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n5-3">
       <div class="card-head"><h3>5.3 · La veille stratégique</h3><span class="tag watch">⚡ À surveiller</span></div>
       <p>La <strong>veille stratégique</strong> est la recherche, le traitement et la diffusion de renseignements susceptibles d'orienter les décisions stratégiques de l'entreprise. Elle a un caractère <strong>anticipatif</strong> : elle surveille l'environnement pour prédire les menaces et opportunités à court et long terme.</p>
       <p>Cinq types de veille sont à connaître :</p>
@@ -706,7 +762,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n6-1">
       <div class="card-head"><h3>6.1 · Le modèle SAM de Venkatraman/Henderson</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Le <strong>Strategic Alignment Model (SAM)</strong> identifie 4 composantes fondamentales à mettre en relation pour aligner le SI sur la firme :</p>
       <ul class="detail-list">
@@ -727,7 +783,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n6-2">
       <div class="card-head"><h3>6.2 · Repérer et démontrer un désalignement</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Démarche méthodologique : confronter les <strong>attentes exprimées</strong> (souvent via une interview du DSI ou du dirigeant) aux <strong>limites constatées</strong> du SI actuel. Les limites les plus citées : SI hétérogènes non unifiés, difficultés de transfert d'information, mauvaise prise en compte des contraintes internationales/multi-sites.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2025 (Q1)</span>« Il est difficile d'affirmer que le SI est aligné ou désaligné » — nuance à adopter quand l'énoncé ne donne pas de symptôme tranché, en s'appuyant sur les limites en miroir des attentes.</div>
@@ -767,7 +823,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n7-1">
       <div class="card-head"><h3>7.1 · Les 4 strates de l'urbanisation</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>L'urbanisation identifie quatre strates dans un SI, par analogie avec l'urbanisme d'une ville :</p>
       <table class="mini">
@@ -787,7 +843,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n7-2">
       <div class="card-head"><h3>7.2 · Mesurer l'hétérogénéité d'un SI</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>L'hétérogénéité se mesure à la diversité des composantes technologiques :</p>
       <ul class="detail-list">
@@ -805,7 +861,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n7-3">
       <div class="card-head"><h3>7.3 · Pourquoi et comment urbaniser</h3><span class="tag watch">Fréquent</span></div>
       <p>L'urbanisation vise à faciliter l'évolution du SI en s'appuyant sur une <strong>cartographie</strong> des fonctions, applications et éléments matériels. Elle permet de valoriser l'existant tout en développant une approche <strong>modulaire</strong>, condition nécessaire à une évolutivité maîtrisée du SI.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2024 (D3, tâche 11)</span>La mise en place d'un ERP est jugée être une opportunité d'urbanisation, pour remodeler en profondeur le SI et l'aligner durablement.</div>
@@ -846,7 +902,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n8-1">
       <div class="card-head"><h3>8.1 · Définition et rôle du schéma directeur</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Le schéma directeur est un <strong>document pluriannuel</strong>, établi par la DSI et adopté par la direction, qui définit le <strong>SI cible</strong> (vers quoi doit tendre le SI) et les <strong>projets</strong> nécessaires pour l'atteindre. Il est la preuve du lien étroit entre les réflexions stratégiques de la firme et son SI, et permet de planifier les évolutions tout en préservant les solutions actuelles.</p>
       <div class="formula">SI cible = état futur souhaité du SI (BDD commune, PGI, middleware…)<small>Schéma directeur = plan pluriannuel des projets permettant d'atteindre le SI cible</small></div>
@@ -858,7 +914,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n8-2">
       <div class="card-head"><h3>8.2 · Construire les axes d'un schéma directeur</h3><span class="tag watch">Fréquent</span></div>
       <p>Les axes correspondent aux objectifs fixés à un <strong>horizon de 3 à 5 ans</strong>, cohérents avec les besoins de la firme et les grandes évolutions attendues d'un SI aligné. Exemples d'axes actuels valorisés : mise en place d'une solution unifiée (PGI), digitalisation, sécurité et cybersécurité, dimension extra-financière (contraintes RSE/CSRD).</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2026 (D1 Q7)</span>Axes proposés pour ADALNUM incluant explicitement la RSE/CSRD — signe que les enjeux extra-financiers entrent désormais dans le programme d'examen.</div>
@@ -898,7 +954,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n9-1">
       <div class="card-head"><h3>9.1 · Les acteurs d'un projet SI : MOA, MOE, chef de projet</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Deux notions à connaître par cœur pour tout ce chapitre : la <strong>MOA</strong> (maîtrise d'ouvrage) est le client — celui qui exprime le besoin et paie le projet ; la <strong>MOE</strong> (maîtrise d'œuvre) est le prestataire technique — celui qui réalise concrètement la solution.</p>
       <p><strong>Directeur de projet (MOA)</strong> : responsable du projet, chargé de définir les besoins et le cahier des charges, de recruter la MOE, et de contrôler la bonne marche du projet (qualité, délai, coût).<br><strong>Chef de projet (MOE)</strong> : représentant en charge du développement, missions essentiellement techniques.<br><strong>Comité de pilotage</strong> : met en place et suit le projet au nom de la MOA ; y siège en particulier le directeur de projet.</p>
@@ -911,7 +967,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n9-2">
       <div class="card-head"><h3>9.2 · AMOA (Assistance à Maîtrise d'Ouvrage)</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>L'AMOA sert d'interface entre les besoins métiers (MOA) et les solutions techniques (MOE). Missions : comprendre et formaliser les besoins, rédiger le cahier des charges, assurer la coordination entre acteurs, suivre l'avancement (délais, budget, risques), organiser les recettes.</p>
       <p>L'AMOA est particulièrement utile quand la firme <strong>ne dispose pas d'une équipe interne suffisamment étoffée</strong> pour suivre le projet — donc moins nécessaire si une DSI avec un service MOA existe déjà en interne.</p>
@@ -923,7 +979,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n9-3">
       <div class="card-head"><h3>9.3 · Le PMO (Project Management Office)</h3><span class="tag watch">Fréquent</span></div>
       <p>Le PMO se focalise sur le <strong>processus du projet</strong> (méthodes, outils, indicateurs, retours d'expérience, axes d'amélioration) — contrairement au chef de projet et à l'AMOA qui se focalisent sur les besoins fonctionnels. Le PMO fournit des méthodes plus efficaces/efficientes et intervient souvent sur plusieurs projets en parallèle.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2025 (D2 Q3)</span>Situer le PMO par rapport aux acteurs traditionnels du projet.</div>
@@ -934,7 +990,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n9-4">
       <div class="card-head"><h3>9.4 · Les grandes étapes de mise en place d'un ERP/PGI</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <ul class="detail-list">
         <li>analyser les besoins spécifiques (processus, données, fonctionnalités)</li>
@@ -953,7 +1009,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n9-5">
       <div class="card-head"><h3>9.5 · Méthode agile : pertinence pour un projet PGI</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>Le développement <strong>itératif</strong> découpe le projet en itérations de quelques semaines, chacune livrant un sous-ensemble opérationnel, jusqu'à la version finale. Les itérations sont séquentielles (jamais parallélisées) et reposent sur une discussion permanente avec le client.</p>
       <p><strong>Conclusion attendue pour un projet PGI</strong> : l'agile est généralement <strong>peu pertinent</strong>, car les fonctionnalités d'un PGI sont déjà standardisées (bonnes pratiques sectorielles, exigences réglementaires) — le recours à l'agile serait coûteux sans réelle marge de personnalisation.</p>
@@ -965,7 +1021,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n9-6">
       <div class="card-head"><h3>9.6 · Résistance au changement et actions pour la limiter</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>Raisons de la résistance : évolution des routines ancrées, zone d'incertitude perçue par les utilisateurs, perte d'autonomie (sentiment de contrôle accru), déficience réelle de l'outil (fonctionnel/ergonomique), difficultés personnelles à se former.</p>
       <p>4 actions concrètes classiques : <strong>implication des utilisateurs</strong> dès les prémices du projet, <strong>soutien de la direction</strong> (légitimité du changement), <strong>communication</strong> permanente et transparente, <strong>formation</strong> pratique des collaborateurs.</p>
@@ -977,7 +1033,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n9-7">
       <div class="card-head"><h3>9.7 · Causes classiques d'échec d'un projet ERP</h3><span class="tag watch">⚡ À surveiller</span></div>
       <p>Mauvaise écoute des utilisateurs (analyse des besoins déficiente), rejet de la solution par les utilisateurs, dépassement des délais prévisionnels d'implémentation, mauvaise prise en compte de l'existant.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2024 (Q11)</span>Question de cours directe sur les causes d'échec.</div>
@@ -1022,7 +1078,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n10-1">
       <div class="card-head"><h3>10.1 · Ordonnancement : diagramme MPM/PERT, chemin critique</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Le diagramme MPM (Méthode des Potentiels Metra) permet de représenter les tâches d'un projet, leurs enchaînements, leurs durées, et de calculer les dates au plus tôt / au plus tard de chaque tâche. Le <strong>chemin critique</strong> est la succession de tâches dont le retard entraînerait directement un retard du projet global : ces tâches ont une <strong>marge totale nulle</strong>.</p>
       <div class="formula">Durée totale du projet = date de fin de la tâche FIN (au plus tôt)<small>Marge totale d'une tâche = date au plus tard − date au plus tôt</small></div>
@@ -1035,7 +1091,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n10-2">
       <div class="card-head"><h3>10.2 · Suivi de l'avancement : écarts coûts/délais (EVM)</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>La méthode de la valeur acquise (<strong>EVM</strong> — Earned Value Management) compare trois montants à une date donnée :</p>
       <div class="formula">CRTE = coût réel du travail effectué<small>CPTE = % d'avancement réel × budget total · CPTP = % d'avancement prévu × budget total</small></div>
@@ -1049,7 +1105,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n10-3">
       <div class="card-head"><h3>10.3 · Profil de risque d'un projet</h3><span class="tag watch">Fréquent</span></div>
       <p>Le profil de risque d'un projet s'évalue selon plusieurs critères types : la <strong>taille</strong> du projet (périmètre fonctionnel), la <strong>durée</strong>, les <strong>délais</strong> imposés, la <strong>technicité</strong> requise, et la <strong>stabilité des équipes</strong>. Un projet imposé par une obligation légale et technologiquement banalisé est généralement peu risqué.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2023 (D2 Q1)</span>Projet de facture électronique jugé peu risqué (obligation légale, technologies banalisées).</div>
@@ -1060,7 +1116,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n10-4">
       <div class="card-head"><h3>10.4 · La recette : dernière phase du projet</h3><span class="tag watch">Fréquent</span></div>
       <p>La recette est la <strong>prise de possession formelle</strong> du projet par le maître d'ouvrage, en particulier sur ses aspects logiciels. Elle comporte des tests permettant de vérifier la conformité avec le cahier des charges.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2023 (D2 Q5)</span>Question de cours directe.</div>
@@ -1102,7 +1158,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="n11-0">
       <div class="card-head"><h3>11.0 · Les logiciels mono-fonction (avant l'ERP)</h3><span class="tag watch">⚡ À surveiller</span></div>
       <p>Avant de couvrir toutes les fonctions de l'entreprise avec un ERP, les entreprises utilisaient des logiciels spécialisés sur <strong>une seule fonction</strong> — d'où le terme « mono-fonction ». Deux exemples classiques du cours :</p>
       <ul class="detail-list">
@@ -1118,7 +1174,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n11-1">
       <div class="card-head"><h3>11.1 · Caractéristiques d'un ERP/PGI</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>Un ERP (Enterprise Resource Planning) / PGI (progiciel de gestion intégré) est un logiciel qui :</p>
       <ul class="detail-list">
@@ -1137,7 +1193,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n11-2">
       <div class="card-head"><h3>11.2 · Critères de sélection d'un outil ERP et de son éditeur</h3><span class="tag hot">🔥 Très fréquent</span></div>
       <p>4 critères de sélection de l'outil : <strong>adéquation avec la stratégie</strong> (multisite/multilingue), <strong>réponse aux besoins fonctionnels</strong>, <strong>budget</strong>, <strong>intégration technique</strong>, <strong>ergonomie</strong>.</p>
       <p>Critères de choix de l'<strong>éditeur</strong> : <strong>pérennité</strong> (mise à jour, continuité du support, surface financière) et <strong>notoriété</strong> (réputation, retours d'expérience des clients actuels).</p>
@@ -1149,7 +1205,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n11-3">
       <div class="card-head"><h3>11.3 · Open source vs solution propriétaire</h3><span class="tag watch">Fréquent</span></div>
       <p>Un logiciel open source distribue son code source sous licence libre, souvent développé de façon collaborative. Avantages : coût réduit, ouverture/modifiable, bénéfice des évolutions d'une communauté. <strong>Mais</strong> : en cas de manque de compétences informatiques internes et de fort besoin de sécurisation, une <strong>solution propriétaire</strong> reste généralement préconisée.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2024 (Q9)</span>Conclusion attendue — solution propriétaire à privilégier pour Atelier des Rêves (manque de compétences IT internes, besoin de sécurisation).</div>
@@ -1160,7 +1216,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n11-4">
       <div class="card-head"><h3>11.4 · Le rôle de l'intégrateur</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>L'intégrateur accompagne l'entreprise cliente dans le déploiement et la personnalisation d'un logiciel conçu par un éditeur. Compétences mobilisées : maîtrise du logiciel, conseil stratégique, paramétrage du système, développement/personnalisation, migration et intégration des données, formation des utilisateurs.</p>
       <p><strong>Avantages</strong> : bonne connaissance technique/fonctionnelle, relations avec l'éditeur, expertise en gestion de projets SI.<br><strong>Risques</strong> : dépendance vis-à-vis de l'intégrateur, risque sur la confidentialité des données, nécessité de bien identifier ses besoins en amont.</p>
@@ -1172,7 +1228,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n11-5">
       <div class="card-head"><h3>11.5 · Le CRM (Customer Relationship Management)</h3><span class="tag watch">Fréquent</span></div>
       <p>Le CRM centralise les données clients et optimise les processus de vente, marketing et service client : centralisation des informations, requêtes ciblées, enrichissement automatique des fiches, campagnes marketing personnalisées, tableaux de bord de performance commerciale, prévisions de ventes, collaboration/partage d'information.</p>
       <div class="annale-ex"><span class="src">Exemple annale — 2025 (D2 Q5)</span>Lister les fonctionnalités les plus utiles d'un CRM.</div>
@@ -1183,7 +1239,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </details>
     </div>
 
-    <div class="card">
+    <div class="card" id="n11-6">
       <div class="card-head"><h3>11.6 · Le SIRH (Système d'Information de Ressources Humaines)</h3><span class="tag hot">🔥 Fréquent</span></div>
       <p>Le SIRH centralise, automatise et gère l'ensemble des processus RH : gestion administrative (dossiers salariés, <strong>DSN</strong> — Déclaration Sociale Nominative), gestion de la paie, gestion des temps et activités, gestion du recrutement, <strong>GPEC</strong> (Gestion Prévisionnelle des Emplois et des Compétences), tableaux de bord/reporting RH, communication interne.</p>
       <p>Défauts graves possibles : obsolescence du logiciel, manque d'intégration avec les autres systèmes (paie, comptabilité, CRM), problèmes de fiabilité des données, risques de sécurité/conformité <strong>RGPD</strong> (Règlement Général sur la Protection des Données), interface non intuitive, SIRH perçu comme un simple outil administratif plutôt qu'un levier stratégique RH.</p>
@@ -1224,31 +1280,31 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   <p class="chapter-sub">Les noms propres et sources cités dans le cours — savoir associer un nom à son apport, même sans en réciter la théorie complète, rassure le correcteur.</p>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="aut-1">
       <div class="card-head"><h3>👤 Venkatraman &amp; Henderson</h3><span class="tag hot">🔥 À connaître absolument</span></div>
       <p>Chercheurs à l'origine du <strong>modèle SAM</strong> (Strategic Alignment Model), le modèle central de l'alignement stratégique du SI (voir chapitre 6). Ils montrent que 4 éléments — stratégie de la firme, structures, stratégie SI, infrastructures technologiques — doivent être mis en cohérence pour que le SI serve efficacement l'entreprise.</p>
       <p><strong>En clair :</strong> si l'examen vous demande de « proposer une démarche de réalignement », citez leurs noms et reprenez les 4 composantes du modèle — c'est ce que les corrigés valorisent.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="aut-2">
       <div class="card-head"><h3>👤 Le CIGREF</h3><span class="tag hot">🔥 À connaître absolument</span></div>
       <p>Le CIGREF (Club Informatique des Grandes Entreprises Françaises) est une association professionnelle de DSI qui a popularisé la typologie <strong>RUN / BUILD / VISION</strong> pour décrire les missions d'une DSI (voir chapitre 3).</p>
       <p><strong>En clair :</strong> ce n'est pas une personne mais une organisation professionnelle — vous pouvez citer « le CIGREF » comme source dès qu'on vous demande les missions ou l'organisation d'une DSI.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="aut-3">
       <div class="card-head"><h3>👤 Gartner</h3><span class="tag watch">Repère historique</span></div>
       <p>Cabinet d'analystes américain qui a inventé le terme <strong>« ERP »</strong> dans une étude publiée en 1990, deux ans avant le premier ERP commercialisé (SAP, 1992). Gartner reste aujourd'hui une référence pour évaluer les éditeurs de logiciels et les tendances technologiques.</p>
       <p><strong>En clair :</strong> un repère de date utile si on vous demande l'origine du terme ERP/PGI (voir chapitre 11).</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="aut-4">
       <div class="card-head"><h3>👤 Peter Drucker</h3><span class="tag watch">⚡ À surveiller</span></div>
       <p>Auteur de l'ouvrage <em>Au-delà du capitalisme</em>, il défend l'idée que dans la société « post-capitaliste », la <strong>connaissance</strong> est devenue la ressource la plus importante pour une entreprise — plus que le travail ou le capital financier. C'est le point de départ du chapitre sur la gestion des connaissances (voir section « À surveiller »).</p>
       <p><strong>En clair :</strong> appliquée aux tâches du quotidien, la connaissance crée de la productivité ; tournée vers l'avenir, elle devient de l'innovation.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="aut-5">
       <div class="card-head"><h3>👤 Legrenzi</h3><span class="tag watch">⚡ À surveiller</span></div>
       <p>Auteur de l'ouvrage de référence <em>Les tableaux de bord de la DSI</em>, cité dans le cours pour les 10 propriétés d'un bon indicateur et les exemples de tableaux de bord standards d'une direction informatique (voir section « À surveiller »).</p>
     </div>
@@ -1324,12 +1380,12 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   <p class="chapter-sub">Ce que le support de cours dit noir sur blanc sur la façon de traiter l'épreuve — à lire une fois, ça évite des erreurs bêtes le jour J.</p>
 
   <div class="notions">
-    <div class="card">
+    <div class="card" id="met-1">
       <div class="card-head"><h3>📋 La nature de l'épreuve</h3><span class="tag hot">À savoir</span></div>
       <p>C'est une <strong>épreuve écrite de 3 heures</strong> (coefficient 1), qui porte sur l'étude d'un cas ou de situations pratiques, avec commentaire de document(s) et/ou des questions. Ce qui est évalué : votre <strong>esprit d'analyse, de réflexion et de synthèse</strong> — mais aussi, explicitement, votre <strong>capacité à rédiger</strong>. Le contenu ET le style rédactionnel de la copie comptent tous les deux dans la note.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="met-2">
       <div class="card-head"><h3>⏱️ Le jour de l'épreuve : par où commencer</h3><span class="tag hot">🔥 Conseil clé</span></div>
       <ul class="detail-list">
         <li><strong>Lisez tout le sujet avant d'écrire</strong> — comptez environ 15 minutes. Ce n'est pas du temps perdu : ça vous permet de repérer les questions que vous maîtrisez, celles qui demandent plus de réflexion, et le barème (nombre de points) de chacune.</li>
@@ -1339,12 +1395,12 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       <p><strong>En clair (citation du cours) :</strong> « Mieux vaut rendre une copie dans laquelle vous aurez traité cinq questions à 2 points chacune que d'avoir passé votre temps à traiter à moitié une question à 10 points. »</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="met-3">
       <div class="card-head"><h3>✂️ Qualité plutôt que quantité</h3><span class="tag hot">🔥 Conseil clé</span></div>
       <p>N'écrivez pas des pages hors-sujet. <strong>Ne retranscrivez pas le cours</strong> si cela n'apporte rien à la question posée — la quantité d'écrit n'est pas déterminante, seules la <strong>qualité et la justesse</strong> des réponses comptent. C'est exactement l'esprit des exemples d'annales de cette fiche : une réponse courte mais collée précisément au cas vaut mieux qu'un déballage de cours généraliste.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="met-4">
       <div class="card-head"><h3>🖋️ Le soin de la copie</h3><span class="tag watch">À savoir</span></div>
       <ul class="detail-list">
         <li>Écriture lisible — évitez les « pattes de mouche »</li>
@@ -1354,7 +1410,7 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
       </ul>
     </div>
 
-    <div class="card">
+    <div class="card" id="met-5">
       <div class="card-head"><h3>📚 Comment se préparer en amont</h3><span class="tag watch">À savoir</span></div>
       <p>Le cours est direct sur ce point : <strong>« Il n'y a ni secret ni miracle. »</strong> Un travail régulier tout au long de l'année est nécessaire ; s'y mettre quelques semaines avant l'épreuve ne suffit pas.</p>
       <p>Méthode recommandée par le cours : après chaque lecture, faire un <strong>travail de synthèse personnel</strong> — mettre par écrit les notions principales pour se constituer ses propres fiches de révision. Le cours précise que des fiches faites soi-même sont plus efficaces que des fiches obtenues ailleurs, car leur structure correspond à votre propre logique et leur relecture réactive vos souvenirs plus facilement.</p>
@@ -1362,6 +1418,249 @@ table.chrecap-table tr:last-child td{border-bottom:none;}
   </div>
 </section>
 </div><!-- /wrap methodo -->
+
+
+<div class="wrap">
+<!-- ================= DEVOIRS DELI ================= -->
+<section class="chapter" id="deli">
+  <div class="chapter-head">
+    <span class="chapter-num">DELI</span>
+    <h2>Devoirs DELI</h2>
+  </div>
+  <span class="deli-badge">Lié aux devoirs DELI</span>
+  <p class="chapter-sub">Les notions qui sont tombées dans les deux devoirs de l'UE 535 (devoir 1 : cas Hello Bank!, devoir 2 : cas Armor-Lux), expliquées simplement. Chaque thème renvoie au chapitre du cours.</p>
+  <div class="freqbar">
+    <span class="flabel">Fréquence aux annales</span>
+    <div class="years"><span class="yr hit">2023</span><span class="yr hit">2024</span><span class="yr hit">2025</span><span class="yr hit">2026</span></div>
+    <span style="color:var(--text-faint);font-size:13px;">Des thèmes de ces devoirs (gouvernance, projet SI, MPM) sont tombés à l'examen final les 4 années.</span>
+  </div>
+
+  <h3 class="deli-h" id="deli-1"><span class="n">1</span>Ce qui est tombé</h3>
+  <p class="deli-help">Une ligne par thème. Un thème qui revient dans les deux devoirs porte le repère « tombé 2 fois ».</p>
+  <div class="chrecap" style="margin-top:0">
+    <div class="chrecap-table-wrap">
+      <table class="chrecap-table">
+        <tr><th>Thème</th><th class="yr-col">Devoir 1</th><th class="yr-col">Devoir 2</th><th>Chapitre du cours</th></tr>
+        <tr><td>T1 · Désalignement et réalignement du SI <span class="tag hot">tombé 2 fois</span></td><td class="yr-col yes">✓</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch5">Ch. 5</a> · <a class="deli-link" href="#ch6">Ch. 6</a></td></tr>
+        <tr><td>T2 · Maturité numérique</td><td class="yr-col yes">✓</td><td class="yr-col no">—</td><td><a class="deli-link" href="#ch2">Ch. 2</a></td></tr>
+        <tr><td>T3 · Cartographie du SI</td><td class="yr-col yes">✓</td><td class="yr-col no">—</td><td><a class="deli-link" href="#ch7">Ch. 7</a></td></tr>
+        <tr><td>T4 · Rapprochement de deux SI et urbanisation</td><td class="yr-col yes">✓</td><td class="yr-col no">—</td><td><a class="deli-link" href="#ch7">Ch. 7</a> · <a class="deli-link" href="#ch3">Ch. 3</a></td></tr>
+        <tr><td>T5 · Gouvernance et schéma directeur</td><td class="yr-col yes">✓</td><td class="yr-col no">—</td><td><a class="deli-link" href="#ch3">Ch. 3</a> · <a class="deli-link" href="#ch8">Ch. 8</a></td></tr>
+        <tr><td>T6 · Modéliser un processus</td><td class="yr-col yes">✓</td><td class="yr-col no">—</td><td><a class="deli-link" href="#ch4">Ch. 4</a></td></tr>
+        <tr><td>T7 · Choisir un SIRH et écrire le cahier des charges</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch11">Ch. 11</a></td></tr>
+        <tr><td>T8 · Tableau de bord de performance</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#potentiel">À surveiller</a></td></tr>
+        <tr><td>T9 · PMO et méthode de projet</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch9">Ch. 9</a></td></tr>
+        <tr><td>T10 · Planning : MPM et chemin critique</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch10">Ch. 10</a></td></tr>
+        <tr><td>T11 · Point d'étape, coûts et délais</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch10">Ch. 10</a></td></tr>
+        <tr><td>T12 · ESN, externalisation et contrat</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch11">Ch. 11</a> · <a class="deli-link" href="#potentiel">À surveiller</a></td></tr>
+        <tr><td>T13 · SaaS et IA</td><td class="yr-col no">—</td><td class="yr-col yes">✓</td><td><a class="deli-link" href="#ch2">Ch. 2</a></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3 class="deli-h" id="deli-2"><span class="n">2</span>Notions à connaître</h3>
+  <p class="deli-help">Pour chaque thème : la définition, une explication simple, puis ce qu'on a vu dans les devoirs.</p>
+  <div class="notions">
+    <div class="card" id="deli-n1">
+      <div class="card-head"><h3>T1 · Désalignement et réalignement du SI</h3><div><span class="tag watch">Devoir 1</span> <span class="tag watch">Devoir 2</span> <span class="tag hot">tombé 2 fois</span></div></div>
+      <p><strong>Définition.</strong> Un SI est désaligné quand il ne répond pas aux attentes de ceux qui l'utilisent (clients, commerciaux, dirigeants, salariés). Réaligner, c'est le remettre en phase avec la stratégie de l'entreprise. La dette technologique est un vieux système qu'on n'a jamais modernisé : il coûte de plus en plus cher à entretenir.</p>
+      <p><strong>En clair.</strong> Si le service client ne peut pas répondre en direct, ou si les RH ne savent pas gérer des saisonniers, c'est que le SI ne suit pas ce que l'entreprise veut faire. Pour réparer, on repart de la stratégie de l'entreprise, on revoit la stratégie SI pour fixer le SI visé, puis on change l'infrastructure petit à petit. C'est le mode « potentiel technologique » du modèle de Venkatraman, appelé « développement technologique » au <a class="deli-link" href="#ch6">chapitre 6</a>.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>BforBank : service client pas en temps réel, pas d'API donc pas d'innovations proposées aux clients, risque de panne très élevé, surcoût dû à la dette technologique.</li>
+        <li>Armor-Lux : le module SIRH de l'ERP gère mal les embauches saisonnières, les conventions collectives multiples, le bilan social, la politique de durabilité, le lien avec le pointage, et son reporting est pauvre. D'où l'idée d'un SIRH à part.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n2">
+      <div class="card-head"><h3>T2 · Maturité numérique</h3><div><span class="tag watch">Devoir 1</span></div></div>
+      <p><strong>Définition.</strong> La maturité numérique mesure à quel point une organisation utilise le numérique dans son activité et ses décisions. Le cours donne deux grilles : cinq stades, et une matrice à quatre cases.</p>
+      <p><strong>En clair.</strong> Plus le numérique est présent partout et décidé par la direction, plus l'entreprise est mûre. Les cinq stades, du plus faible au plus fort : 1 amorçage (quelques opérations se mettent au numérique), 2 émergent (toutes les opérations commencent à l'intégrer), 3 opérationnel (les objectifs et la planification l'intègrent), 4 avancé (des idées innovantes étendent les capacités), 5 dominant (numérique maîtrisé, position de leader). La matrice croise l'intensité digitale et l'intensité de la gestion de la transformation : Débutants (peu des deux), Imitateurs (beaucoup de projets digitaux mais sans vision commune), Conservateurs (stratégie digitale menée à côté de l'organisation), Digital Masters (stratégie digitale forte, portée par les managers). Voir le schéma 2.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Hello Bank! : tous les processus sont conçus avec les technologies de l'information et peuvent écraser la concurrence. C'est le haut de l'échelle, case Digital Masters.</li>
+        <li>BforBank : les technologies sont indispensables mais sans plus, soit le stade 3 (opérationnel), case Conservateurs.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n3">
+      <div class="card-head"><h3>T3 · Cartographie du SI</h3><div><span class="tag watch">Devoir 1</span></div></div>
+      <p><strong>Définition.</strong> La cartographie est le plan du SI : ses éléments (serveurs, applications, modules) et les liens entre eux. Elle sert de base à l'urbanisation (<a class="deli-link" href="#ch7">chapitre 7</a>).</p>
+      <p><strong>En clair.</strong> C'est comme le plan d'un quartier : on dessine chaque bâtiment (application ou serveur) et chaque route qui les relie (interface ou API). Un pointillé signale qu'il n'y a pas de liaison directe, donc de la ressaisie ou des extractions à la main. Voir le schéma 1.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>BforBank : un mainframe (gros ordinateur central) porte le logiciel de gestion des comptes. Pas d'API, donc aucun élément interconnecté. Le CRM ne communique pas avec la gestion des comptes. Deux modules (emprunts, patrimoine) ne sont reliés au mainframe que de façon indirecte.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n4">
+      <div class="card-head"><h3>T4 · Rapprochement de deux SI et urbanisation</h3><div><span class="tag watch">Devoir 1</span></div></div>
+      <p><strong>Définition.</strong> Rapprocher deux SI, c'est les faire fonctionner ensemble après un rachat ou une fusion. Un SI urbanisé est découpé en briques bien définies pour pouvoir évoluer facilement, comme les quartiers d'une ville (<a class="deli-link" href="#ch7">chapitre 7</a>). Un SI monolithique est au contraire un seul bloc : toucher à une partie oblige à tout retester.</p>
+      <p><strong>En clair.</strong> Si deux entreprises ont des SI bien rangés, avec des données repérées et des standards ouverts, on peut brancher l'un sur l'autre. Si l'un est un bloc ancien et fermé, il vaut mieux faire passer les clients vers le SI le plus moderne que d'essayer de fusionner les deux, ce qui est très complexe.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Un SI urbanisé comporte : des briques définies, un repérage des données, des mécanismes de transfert et de mise en commun, des standards ouverts, des traitements et processus prédéfinis, une cartographie.</li>
+        <li>Priorités d'un rapprochement : repérer les processus métiers, cartographier les SI, repérer les données, identifier les standards et les procédures. Sans cela, les SI restent non synchronisés, se désalignent des attentes métiers et les synergies attendues se perdent.</li>
+        <li>Hello Bank! a déjà absorbé les clients d'Orange Bank sans fusionner les SI : les clients ont migré eux-mêmes vers un compte ouvert pour eux sur la nouvelle plateforme.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n5">
+      <div class="card-head"><h3>T5 · Gouvernance et schéma directeur</h3><div><span class="tag watch">Devoir 1</span></div></div>
+      <p><strong>Définition.</strong> La gouvernance dit qui décide quoi pour le SI (<a class="deli-link" href="#ch3">chapitre 3</a>). La DSI (direction des systèmes d'information) est le service qui pilote le SI. Le schéma directeur est le plan de développement du SI sur les prochaines années, avec des objectifs à long terme de 3 à 5 ans (<a class="deli-link" href="#ch8">chapitre 8</a>).</p>
+      <p><strong>En clair.</strong> Après un rachat, il faut décider qui pilote le SI de l'ensemble : une seule DSI vaut mieux que deux. Un SI centralisé diffuse vite les bonnes pratiques et permet de contrôler les évolutions (sécurité, conformité). Le schéma directeur, lui, répond à la question « où veut-on que le SI soit dans 3 à 5 ans, et par quels projets ? ».</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Gouvernance après le rapprochement : la DSI de Hello Bank! absorbe celle de BforBank, avec un SI centralisé.</li>
+        <li>Objectifs d'un schéma directeur pour la banque : intégrer plus d'IA, développer une informatique durable, renforcer la sécurité, réussir le rapprochement, amplifier la « cloudification » (mettre de plus en plus d'applications et de données dans le cloud).</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n6">
+      <div class="card-head"><h3>T6 · Modéliser un processus</h3><div><span class="tag watch">Devoir 1</span></div></div>
+      <p><strong>Définition.</strong> Modéliser un processus, c'est le dessiner étape par étape. Dans le devoir 1, c'est le schéma événement-résultat de Merise (modèle conceptuel des traitements) : un événement déclenche une opération, et l'opération donne des résultats selon une règle d'émission (OK ou NON). Le <a class="deli-link" href="#ch4">chapitre 4</a> présente aussi le BPMN.</p>
+      <p><strong>En clair.</strong> On lit le schéma de haut en bas : quelque chose arrive (le dossier est complet), on fait une action (saisir le dossier), et selon le contrôle on obtient un résultat (dossier à analyser, mis en attente ou courrier de rejet). Voir le schéma 3.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Processus d'ouverture d'un compte professionnel chez BforBank : dossier papier, ressaisie à la main, dossier qui attend entre les services, courriers, 10 à 15 jours avant d'avoir un compte.</li>
+        <li>Améliorations par la digitalisation : télécharger le dossier en PDF dès le départ, faire saisir les informations par le demandeur, vérifier automatiquement les pièces d'identité, utiliser la signature électronique.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n7">
+      <div class="card-head"><h3>T7 · Choisir un SIRH et écrire le cahier des charges</h3><div><span class="tag watch">Devoir 2</span></div></div>
+      <p><strong>Définition.</strong> Un SIRH est le logiciel qui gère les ressources humaines : paie, temps de travail, recrutement (<a class="deli-link" href="#ch11">chapitre 11</a>). Il peut être installé chez l'entreprise (« résident » ou on-premise) ou hébergé chez un prestataire (cloud). L'éditeur crée le logiciel, l'intégrateur l'installe et le paramètre. La licence est le droit d'utiliser le logiciel. Le cahier des charges décrit ce qu'on attend du logiciel et de ses fournisseurs.</p>
+      <p><strong>En clair.</strong> Avant d'acheter un logiciel, on écrit ce qu'on veut, on vérifie qu'il s'accroche aux autres logiciels, qu'il tient la charge, et on fixe par contrat ce que l'éditeur et l'intégrateur doivent garantir.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Attentes vis-à-vis du SIRH : s'intégrer aux autres applications (surtout l'ERP), être dimensionné pour le nombre d'utilisateurs, accepter des développements spécifiques, choix du type de licence, choix cloud ou on-premise.</li>
+        <li>Enjeux du projet : stratégique (alignement avec des besoins métiers devenus complexes), technique (compatibilité avec l'informatique existante, logicielle et matérielle), organisationnel (solution résidente ou cloud).</li>
+        <li>Clauses techniques envers l'éditeur et l'intégrateur : dimensionnement, disponibilité de l'application, qualité des prestations, mode d'accès (on-premise ou cloud), maintenance, formation des utilisateurs.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n8">
+      <div class="card-head"><h3>T8 · Tableau de bord de performance</h3><div><span class="tag watch">Devoir 2</span></div></div>
+      <p><strong>Définition.</strong> Un tableau de bord est un petit ensemble d'indicateurs qui permet de suivre la performance d'un outil. Le taux de disponibilité est la part du temps où le logiciel est utilisable. Le taux de fiabilité est la part des opérations faites sans erreur.</p>
+      <p><strong>En clair.</strong> C'est le tableau de bord d'une voiture : quelques chiffres bien choisis qui disent si tout va bien. Pour un logiciel, on compare ce qu'on en attendait et ce qu'il fait vraiment. Les propriétés d'un bon indicateur sont dans le chapitre <a class="deli-link" href="#potentiel">À surveiller</a>.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Indicateurs pour suivre le SIRH : temps pour réaliser les fonctions de base, taux de disponibilité, taux de fiabilité, satisfaction des utilisateurs, volume de transactions (fiches de paie, extractions), coût par utilisateur ou par traitement.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n9">
+      <div class="card-head"><h3>T9 · PMO et méthode de projet</h3><div><span class="tag watch">Devoir 2</span></div></div>
+      <p><strong>Définition.</strong> Le PMO (Project Management Office) est la fonction qui aide à piloter les projets. Le <a class="deli-link" href="#ch9">chapitre 9</a> le décrit comme celle qui s'occupe du processus du projet : méthodes, outils, indicateurs. Dans le devoir 2 il est aussi présenté comme une interface entre la maîtrise d'œuvre (MOE) et le client, plutôt technique. La méthode en cascade (cycle en V) enchaîne les étapes l'une après l'autre. La méthode agile avance par petites étapes en discutant sans cesse avec le client.</p>
+      <p><strong>En clair.</strong> Un PMO est utile si l'entreprise a peu d'expérience des projets. La cascade convient quand les besoins sont connus et standards, comme pour un progiciel. L'agile convient quand les besoins sont flous et à découvrir en route.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Armor-Lux a peu d'expérience en projets informatiques et envisage d'embaucher un PMO, alors que l'ESN apporte déjà un scrum master (chef de projet agile).</li>
+        <li>Pour installer un progiciel SIRH aux besoins standards, la méthode en cascade est préférée à l'agile.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n10">
+      <div class="card-head"><h3>T10 · Planning : MPM et chemin critique</h3><div><span class="tag watch">Devoir 2</span></div></div>
+      <p><strong>Définition.</strong> Le diagramme MPM place les tâches avec leur durée et leurs antériorités (la tâche qui doit finir avant). Pour chaque tâche, il donne un début au plus tôt et un début au plus tard. Le chemin critique est la suite de tâches sans marge : un retard sur l'une d'elles retarde tout le projet (<a class="deli-link" href="#ch10">chapitre 10</a>).</p>
+      <p><strong>En clair.</strong> Pense à une recette : on ne peut pas napper le gâteau avant de l'avoir cuit. Les tâches critiques sont celles où le moindre retard décale la fin. Les autres ont du mou, c'est la marge. Voir les formules et le schéma 4.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Projet SIRH d'Armor-Lux : 13 tâches (A à M), durée totale 190 unités de temps.</li>
+        <li>Chemin critique : A, B, G, I, J, K, puis E et L en parallèle, puis F. Marges des autres tâches : M 50, C 100, H 40, D 20.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n11">
+      <div class="card-head"><h3>T11 · Point d'étape, coûts et délais</h3><div><span class="tag watch">Devoir 2</span></div></div>
+      <p><strong>Définition.</strong> Un point d'étape (ou jalon) est une date où l'on compare l'avancement réel au plan. On utilise trois montants : CPTP (coût prévu du travail prévu), CPTE (coût prévu du travail effectué) et CRTE (coût réel du travail effectué). Le Gantt est un diagramme à barres qui place chaque tâche dans le temps.</p>
+      <p><strong>En clair.</strong> À une date donnée, on se demande : ce qu'on devait avoir fait (CPTP), ce qu'on a fait en réalité (CPTE), ce que ça nous a coûté (CRTE). Comparer CRTE à CPTE donne l'écart de coût. Comparer CPTE à CPTP donne l'écart de délai. Voir les formules et le schéma 5.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Point d'étape du projet SIRH à la 110e unité de temps : il tombe après la fin de I, H et C, et au moment où D, J et M démarrent, donc sur la fin d'un livrable important.</li>
+        <li>Résultat : écart total −350 000 €, une économie seulement apparente. Elle cache un dérapage de coût de +18 000 € et un retard de −368 000 € venant de la tâche I, faite à 20 % au lieu de 100 %.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n12">
+      <div class="card-head"><h3>T12 · ESN, externalisation et contrat</h3><div><span class="tag watch">Devoir 2</span></div></div>
+      <p><strong>Définition.</strong> Une ESN (entreprise de services du numérique) réalise des projets informatiques pour ses clients. Faire appel à elle, c'est externaliser, c'est-à-dire confier un travail à un tiers (voir le <a class="deli-link" href="#ch11">chapitre 11</a> et <a class="deli-link" href="#potentiel">À surveiller</a>). La réversibilité est la possibilité, à la fin du contrat, de récupérer ses données et de reprendre la main ou de passer à un autre prestataire.</p>
+      <p><strong>En clair.</strong> Choisir une ESN, c'est choisir un partenaire sur trois critères : sa compétence, sa disponibilité et son prix. Un tarif élevé ou un lien d'amitié entre dirigeants ne prouve pas la qualité. Et comme on confie une partie de son SI à un tiers, il faut protéger le contrat.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Critères de choix : compétence, capacité d'intervention, coût. L'ESN du devoir était chère, spécialisée dans les données et pas dans les SIRH, et disponible seulement tard.</li>
+        <li>Risques de l'externalisation : perte de compétences, qualité de prestation défaillante, coûts plus élevés, dépendance envers le prestataire, économies et améliorations non répercutées.</li>
+        <li>Clauses pour sécuriser le contrat : réversibilité, garantie de qualité, niveau de performance attendu avec des indicateurs formels, revalorisation des tarifs.</li>
+      </ul>
+    </div>
+    <div class="card" id="deli-n13">
+      <div class="card-head"><h3>T13 · SaaS et IA</h3><div><span class="tag watch">Devoir 2</span></div></div>
+      <p><strong>Définition.</strong> Le SaaS (Software as a Service) est un logiciel utilisé via une plateforme partagée entre clients, avec un paiement à l'usage (<a class="deli-link" href="#ch2">chapitre 2</a>). L'IA agentique est une IA qui exécute des actions seule. La « SaaSpocalypse » est la crainte que l'IA remette en cause le modèle SaaS.</p>
+      <p><strong>En clair.</strong> Si une IA peut faire le travail d'un logiciel, pourquoi payer un abonnement par utilisateur ? C'est la peur des éditeurs de logiciels. Mais rien n'est joué : certains y gagneront, d'autres y perdront. Pour les clients, l'IA peut même limiter la hausse des prix facturés par les prestataires cloud.</p>
+      <p><strong>Vu dans les devoirs.</strong></p>
+      <ul class="detail-list">
+        <li>Article sur Atlassian : l'action a perdu près de 60 % en un an, mais le chiffre d'affaires a progressé de 32 % au dernier trimestre.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="deli-h" id="deli-3"><span class="n">3</span>Formules</h3>
+  <p class="deli-help">Les formules utilisées dans les devoirs, avec un exemple refait pas à pas à partir du cas Armor-Lux.</p>
+  <div class="notions">
+    <div class="card" id="deli-f1">
+      <div class="card-head"><h3>Dates au plus tôt, au plus tard et marge (MPM)</h3><div><span class="tag watch">Devoir 2</span></div></div>
+      <p>Un antécédent est une tâche qui doit finir avant. Un successeur est une tâche qui vient après. La fin d'une tâche est son début plus sa durée.</p>
+      <div class="formula">Début au plus tôt = plus grande fin au plus tôt des antécédents<small>On avance de gauche à droite. Une tâche sans antécédent commence à 0.</small></div>
+      <div class="formula">Début au plus tard = plus petit début au plus tard des successeurs − durée de la tâche<small>On recule de droite à gauche. La dernière tâche finit à la date de fin du projet.</small></div>
+      <div class="formula">Marge totale = début au plus tard − début au plus tôt<small>Marge = 0 : la tâche est critique. Marge &gt; 0 : la tâche peut glisser de cette durée sans retarder le projet.</small></div>
+      <p><strong>Quand l'utiliser.</strong> Pour repérer les tâches critiques d'un projet.</p>
+      <div class="example"><b>Exemple pas à pas, tâche D (durée 40).</b><br>
+        1. Antécédents de D : C (début 10, durée 20, fin 30), H (début 40, durée 50, fin 90), I (début 80, durée 30, fin 110).<br>
+        2. Début au plus tôt de D = la plus grande fin = 110.<br>
+        3. D précède E, qui commence au plus tard à 170. Début au plus tard de D = 170 − 40 = 130.<br>
+        4. Marge de D = 130 − 110 = 20. D n'est pas critique.<br>
+        <b>Autre exemple, tâche M (durée 30).</b> Début au plus tôt 110. M finit le projet, qui se termine à 190 : début au plus tard = 190 − 30 = 160. Marge = 160 − 110 = 50.</div>
+    </div>
+    <div class="card" id="deli-f2">
+      <div class="card-head"><h3>Coûts et écarts (valeur acquise)</h3><div><span class="tag watch">Devoir 2</span></div></div>
+      <div class="formula">CPTP = budget du travail prévu à cette date<small>Coût prévu du travail prévu : ce que le plan dit qu'on aurait dû faire, au prix du budget.</small></div>
+      <div class="formula">CPTE = somme (budget de la tâche × % d'avancement réel)<small>Coût prévu du travail effectué : ce qu'on a vraiment fait, au prix du budget.</small></div>
+      <div class="formula">CRTE = ce qu'on a réellement dépensé pour le travail fait<small>Coût réel du travail effectué.</small></div>
+      <div class="formula">Écart sur coût = CRTE − CPTE<small>Positif : on dépense plus que prévu pour ce qui est fait (dépassement).</small></div>
+      <div class="formula">Écart sur délai = CPTE − CPTP<small>Négatif : on a fait moins de travail que prévu (retard).</small></div>
+      <div class="formula">Écart total = CRTE − CPTP = écart sur coût + écart sur délai<small>Il peut paraître bon alors que les deux écarts partent dans des sens opposés.</small></div>
+      <p><strong>Quand l'utiliser.</strong> À chaque point d'étape, pour savoir si le projet est en avance, en retard, en dépassement ou en économie.</p>
+      <div class="example"><b>Exemple pas à pas, point d'étape à 110 (montants en euros).</b>
+        <table class="mini">
+          <tr><th>Tâche</th><th class="num">Budget</th><th class="num">Avancement réel</th><th class="num">Coût réel</th></tr>
+          <tr><td>A</td><td class="num">120 000</td><td class="num">100 %</td><td class="num">130 000</td></tr>
+          <tr><td>B</td><td class="num">500 000</td><td class="num">100 %</td><td class="num">515 000</td></tr>
+          <tr><td>C</td><td class="num">300 000</td><td class="num">100 %</td><td class="num">312 000</td></tr>
+          <tr><td>G</td><td class="num">450 000</td><td class="num">100 %</td><td class="num">465 000</td></tr>
+          <tr><td>H</td><td class="num">650 000</td><td class="num">100 %</td><td class="num">670 000</td></tr>
+          <tr><td>I</td><td class="num">460 000</td><td class="num">20 %</td><td class="num">38 000</td></tr>
+        </table>
+        1. CPTP : à la date 110, A, B, C, G, H et I devraient être finies à 100 %. 120 000 + 500 000 + 300 000 + 450 000 + 650 000 + 460 000 = 2 480 000.<br>
+        2. CPTE : A, B, C, G, H sont finies, soit 2 020 000. I est faite à 20 % : 0,20 × 460 000 = 92 000. Total 2 112 000.<br>
+        3. CRTE : 130 000 + 515 000 + 312 000 + 465 000 + 670 000 + 38 000 = 2 130 000.<br>
+        4. Écart sur coût = 2 130 000 − 2 112 000 = +18 000, soit 18 000 / 2 112 000 = 0,85 %.<br>
+        5. Écart sur délai = 2 112 000 − 2 480 000 = −368 000. Contrôle : I est en retard de 80 % de 460 000 = 368 000.<br>
+        6. Écart total = 2 130 000 − 2 480 000 = −350 000, soit −14,1 % de 2 480 000. Contrôle : 18 000 − 368 000 = −350 000.</div>
+    </div>
+  </div>
+
+  <h3 class="deli-h" id="deli-4"><span class="n">4</span>Schémas</h3>
+  <p class="deli-help">Les cinq schémas vus dans les devoirs, redessinés, chacun avec un exemple simple.</p>
+  <div class="deli-grid">
+    <h4 class="deli-h4">Schéma 1 · Cartographie du SI de BforBank (devoir 1)</h4>
+    <div class="deli-fig"><svg class="dsvg" viewBox="0 0 520 300" role="img" aria-label="Cartographie du SI de BforBank : un mainframe central, un CRM et deux modules reliés de façon indirecte"><rect class="box" x="210" y="95" width="160" height="100" rx="4"/><text x="290" y="140" text-anchor="middle" class="bold">MAINFRAME</text><text x="290" y="158" text-anchor="middle" class="dim">gestion des comptes</text><rect class="box" x="20" y="30" width="120" height="44" rx="4"/><text x="80" y="57" text-anchor="middle" class="bold">EMPRUNTS</text><rect class="box" x="20" y="210" width="120" height="44" rx="4"/><text x="80" y="237" text-anchor="middle" class="bold">CRM</text><rect class="box" x="225" y="235" width="130" height="44" rx="4"/><text x="290" y="262" text-anchor="middle" class="bold">PATRIMOINE</text><line class="ln dash" x1="140" y1="52" x2="210" y2="120"/><line class="ln dash" x1="140" y1="232" x2="210" y2="170"/><line class="ln dash" x1="290" y1="235" x2="290" y2="195"/><line class="ln dash" x1="330" y1="30" x2="360" y2="30"/><text x="366" y="27" text-anchor="start" class="dim">Pointillé :</text><text x="366" y="41" text-anchor="start" class="dim">pas d'interface directe</text></svg><div class="example"><b>Exemple simple.</b> Dans une petite boutique, la caisse, le stock et la comptabilité sont trois logiciels. Si rien ne les relie, on ressaisit tout à la main : sur la carte, ce sont des traits en pointillé.</div></div>
+    <h4 class="deli-h4">Schéma 2 · Matrice de maturité digitale (devoir 1)</h4>
+    <div class="deli-fig"><svg class="dsvg" viewBox="0 0 560 335" role="img" aria-label="Matrice de maturité digitale : Imitateurs, Digital Masters, Débutants, Conservateurs"><line class="ln" x1="40" y1="305" x2="40" y2="14"/><polygon class="ahp" points="40.0,14.0 44.2,23.0 35.8,23.0"/><line class="ln" x1="40" y1="305" x2="552" y2="305"/><polygon class="ahp" points="552.0,305.0 543.0,309.2 543.0,300.8"/><text x="14" y="160" text-anchor="middle" class="dim" transform="rotate(-90 14 160)">Intensité digitale</text><text x="300" y="326" text-anchor="middle" class="dim">Intensité de la gestion de la transformation</text><rect class="cell" x="50" y="20" width="245" height="130" rx="8"/><text x="172" y="46" text-anchor="middle" class="bold">IMITATEURS</text><text x="172" y="68" text-anchor="middle" class="dim">Projets digitaux sans vision</text><text x="172" y="83" text-anchor="middle" class="dim">globale et sans partage avec</text><text x="172" y="98" text-anchor="middle" class="dim">les managers</text><rect class="cell hl" x="305" y="20" width="245" height="130" rx="8"/><text x="427" y="46" text-anchor="middle" class="bold">DIGITAL MASTERS</text><text x="427" y="68" text-anchor="middle" class="dim">Stratégie digitale forte, en</text><text x="427" y="83" text-anchor="middle" class="dim">lien avec la stratégie et</text><text x="427" y="98" text-anchor="middle" class="dim">portée par les managers</text><rect class="tagbox" x="377" y="116" width="100" height="22" rx="11"/><text x="427" y="131" text-anchor="middle" class="tagtxt">Hello Bank!</text><rect class="cell" x="50" y="160" width="245" height="130" rx="8"/><text x="172" y="186" text-anchor="middle" class="bold">DÉBUTANTS</text><text x="172" y="208" text-anchor="middle" class="dim">Quelques expérimentations</text><text x="172" y="223" text-anchor="middle" class="dim">sans volonté du management</text><rect class="cell hl" x="305" y="160" width="245" height="130" rx="8"/><text x="427" y="186" text-anchor="middle" class="bold">CONSERVATEURS</text><text x="427" y="208" text-anchor="middle" class="dim">Stratégie digitale en parallèle</text><text x="427" y="223" text-anchor="middle" class="dim">de l'organisation</text><rect class="tagbox" x="377" y="256" width="100" height="22" rx="11"/><text x="427" y="271" text-anchor="middle" class="tagtxt">BforBank</text></svg><div class="example"><b>Exemple simple.</b> Une boutique avec un site, une appli et des réseaux sociaux créés au coup par coup, sans plan commun et sans que la direction s'en occupe, est un Imitateur. Si la direction pilote le numérique dans la stratégie, c'est un Digital Master.</div></div>
+    <h4 class="deli-h4">Schéma 3 · Schéma événement-résultat : ouverture d'un compte professionnel (devoir 1)</h4>
+    <div class="deli-fig"><svg class="dsvg" viewBox="0 0 470 570" role="img" aria-label="Schéma événement-résultat du processus d'ouverture de compte professionnel"><ellipse class="ell" cx="200" cy="34" rx="72" ry="24"/><text x="200" y="31" text-anchor="middle" class="it">Dossier</text><text x="200" y="45" text-anchor="middle" class="it">complété</text><line class="ln" x1="200" y1="58" x2="200" y2="86"/><polygon class="ahp" points="200.0,86.0 195.8,77.0 204.2,77.0"/><rect class="box" x="110" y="86" width="180" height="104"/><line class="ln" x1="110" y1="120" x2="290" y2="120" /><line class="ln" x1="110" y1="160" x2="290" y2="160" /><line class="ln" x1="200" y1="160" x2="200" y2="190" /><text x="200" y="108" text-anchor="middle" class="it bold">SAISIE DOSSIER</text><text x="155" y="180" text-anchor="middle" class="bold">OK</text><text x="245" y="180" text-anchor="middle" class="bold">NON</text><ellipse class="ell" cx="68" cy="262" rx="60" ry="26"/><text x="68" y="259" text-anchor="middle" class="it">Dossier</text><text x="68" y="273" text-anchor="middle" class="it">à analyser</text><ellipse class="ell" cx="200" cy="262" rx="62" ry="26"/><text x="200" y="259" text-anchor="middle" class="it">Dossier mis</text><text x="200" y="273" text-anchor="middle" class="it">en attente</text><ellipse class="ell" cx="332" cy="262" rx="58" ry="26"/><text x="332" y="259" text-anchor="middle" class="it">Courrier</text><text x="332" y="273" text-anchor="middle" class="it">de rejet</text><line class="ln" x1="155" y1="190" x2="82" y2="237"/><polygon class="ahp" points="82.0,237.0 87.3,228.6 91.8,235.7"/><line class="ln" x1="245" y1="190" x2="206" y2="237"/><polygon class="ahp" points="206.0,237.0 208.5,227.4 215.0,232.8"/><line class="ln" x1="245" y1="190" x2="322" y2="237"/><polygon class="ahp" points="322.0,237.0 312.1,235.9 316.5,228.7"/><path class="ln" d="M390 262 H440 V34 H273"/><polygon class="ahp" points="273.0,34.0 282.0,29.8 282.0,38.2"/><line class="ln" x1="68" y1="288" x2="140" y2="360"/><polygon class="ahp" points="140.0,360.0 130.7,356.6 136.6,350.7"/><rect class="box" x="110" y="360" width="180" height="94"/><line class="ln" x1="110" y1="394" x2="290" y2="394" /><line class="ln" x1="110" y1="424" x2="290" y2="424" /><line class="ln" x1="200" y1="424" x2="200" y2="454" /><text x="200" y="382" text-anchor="middle" class="it bold">ANALYSE CONFORMITÉ</text><text x="155" y="444" text-anchor="middle" class="bold">OK</text><text x="245" y="444" text-anchor="middle" class="bold">NON</text><ellipse class="ell" cx="68" cy="530" rx="60" ry="26"/><text x="68" y="527" text-anchor="middle" class="it">Dossier</text><text x="68" y="541" text-anchor="middle" class="it">à signer</text><ellipse class="ell" cx="332" cy="530" rx="58" ry="26"/><text x="332" y="527" text-anchor="middle" class="it">Courrier</text><text x="332" y="541" text-anchor="middle" class="it">de rejet</text><line class="ln" x1="155" y1="454" x2="78" y2="504"/><polygon class="ahp" points="78.0,504.0 83.3,495.6 87.8,502.6"/><line class="ln" x1="245" y1="454" x2="322" y2="504"/><polygon class="ahp" points="322.0,504.0 312.2,502.6 316.7,495.6"/></svg><div class="example"><b>Lire le schéma.</b> Ellipse du haut : l'événement qui déclenche. Rectangle : l'opération, avec ses deux cas OK et NON. Ellipses du bas : les résultats. Le courrier de rejet renvoie le client au début.<br><br><b>Exemple simple.</b> Une demande de carte de bibliothèque : le formulaire déposé est l'événement, le contrôle des pièces est l'opération. OK : carte à éditer. NON : courrier de rejet.</div></div>
+    <h4 class="deli-h4">Schéma 4 · Diagramme MPM du projet SIRH (devoir 2)</h4>
+    <div class="deli-scroll"><svg class="dsvg wide" viewBox="0 0 1000 400" role="img" aria-label="Diagramme MPM du projet SIRH Armor-Lux avec le chemin critique"><line class="ln crit" x1="96" y1="173" x2="122" y2="228"/><polygon class="ahp crit" points="122.0,228.0 114.4,221.7 122.0,218.1"/><line class="ln" x1="96" y1="173" x2="122" y2="63"/><polygon class="ahp" points="122.0,63.0 124.0,72.7 115.8,70.8"/><line class="ln" x1="96" y1="173" x2="234" y2="128"/><polygon class="ahp" points="234.0,128.0 226.7,134.8 224.1,126.8"/><line class="ln" x1="208" y1="228" x2="234" y2="128"/><polygon class="ahp" points="234.0,128.0 235.8,137.8 227.7,135.7"/><line class="ln crit" x1="208" y1="228" x2="234" y2="293"/><polygon class="ahp crit" points="234.0,293.0 226.8,286.2 234.6,283.1"/><line class="ln crit" x1="320" y1="293" x2="346" y2="293"/><polygon class="ahp crit" points="346.0,293.0 337.0,297.2 337.0,288.8"/><line class="ln" x1="208" y1="63" x2="458" y2="63"/><polygon class="ahp" points="458.0,63.0 449.0,67.2 449.0,58.8"/><line class="ln" x1="320" y1="128" x2="458" y2="63"/><polygon class="ahp" points="458.0,63.0 451.6,70.6 448.1,63.0"/><line class="ln" x1="432" y1="293" x2="458" y2="63"/><polygon class="ahp" points="458.0,63.0 461.2,72.4 452.8,71.5"/><line class="ln crit" x1="432" y1="293" x2="458" y2="208"/><polygon class="ahp crit" points="458.0,208.0 459.4,217.8 451.4,215.4"/><line class="ln" x1="432" y1="293" x2="458" y2="358"/><polygon class="ahp" points="458.0,358.0 450.8,351.2 458.6,348.1"/><line class="ln crit" x1="544" y1="208" x2="570" y2="163"/><polygon class="ahp crit" points="570.0,163.0 569.1,172.9 561.9,168.7"/><line class="ln" x1="544" y1="208" x2="682" y2="300"/><polygon class="ahp" points="682.0,300.0 672.2,298.5 676.8,291.5"/><line class="ln crit" x1="656" y1="163" x2="682" y2="300"/><polygon class="ahp crit" points="682.0,300.0 676.2,291.9 684.4,290.4"/><line class="ln crit" x1="656" y1="163" x2="682" y2="123"/><polygon class="ahp crit" points="682.0,123.0 680.6,132.8 673.6,128.3"/><line class="ln" x1="544" y1="63" x2="682" y2="123"/><polygon class="ahp" points="682.0,123.0 672.1,123.3 675.4,115.6"/><line class="ln crit" x1="768" y1="123" x2="794" y2="193"/><polygon class="ahp crit" points="794.0,193.0 786.9,186.0 794.8,183.1"/><line class="ln crit" x1="768" y1="300" x2="794" y2="193"/><polygon class="ahp crit" points="794.0,193.0 796.0,202.7 787.8,200.8"/><line class="ln crit" x1="880" y1="193" x2="906" y2="193"/><polygon class="ahp crit" points="906.0,193.0 897.0,197.2 897.0,188.8"/><path class="ln" d="M544 358 H949 V216"/><polygon class="ahp" points="949.0,216.0 953.2,225.0 944.8,225.0"/><rect class="box crit" x="10" y="150" width="86" height="46" rx="3"/><line class="ln" x1="10" y1="173" x2="96" y2="173"/><line class="ln" x1="53" y1="173" x2="53" y2="196"/><text x="53" y="166" text-anchor="middle" class="bold">A</text><text x="31" y="189" text-anchor="middle">0</text><text x="74" y="189" text-anchor="middle">0</text><rect class="box" x="122" y="40" width="86" height="46" rx="3"/><line class="ln" x1="122" y1="63" x2="208" y2="63"/><line class="ln" x1="165" y1="63" x2="165" y2="86"/><text x="165" y="56" text-anchor="middle" class="bold">C</text><text x="143" y="79" text-anchor="middle">10</text><text x="186" y="79" text-anchor="middle">110</text><rect class="box crit" x="122" y="205" width="86" height="46" rx="3"/><line class="ln" x1="122" y1="228" x2="208" y2="228"/><line class="ln" x1="165" y1="228" x2="165" y2="251"/><text x="165" y="221" text-anchor="middle" class="bold">B</text><text x="143" y="244" text-anchor="middle">10</text><text x="186" y="244" text-anchor="middle">10</text><rect class="box" x="234" y="105" width="86" height="46" rx="3"/><line class="ln" x1="234" y1="128" x2="320" y2="128"/><line class="ln" x1="277" y1="128" x2="277" y2="151"/><text x="277" y="121" text-anchor="middle" class="bold">H</text><text x="255" y="144" text-anchor="middle">40</text><text x="298" y="144" text-anchor="middle">80</text><rect class="box crit" x="234" y="270" width="86" height="46" rx="3"/><line class="ln" x1="234" y1="293" x2="320" y2="293"/><line class="ln" x1="277" y1="293" x2="277" y2="316"/><text x="277" y="286" text-anchor="middle" class="bold">G</text><text x="255" y="309" text-anchor="middle">40</text><text x="298" y="309" text-anchor="middle">40</text><rect class="box crit" x="346" y="270" width="86" height="46" rx="3"/><line class="ln" x1="346" y1="293" x2="432" y2="293"/><line class="ln" x1="389" y1="293" x2="389" y2="316"/><text x="389" y="286" text-anchor="middle" class="bold">I</text><text x="367" y="309" text-anchor="middle">80</text><text x="410" y="309" text-anchor="middle">80</text><rect class="box" x="458" y="40" width="86" height="46" rx="3"/><line class="ln" x1="458" y1="63" x2="544" y2="63"/><line class="ln" x1="501" y1="63" x2="501" y2="86"/><text x="501" y="56" text-anchor="middle" class="bold">D</text><text x="479" y="79" text-anchor="middle">110</text><text x="522" y="79" text-anchor="middle">130</text><rect class="box crit" x="458" y="185" width="86" height="46" rx="3"/><line class="ln" x1="458" y1="208" x2="544" y2="208"/><line class="ln" x1="501" y1="208" x2="501" y2="231"/><text x="501" y="201" text-anchor="middle" class="bold">J</text><text x="479" y="224" text-anchor="middle">110</text><text x="522" y="224" text-anchor="middle">110</text><rect class="box" x="458" y="335" width="86" height="46" rx="3"/><line class="ln" x1="458" y1="358" x2="544" y2="358"/><line class="ln" x1="501" y1="358" x2="501" y2="381"/><text x="501" y="351" text-anchor="middle" class="bold">M</text><text x="479" y="374" text-anchor="middle">110</text><text x="522" y="374" text-anchor="middle">160</text><rect class="box crit" x="570" y="140" width="86" height="46" rx="3"/><line class="ln" x1="570" y1="163" x2="656" y2="163"/><line class="ln" x1="613" y1="163" x2="613" y2="186"/><text x="613" y="156" text-anchor="middle" class="bold">K</text><text x="591" y="179" text-anchor="middle">150</text><text x="634" y="179" text-anchor="middle">150</text><rect class="box crit" x="682" y="100" width="86" height="46" rx="3"/><line class="ln" x1="682" y1="123" x2="768" y2="123"/><line class="ln" x1="725" y1="123" x2="725" y2="146"/><text x="725" y="116" text-anchor="middle" class="bold">E</text><text x="703" y="139" text-anchor="middle">170</text><text x="746" y="139" text-anchor="middle">170</text><rect class="box crit" x="682" y="277" width="86" height="46" rx="3"/><line class="ln" x1="682" y1="300" x2="768" y2="300"/><line class="ln" x1="725" y1="300" x2="725" y2="323"/><text x="725" y="293" text-anchor="middle" class="bold">L</text><text x="703" y="316" text-anchor="middle">170</text><text x="746" y="316" text-anchor="middle">170</text><rect class="box crit" x="794" y="170" width="86" height="46" rx="3"/><line class="ln" x1="794" y1="193" x2="880" y2="193"/><line class="ln" x1="837" y1="193" x2="837" y2="216"/><text x="837" y="186" text-anchor="middle" class="bold">F</text><text x="815" y="209" text-anchor="middle">180</text><text x="858" y="209" text-anchor="middle">180</text><rect class="box crit" x="906" y="170" width="86" height="46" rx="3"/><line class="ln" x1="906" y1="193" x2="992" y2="193"/><line class="ln" x1="949" y1="193" x2="949" y2="216"/><text x="949" y="186" text-anchor="middle" class="bold">FIN</text><text x="927" y="209" text-anchor="middle">190</text><text x="970" y="209" text-anchor="middle">190</text><rect class="box crit" x="10" y="12" width="22" height="14" rx="2"/><text x="40" y="24" text-anchor="start" class="dim">tâche critique (marge 0)</text><text x="10" y="392" text-anchor="start" class="dim">Chaque boîte : début au plus tôt | début au plus tard</text></svg></div>
+    <div class="example" style="margin-top:10px"><b>Lire une boîte.</b> La lettre est la tâche. À gauche, le début au plus tôt, à droite, le début au plus tard. Sur le chemin critique les deux nombres sont égaux : la tâche J (110 | 110) ne peut prendre aucun retard. La tâche M (110 | 160) peut glisser de 50.</div>
+    <h4 class="deli-h4">Schéma 5 · Diagramme de Gantt et point d'étape à 110 (devoir 2)</h4>
+    <div class="deli-scroll"><svg class="dsvg wide" viewBox="0 0 760 330" role="img" aria-label="Diagramme de Gantt du projet SIRH avec le point d'étape à la 110e unité de temps"><line class="grid" x1="56.0" y1="34" x2="56.0" y2="287"/><line class="grid" x1="92.0" y1="34" x2="92.0" y2="287"/><text x="92.0" y="28" text-anchor="middle" class="dim small">10</text><line class="grid" x1="128.0" y1="34" x2="128.0" y2="287"/><text x="128.0" y="28" text-anchor="middle" class="dim small">20</text><line class="grid" x1="164.0" y1="34" x2="164.0" y2="287"/><text x="164.0" y="28" text-anchor="middle" class="dim small">30</text><line class="grid" x1="200.0" y1="34" x2="200.0" y2="287"/><text x="200.0" y="28" text-anchor="middle" class="dim small">40</text><line class="grid" x1="236.0" y1="34" x2="236.0" y2="287"/><text x="236.0" y="28" text-anchor="middle" class="dim small">50</text><line class="grid" x1="272.0" y1="34" x2="272.0" y2="287"/><text x="272.0" y="28" text-anchor="middle" class="dim small">60</text><line class="grid" x1="308.0" y1="34" x2="308.0" y2="287"/><text x="308.0" y="28" text-anchor="middle" class="dim small">70</text><line class="grid" x1="344.0" y1="34" x2="344.0" y2="287"/><text x="344.0" y="28" text-anchor="middle" class="dim small">80</text><line class="grid" x1="380.0" y1="34" x2="380.0" y2="287"/><text x="380.0" y="28" text-anchor="middle" class="dim small">90</text><line class="grid" x1="416.0" y1="34" x2="416.0" y2="287"/><text x="416.0" y="28" text-anchor="middle" class="dim small">100</text><line class="grid" x1="452.0" y1="34" x2="452.0" y2="287"/><text x="452.0" y="28" text-anchor="middle" class="dim small">110</text><line class="grid" x1="488.0" y1="34" x2="488.0" y2="287"/><text x="488.0" y="28" text-anchor="middle" class="dim small">120</text><line class="grid" x1="524.0" y1="34" x2="524.0" y2="287"/><text x="524.0" y="28" text-anchor="middle" class="dim small">130</text><line class="grid" x1="560.0" y1="34" x2="560.0" y2="287"/><text x="560.0" y="28" text-anchor="middle" class="dim small">140</text><line class="grid" x1="596.0" y1="34" x2="596.0" y2="287"/><text x="596.0" y="28" text-anchor="middle" class="dim small">150</text><line class="grid" x1="632.0" y1="34" x2="632.0" y2="287"/><text x="632.0" y="28" text-anchor="middle" class="dim small">160</text><line class="grid" x1="668.0" y1="34" x2="668.0" y2="287"/><text x="668.0" y="28" text-anchor="middle" class="dim small">170</text><line class="grid" x1="704.0" y1="34" x2="704.0" y2="287"/><text x="704.0" y="28" text-anchor="middle" class="dim small">180</text><line class="grid" x1="740.0" y1="34" x2="740.0" y2="287"/><text x="740.0" y="28" text-anchor="middle" class="dim small">190</text><line class="grid" x1="56" y1="40" x2="740.0" y2="40"/><text x="46" y="54" text-anchor="end" class="bold">A</text><rect class="bar done" x="56.0" y="43" width="36.0" height="13" rx="2"/><line class="grid" x1="56" y1="59" x2="740.0" y2="59"/><text x="46" y="73" text-anchor="end" class="bold">B</text><rect class="bar done" x="92.0" y="62" width="108.0" height="13" rx="2"/><line class="grid" x1="56" y1="78" x2="740.0" y2="78"/><text x="46" y="92" text-anchor="end" class="bold">C</text><rect class="bar done" x="92.0" y="81" width="72.0" height="13" rx="2"/><line class="grid" x1="56" y1="97" x2="740.0" y2="97"/><text x="46" y="111" text-anchor="end" class="bold">H</text><rect class="bar done" x="200.0" y="100" width="180.0" height="13" rx="2"/><line class="grid" x1="56" y1="116" x2="740.0" y2="116"/><text x="46" y="130" text-anchor="end" class="bold">G</text><rect class="bar done" x="200.0" y="119" width="144.0" height="13" rx="2"/><line class="grid" x1="56" y1="135" x2="740.0" y2="135"/><text x="46" y="149" text-anchor="end" class="bold">I</text><rect class="bar done" x="344.0" y="138" width="108.0" height="13" rx="2"/><line class="grid" x1="56" y1="154" x2="740.0" y2="154"/><text x="46" y="168" text-anchor="end" class="bold">D</text><rect class="bar next" x="452.0" y="157" width="144.0" height="13" rx="2"/><line class="grid" x1="56" y1="173" x2="740.0" y2="173"/><text x="46" y="187" text-anchor="end" class="bold">J</text><rect class="bar next" x="452.0" y="176" width="144.0" height="13" rx="2"/><line class="grid" x1="56" y1="192" x2="740.0" y2="192"/><text x="46" y="206" text-anchor="end" class="bold">K</text><rect class="bar next" x="596.0" y="195" width="72.0" height="13" rx="2"/><line class="grid" x1="56" y1="211" x2="740.0" y2="211"/><text x="46" y="225" text-anchor="end" class="bold">E</text><rect class="bar next" x="668.0" y="214" width="36.0" height="13" rx="2"/><line class="grid" x1="56" y1="230" x2="740.0" y2="230"/><text x="46" y="244" text-anchor="end" class="bold">L</text><rect class="bar next" x="668.0" y="233" width="36.0" height="13" rx="2"/><line class="grid" x1="56" y1="249" x2="740.0" y2="249"/><text x="46" y="263" text-anchor="end" class="bold">M</text><rect class="bar next" x="452.0" y="252" width="108.0" height="13" rx="2"/><line class="grid" x1="56" y1="268" x2="740.0" y2="268"/><text x="46" y="282" text-anchor="end" class="bold">F</text><rect class="bar next" x="704.0" y="271" width="36.0" height="13" rx="2"/><line class="ln dash crit" x1="452.0" y1="22" x2="452.0" y2="295"/><text x="458.0" y="149" text-anchor="start" class="dim small">réel : 20 % fait</text><text x="452.0" y="309" text-anchor="middle" class="bold">Point d'étape : 110e unité de temps</text><rect class="bar done" x="56" y="300" width="14" height="9" rx="2"/><text x="76" y="308" text-anchor="start" class="dim small">à finir avant 110</text><rect class="bar next" x="176" y="300" width="14" height="9" rx="2"/><text x="196" y="308" text-anchor="start" class="dim small">commence à 110 ou après</text></svg></div>
+    <div class="example" style="margin-top:10px"><b>Lire le Gantt.</b> Chaque barre est une tâche. La ligne verticale est la date du point d'étape. À gauche, les tâches qui devraient être finies : A, B, C, G, H et I. À droite, D, J et M démarrent. I n'est faite qu'à 20 %, d'où le retard.</div>
+  </div>
+
+  <h3 class="deli-h" id="deli-5"><span class="n">5</span>Mini-quiz (facultatif)</h3>
+  <p class="deli-help">Huit questions sur ces notions, avec l'explication après chaque réponse. Tu peux sauter cette étape.</p>
+  <div class="quizcta"><button class="quizbtn" onclick="openQuiz('deli')">Faire le mini-quiz DELI →</button></div>
+  <p class="deli-skip">Pas envie ? Va directement au <a class="deli-link" href="#finalquiz">quiz final</a>.</p>
+</section>
+</div>
 
 <!-- ================= FINAL QUIZ SECTION ================= -->
 <div class="wrap">
@@ -1552,6 +1851,16 @@ const QUIZ_DATA = {
     {q:"Face à un manque de compétences IT internes, on privilégie généralement :", opts:["Une solution propriétaire plutôt qu'open source","Un développement 100% interne open source","L'absence de tout éditeur"], correct:0, exp:"La solution propriétaire offre plus de sécurisation et de support."},
     {q:"Le SIRH regroupe notamment :", opts:["La gestion de la paie, du recrutement et de la GPEC","Uniquement la comptabilité générale","Uniquement la gestion des stocks"], correct:0, exp:"Le SIRH couvre l'ensemble des processus RH de l'entreprise."}
   ],
+  deli: [
+    {q:"Dans la matrice de maturité digitale, quelle case décrit une entreprise dont la stratégie digitale est menée en parallèle de l'organisation ?", opts:["Digital Masters","Imitateurs","Conservateurs"], correct:2, exp:"Conservateurs : stratégie digitale en parallèle de l'organisation. Les Digital Masters ont une stratégie forte portée par les managers, les Imitateurs des projets sans vision commune."},
+    {q:"Pour rapprocher un SI ancien et monolithique d'un SI très performant, que vaut-il mieux faire ?", opts:["Faire migrer les clients vers le SI performant","Fusionner les deux SI en un seul","Corriger d'abord tous les défauts du SI ancien"], correct:0, exp:"Fusionner deux SI est très complexe, et corriger un SI que l'on va quitter ne sert à rien. On fait basculer les clients, comme Hello Bank! l'a fait avec Orange Bank."},
+    {q:"Quel est le chemin critique du projet SIRH d'Armor-Lux ?", opts:["A, C, D, E, F","A, B, G, I, J, K, puis E et L, puis F","A, B, H, D, E, F"], correct:1, exp:"Ces tâches ont une marge nulle. E et L sont en parallèle. Le projet dure 190 unités de temps."},
+    {q:"La tâche M dure 30 et commence au plus tôt à 110. Le projet doit finir à 190. Quelle est sa marge totale ?", opts:["0","80","50"], correct:2, exp:"Début au plus tard : 190 − 30 = 160. Marge : 160 − 110 = 50."},
+    {q:"À la 110e unité de temps, CPTP = 2 480 000 € et CPTE = 2 112 000 €. Que vaut l'écart sur délai ?", opts:["+18 000 €","−350 000 €","−368 000 €"], correct:2, exp:"Écart sur délai = CPTE − CPTP = 2 112 000 − 2 480 000 = −368 000 €. Le retard vient de la tâche I, faite à 20 % seulement."},
+    {q:"Pour installer un progiciel aux besoins standards, quelle méthode de projet est la plus adaptée ?", opts:["La méthode en cascade (cycle en V)","La méthode agile","Aucune méthode en particulier"], correct:0, exp:"Les besoins sont bien connus et un progiciel répond à des besoins standardisés. L'agile sert plutôt quand les besoins sont flous."},
+    {q:"Quelle clause permet de récupérer ses données et de reprendre la main à la fin du contrat avec une ESN ?", opts:["La clause de revalorisation des tarifs","La clause de réversibilité","La clause de garantie de qualité"], correct:1, exp:"La réversibilité organise la fin de la relation contractuelle."},
+    {q:"Que désigne la « SaaSpocalypse » ?", opts:["La remise en cause du modèle SaaS par l'IA, surtout l'IA agentique","La disparition des ERP en France","Une panne géante des services cloud"], correct:0, exp:"Le SaaS (logiciel via une plateforme partagée, payé à l'usage) est menacé par l'IA. Mais il n'y a pas de fatalité : certains éditeurs y gagnent."}
+  ],
   final: [
     {q:"La DSI ne doit jamais être placée :", opts:["Sous l'autorité d'une autre fonction métier","En soutien direct de la direction générale","Au même niveau que les autres fonctions métiers"], correct:0, exp:"Cela nuirait à sa transversalité indispensable."},
     {q:"Le modèle SAM de Venkatraman repose sur :", opts:["4 composantes à mettre en relation (stratégie firme, structures, stratégie SI, infrastructures)","2 composantes uniquement","Un unique indicateur financier"], correct:0, exp:"C'est le modèle central de l'alignement stratégique du SI."},
@@ -1635,6 +1944,32 @@ function nextQuestion(){
 document.getElementById('quizModal').addEventListener('click', function(e){
   if(e.target === this) closeQuiz();
 });
+</script>
+<script>
+/* PONT AVEC LE HUB : sommaire au survol et liens profonds */
+(function(){
+  function goTo(id, smooth){
+    var el=document.getElementById(id); if(!el) return false;
+    el.scrollIntoView({behavior: smooth?'smooth':'auto', block:'start'}); return true;
+  }
+  function buildToc(){
+    var chapters=[];
+    document.querySelectorAll('.chnav-btn').forEach(function(b){
+      var label=b.textContent.trim(); var m=label.match(/^(\d+)\s*·\s*(.*)$/);
+      chapters.push({id:b.dataset.target,n:m?parseInt(m[1],10):null,label:m?m[2]:label});
+    });
+    return {type:'toc',fiche:'MSIS1',title:'Management des SI',chapters:chapters};
+  }
+  function sendToc(){ if(window.parent&&window.parent!==window) window.parent.postMessage(buildToc(),'*'); }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d!=='object') return;
+    if(d.type==='getToc') sendToc();
+    if(d.type==='goto'&&d.target) goTo(d.target,true);
+  });
+  function fromHash(){ var h=decodeURIComponent((location.hash||'').replace('#','')); if(h) setTimeout(function(){goTo(h,false);},150); }
+  window.addEventListener('hashchange',fromHash);
+  window.addEventListener('load',function(){fromHash();sendToc();});
+})();
 </script>
 </body>
 </html>
