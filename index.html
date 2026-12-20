@@ -2244,7 +2244,7 @@ function loadPage(fileName,el,label){
         } catch(e) {}
         if (pendingScroll && pendingScroll.file === fileName) {
             const id = pendingScroll.id; pendingScroll = null;
-            setTimeout(() => scrollFicheTo(id), 500);
+            setTimeout(() => scrollFicheTo(id), 600);
         }
     };
     frame.src=fileName;
@@ -2944,15 +2944,33 @@ async function loadChaptersFor(file) {
 function loadAllChapters() { Object.keys(CHAP_FILES).forEach(loadChaptersFor); }
 
 function scrollFicheTo(id) {
+    // Saut direct (pas de défilement doux) : les fiches sont très longues.
     const frame = document.getElementById('content-frame');
-    try {
-        const doc = frame.contentDocument;
-        const btn = doc && doc.querySelector('[data-target="' + id + '"]');
-        if (btn) { btn.click(); return; }
-        const el = doc && doc.getElementById(id);
-        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    } catch(e) {}
-    try { frame.contentWindow.postMessage({ type: 'scroll-to', id }, '*'); } catch(e) {}
+    let doc = null, win = null;
+    try { doc = frame.contentDocument; win = frame.contentWindow; } catch(e) {}
+    const el = doc && doc.getElementById(id);
+    if (!el) {
+        try { frame.contentWindow.postMessage({ type: 'scroll-to', id }, '*'); } catch(e) {}
+        return;
+    }
+    const jump = () => {
+        let offset = 84;
+        try {
+            const m = parseFloat(win.getComputedStyle(el).scrollMarginTop);
+            if (!isNaN(m) && m > 0) offset = m;
+        } catch(e) {}
+        const y = el.getBoundingClientRect().top + win.scrollY - offset;
+        win.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+        return Math.abs(el.getBoundingClientRect().top - offset);
+    };
+    jump();
+    // Les images et polices peuvent décaler la page : on recale deux fois.
+    [350, 1000].forEach(t => setTimeout(() => {
+        try {
+            const off = Math.abs(el.getBoundingClientRect().top - 84);
+            if (off > 6) jump();
+        } catch(e) {}
+    }, t));
 }
 
 function goToChapter(file, id) {
