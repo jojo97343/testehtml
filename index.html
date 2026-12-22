@@ -1084,6 +1084,28 @@
             box-shadow: 0 20px 50px rgba(0,0,0,.45);
         }
         #chap-flyout.open { display: flex; }
+        #chap-sub {
+            position: fixed; z-index: 9001; width: 360px; max-height: calc(100vh - 32px);
+            display: none; flex-direction: column;
+            background: var(--bg2); border: 1px solid rgba(6,214,214,.35);
+            border-radius: 14px; padding: 14px 8px 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.45);
+        }
+        #chap-sub.open { display: flex; }
+        #chap-sub .cf-head { padding: 0 10px 10px; }
+        #chap-sub .cf-kicker { font-size: .58rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+        #chap-sub .cf-title { font-size: .9rem; font-weight: 700; color: var(--white); margin-top: 2px; }
+        #chap-sub .cf-list { overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 2px; }
+        #chap-sub .cf-item {
+            display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: transparent;
+            color: var(--text); font: inherit; font-size: .78rem; font-weight: 500;
+            padding: 8px 12px; border-radius: 9px; cursor: pointer; min-height: 38px;
+        }
+        #chap-sub .cf-item:hover, #chap-sub .cf-item:focus-visible { background: var(--bg3); color: var(--white); outline: none; }
+        #chap-sub .cf-label { flex: 1; min-width: 0; }
+        #chap-sub .cf-tag { flex: 0 0 auto; font-size: .62rem; font-weight: 700; color: var(--muted); max-width: 120px; text-align: right; }
+        @media (hover: none), (max-width: 768px) { #chap-sub { display: none !important; } }
+        #chap-flyout .cf-item.has-sub::after { content: '›'; color: var(--muted); margin-left: 4px; }
         #chap-flyout .cf-head { padding: 0 10px 10px; }
         #chap-flyout .cf-kicker { font-size: .58rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
         #chap-flyout .cf-title { font-size: .95rem; font-weight: 700; color: var(--white); margin-top: 2px; }
@@ -2243,8 +2265,8 @@ function loadPage(fileName,el,label){
             frame.contentWindow.postMessage({ type: 'theme', theme }, '*');
         } catch(e) {}
         if (pendingScroll && pendingScroll.file === fileName) {
-            const id = pendingScroll.id; pendingScroll = null;
-            setTimeout(() => scrollFicheTo(id), 600);
+            const id = pendingScroll.id, nt = pendingScroll.notion; pendingScroll = null;
+            setTimeout(() => scrollFicheTo(id, nt), 600);
         }
     };
     frame.src=fileName;
@@ -2913,7 +2935,7 @@ const CHAP_FILES = {
     'CGS1.html': 'Contrôle de gestion',
     'ANGS1.html': 'Anglais des affaires'
 };
-const CHAP_CACHE_KEY = 'hub_chapters_cache_v2';
+const CHAP_CACHE_KEY = 'hub_chapters_cache_v3';
 let chapData = {};
 let pendingScroll = null;
 let chapHideTimer = null;
@@ -2933,7 +2955,11 @@ async function loadChaptersFor(file) {
                 const yrs = [...bar.querySelectorAll('.yr')].map(y => ({ y: y.textContent.trim(), hit: y.classList.contains('hit') }));
                 if (yrs.length) freq = { hit: yrs.filter(y => y.hit).length, total: yrs.length, years: yrs };
             }
-            return { id, label: b.textContent.replace(/\s+/g, ' ').trim(), freq };
+            const notions = sec ? [...sec.querySelectorAll('.card-head h3')].map((h, i) => {
+                const tag = h.closest('.card-head').querySelector('.tag');
+                return { i, label: h.textContent.replace(/\s+/g, ' ').trim(), tag: tag ? tag.textContent.replace(/\s+/g, ' ').trim() : '' };
+            }).filter(n => n.label) : [];
+            return { id, label: b.textContent.replace(/\s+/g, ' ').trim(), freq, notions };
         }).filter(c => c.id && c.label);
         if (list.length) {
             chapData[file] = list;
@@ -2943,12 +2969,20 @@ async function loadChaptersFor(file) {
 }
 function loadAllChapters() { Object.keys(CHAP_FILES).forEach(loadChaptersFor); }
 
-function scrollFicheTo(id) {
+function scrollFicheTo(id, notion) {
     // Saut direct (pas de défilement doux) : les fiches sont très longues.
     const frame = document.getElementById('content-frame');
     let doc = null, win = null;
     try { doc = frame.contentDocument; win = frame.contentWindow; } catch(e) {}
-    const el = doc && doc.getElementById(id);
+    let el = doc && doc.getElementById(id);
+    let target = el;
+    if (el && notion) {
+        const norm = t => t.replace(/\s+/g, ' ').trim();
+        const hs = [...el.querySelectorAll('.card-head h3')];
+        let h = hs[notion.i];
+        if (!h || norm(h.textContent) !== notion.label) h = hs.find(x => norm(x.textContent) === notion.label);
+        if (h) target = h.closest('.card') || h;
+    }
     if (!el) {
         try { frame.contentWindow.postMessage({ type: 'scroll-to', id }, '*'); } catch(e) {}
         return;
@@ -2956,28 +2990,35 @@ function scrollFicheTo(id) {
     const jump = () => {
         let offset = 84;
         try {
-            const m = parseFloat(win.getComputedStyle(el).scrollMarginTop);
+            const m = parseFloat(win.getComputedStyle(target).scrollMarginTop);
             if (!isNaN(m) && m > 0) offset = m;
         } catch(e) {}
-        const y = el.getBoundingClientRect().top + win.scrollY - offset;
+        const y = target.getBoundingClientRect().top + win.scrollY - offset;
         win.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
-        return Math.abs(el.getBoundingClientRect().top - offset);
+        return Math.abs(target.getBoundingClientRect().top - offset);
     };
     jump();
+    if (notion && target !== el) {
+        try {
+            target.style.transition = 'box-shadow .3s';
+            target.style.boxShadow = '0 0 0 3px rgba(139,92,246,.6)';
+            setTimeout(() => { target.style.boxShadow = ''; }, 2000);
+        } catch(e) {}
+    }
     // Les images et polices peuvent décaler la page : on recale deux fois.
     [350, 1000].forEach(t => setTimeout(() => {
         try {
-            const off = Math.abs(el.getBoundingClientRect().top - 84);
+            const off = Math.abs(target.getBoundingClientRect().top - 84);
             if (off > 6) jump();
         } catch(e) {}
     }, t));
 }
 
-function goToChapter(file, id) {
+function goToChapter(file, id, notion) {
     hideChapFlyout(true);
     const item = [...document.querySelectorAll('.menu-item')].find(i => (i.getAttribute('onclick') || '').includes("'" + file + "'"));
-    if (currentFile === file) { scrollFicheTo(id); return; }
-    pendingScroll = { file, id };
+    if (currentFile === file) { scrollFicheTo(id, notion); return; }
+    pendingScroll = { file, id, notion };
     loadPage(file, item, CHAP_FILES[file]);
 }
 
@@ -2998,7 +3039,7 @@ function showChapFlyout(item, file) {
     } else {
         list.forEach(c => {
             const b = document.createElement('button');
-            b.type = 'button'; b.className = 'cf-item'; b.setAttribute('role', 'menuitem');
+            b.type = 'button'; b.className = 'cf-item' + (c.notions && c.notions.length ? ' has-sub' : ''); b.setAttribute('role', 'menuitem');
             const lab = document.createElement('span'); lab.className = 'cf-label'; lab.textContent = c.label;
             b.appendChild(lab);
             if (c.freq) {
@@ -3014,6 +3055,7 @@ function showChapFlyout(item, file) {
                 b.appendChild(f);
             }
             b.addEventListener('click', () => goToChapter(file, c.id));
+            b.addEventListener('mouseenter', () => scheduleSub(file, c, b));
             box.appendChild(b);
         });
     }
@@ -3033,8 +3075,41 @@ function showChapFlyout(item, file) {
 function hideChapFlyout(now) {
     clearTimeout(chapHideTimer);
     const fly = document.getElementById('chap-flyout');
-    if (now) { fly.classList.remove('open'); return; }
-    chapHideTimer = setTimeout(() => fly.classList.remove('open'), 220);
+    if (now) { fly.classList.remove('open'); hideSub(); return; }
+    chapHideTimer = setTimeout(() => { fly.classList.remove('open'); hideSub(); }, 220);
+}
+let subTimer = null;
+function hideSub() { clearTimeout(subTimer); document.getElementById('chap-sub').classList.remove('open'); }
+function scheduleSub(file, c, btn) {
+    clearTimeout(subTimer);
+    if (!c.notions || !c.notions.length) { hideSub(); return; }
+    subTimer = setTimeout(() => showSub(file, c, btn), 110);
+}
+function showSub(file, c, btn) {
+    const sub = document.getElementById('chap-sub');
+    const fly = document.getElementById('chap-flyout');
+    if (!fly.classList.contains('open')) return;
+    sub.innerHTML = '';
+    const head = document.createElement('div'); head.className = 'cf-head';
+    const k = document.createElement('div'); k.className = 'cf-kicker'; k.textContent = 'Notions du chapitre';
+    const t = document.createElement('div'); t.className = 'cf-title'; t.textContent = c.label;
+    head.appendChild(k); head.appendChild(t); sub.appendChild(head);
+    const box = document.createElement('div'); box.className = 'cf-list';
+    c.notions.forEach(n => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'cf-item'; b.setAttribute('role', 'menuitem');
+        const lab = document.createElement('span'); lab.className = 'cf-label'; lab.textContent = n.label;
+        b.appendChild(lab);
+        if (n.tag) { const tg = document.createElement('span'); tg.className = 'cf-tag'; tg.textContent = n.tag; b.appendChild(tg); }
+        b.addEventListener('click', () => goToChapter(file, c.id, n));
+        box.appendChild(b);
+    });
+    sub.appendChild(box);
+    const fr = fly.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    sub.classList.add('open');
+    const h = sub.offsetHeight;
+    sub.style.left = (fr.right + 6) + 'px';
+    sub.style.top = Math.max(16, Math.min(br.top - 14, window.innerHeight - h - 16)) + 'px';
 }
 function initChapFlyout() {
     document.querySelectorAll('.menu-item').forEach(item => {
@@ -3047,6 +3122,9 @@ function initChapFlyout() {
     const fly = document.getElementById('chap-flyout');
     fly.addEventListener('mouseenter', () => clearTimeout(chapHideTimer));
     fly.addEventListener('mouseleave', () => hideChapFlyout(false));
+    const sub = document.getElementById('chap-sub');
+    sub.addEventListener('mouseenter', () => { clearTimeout(chapHideTimer); clearTimeout(subTimer); });
+    sub.addEventListener('mouseleave', () => hideChapFlyout(false));
     loadAllChapters();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChapFlyout);
@@ -3187,5 +3265,6 @@ else initChapFlyout();
 
 
     <div id="chap-flyout" role="menu" aria-label="Sommaire de la fiche"></div>
+    <div id="chap-sub" role="menu" aria-label="Notions du chapitre"></div>
 </body>
 </html>
