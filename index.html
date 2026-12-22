@@ -1084,12 +1084,6 @@
             box-shadow: 0 20px 50px rgba(0,0,0,.45);
         }
         #chap-flyout.open { display: flex; }
-        .cf-views { display: flex; gap: 6px; padding: 0 10px 10px; }
-        .cf-view { flex: 1; border: 1px solid var(--border, rgba(255,255,255,.12)); background: var(--bg3); color: var(--white);
-            font: inherit; font-size: .74rem; font-weight: 700; padding: 8px 6px; border-radius: 9px; cursor: pointer; }
-        .cf-view:hover { border-color: rgba(6,214,214,.5); }
-        .btn-topbar-txt { width: auto !important; padding: 0 11px !important; gap: 5px; font-size: .74rem; font-weight: 700; white-space: nowrap; }
-        @media (max-width: 560px) { .btn-topbar-txt span { display: none; } .btn-topbar-txt { padding: 0 9px !important; } }
         #chap-sub {
             position: fixed; z-index: 9001; width: 360px; max-height: calc(100vh - 32px);
             display: none; flex-direction: column;
@@ -1267,8 +1261,6 @@
 
 
             <div class="topbar-actions">
-                <button class="btn-topbar btn-topbar-txt" id="btn-view-ess" onclick="openFicheView(currentFile,'essentiel')" style="display:none" title="L'essentiel : formules et définitions les plus tombées">⭐ <span>Essentiel</span></button>
-                <button class="btn-topbar btn-topbar-txt" id="btn-view-pie" onclick="openFicheView(currentFile,'pieges')" style="display:none" title="Pièges et erreurs fréquentes">⚠️ <span>Pièges</span></button>
                 <button class="btn-topbar" id="btn-home" onclick="goHome()" style="display:none" title="Accueil">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
@@ -2246,11 +2238,10 @@ function enterHub(prenom, isAdmin) {
 
 
 let currentFile=null;
-let currentView=null;
 let currentPrenom=null;
 
-function loadPage(fileName,el,label,srcdoc){
-    currentFile=fileName; currentView=null;
+function loadPage(fileName,el,label){
+    currentFile=fileName;
     document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
     if(el)el.classList.add('active');
     else document.querySelectorAll('.menu-item').forEach(item=>{if((item.getAttribute('onclick')||'').includes(`'${fileName}'`))item.classList.add('active');});
@@ -2278,14 +2269,12 @@ function loadPage(fileName,el,label,srcdoc){
             setTimeout(() => scrollFicheTo(id, nt), 600);
         }
     };
-    if(srcdoc!=null){frame.srcdoc=srcdoc;}else{frame.removeAttribute('srcdoc');frame.src=fileName;}
-    syncViewBtns();
+    frame.src=fileName;
 }
 
 let adminRefreshInterval = null;
 
 function openAdmin(){
-    syncViewBtns(true);
     document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
     document.getElementById('admin-menu-item').classList.add('active');
     document.getElementById('welcome').classList.add('hidden');
@@ -2301,7 +2290,7 @@ function openAdmin(){
 }
 
 function goHome(){
-    currentFile=null; currentView=null; syncViewBtns();
+    currentFile=null;
     if(adminRefreshInterval){ clearInterval(adminRefreshInterval); adminRefreshInterval=null; }
     document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));
     document.getElementById('iframe-wrapper').classList.remove('visible');
@@ -2311,7 +2300,7 @@ function goHome(){
     document.getElementById('btn-home').style.display='none';
 }
 
-function reloadFrame(){if(!currentFile)return;const loader=document.getElementById('loader');loader.className='loader loading';const frame=document.getElementById('content-frame');frame.onload=()=>{loader.className='loader done';setTimeout(()=>loader.className='loader',600);};currentView=null;frame.removeAttribute('srcdoc');frame.src=currentFile;syncViewBtns();}
+function reloadFrame(){if(!currentFile)return;const loader=document.getElementById('loader');loader.className='loader loading';const frame=document.getElementById('content-frame');frame.onload=()=>{loader.className='loader done';setTimeout(()=>loader.className='loader',600);};frame.src=currentFile;}
 function openFullscreen(){const frame=document.getElementById('content-frame');if(frame.requestFullscreen)frame.requestFullscreen();}
 
 let allCodes = [];
@@ -3028,7 +3017,7 @@ function scrollFicheTo(id, notion) {
 function goToChapter(file, id, notion) {
     hideChapFlyout(true);
     const item = [...document.querySelectorAll('.menu-item')].find(i => (i.getAttribute('onclick') || '').includes("'" + file + "'"));
-    if (currentFile === file && !currentView) { scrollFicheTo(id, notion); return; }
+    if (currentFile === file) { scrollFicheTo(id, notion); return; }
     pendingScroll = { file, id, notion };
     loadPage(file, item, CHAP_FILES[file]);
 }
@@ -3043,14 +3032,6 @@ function showChapFlyout(item, file) {
     const k = document.createElement('div'); k.className = 'cf-kicker'; k.textContent = 'Sommaire de la fiche';
     const t = document.createElement('div'); t.className = 'cf-title'; t.textContent = CHAP_FILES[file];
     head.appendChild(k); head.appendChild(t); fly.appendChild(head);
-    const views = document.createElement('div'); views.className = 'cf-views';
-    [['essentiel', '⭐ L\'essentiel'], ['pieges', '⚠️ Pièges']].forEach(([k, l]) => {
-        const vb = document.createElement('button'); vb.type = 'button'; vb.className = 'cf-view'; vb.textContent = l;
-        vb.addEventListener('click', () => openFicheView(file, k));
-        vb.addEventListener('mouseenter', hideSub);
-        views.appendChild(vb);
-    });
-    fly.appendChild(views);
     const box = document.createElement('div'); box.className = 'cf-list';
     if (!list.length) {
         const e = document.createElement('div'); e.className = 'cf-empty'; e.textContent = 'Sommaire indisponible pour le moment.';
@@ -3148,116 +3129,6 @@ function initChapFlyout() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChapFlyout);
 else initChapFlyout();
-
-/* ── VUES GÉNÉRÉES : L'ESSENTIEL et PIÈGES ──
-   Construites à partir de la fiche elle-même (rien à maintenir dans les fiches). */
-function syncViewBtns(forceHide) {
-    const on = !forceHide && currentFile && CHAP_FILES[currentFile];
-    ['btn-view-ess', 'btn-view-pie'].forEach(id => { const b = document.getElementById(id); if (b) b.style.display = on ? '' : 'none'; });
-}
-function _short(el, max) {
-    const txt = el.textContent.replace(/\s+/g, ' ').trim();
-    if (txt.length <= max) return el.innerHTML;
-    const cut = txt.slice(0, max);
-    const i = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf(' ; '));
-    return (i > 80 ? cut.slice(0, i + 1) : cut.replace(/\s\S*$/, '') + '…').replace(/</g, '&lt;');
-}
-function _esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-function essentielBody(doc) {
-    let n = 0, out = '';
-    doc.querySelectorAll('section.chapter').forEach(sec => {
-        if (sec.id === 'finalquiz') return;
-        const cards = [...sec.querySelectorAll('.card')].filter(c => c.querySelector('.card-head .tag.hot'));
-        if (!cards.length) return;
-        const head = sec.querySelector('.chapter-head');
-        out += '<section class="chapter" style="display:block;opacity:1;transform:none"><div class="chapter-head">' + (head ? head.innerHTML : '') + '</div><div class="notions">';
-        cards.forEach(c => {
-            n++;
-            const hd = c.querySelector('.card-head');
-            const p = [...c.querySelectorAll('p')].find(x => !x.closest('.formula') && x.textContent.trim().length > 30);
-            const fm = [...c.querySelectorAll('.formula')];
-            out += '<div class="card"><div class="card-head">' + hd.innerHTML + '</div>' + (p ? '<p>' + _short(p, 300) + '</p>' : '') + fm.map(f => f.outerHTML).join('') + '</div>';
-        });
-        out += '</div></section>';
-    });
-    return { n, html: out };
-}
-function piegesBody(doc, raw) {
-    const KW = /pi[èe]ge|erreurs? (fr[ée]quentes?|classiques?|courantes?|typiques?)|confondre|confondu|incohérence|points? perdus?|attention (à|aux)|ne pas (oublier|utiliser|mélanger)/i;
-    const SKIP = /jamais (testé|tombé|redemandé)|n'a jamais/i;
-    const seen = new Set(); let n = 0, out = '';
-    const add = (arr, t, html) => {
-        const k = t.replace(/\W+/g, '').slice(0, 80).toLowerCase();
-        if (!k || seen.has(k)) return; seen.add(k); arr.push({ t, html }); };
-    const groups = [];
-    doc.querySelectorAll('section.chapter').forEach(sec => {
-        if (sec.id === 'finalquiz') return;
-        const h2 = sec.querySelector('.chapter-head h2');
-        const isPieges = /pi[èe]ges/i.test(h2 ? h2.textContent : '');
-        if (sec.id === 'potentiel' && !isPieges) return;
-        const items = [];
-        sec.querySelectorAll('.card').forEach(c => {
-            const hd = c.querySelector('.card-head h3'); const title = hd ? hd.textContent.replace(/\s+/g, ' ').trim() : '';
-            const tag = c.querySelector('.card-head .tag'); const tagTxt = tag ? tag.textContent : '';
-            if (isPieges || /pi[èe]ge/i.test(tagTxt)) {
-                const p = [...c.querySelectorAll('p')].find(x => x.textContent.trim().length > 30);
-                if (p) add(items, title, '<p>' + _short(p, 360) + '</p>');
-            }
-            if (/erreurs? fr[ée]quentes?|pi[èe]ges/i.test(title)) {
-                c.querySelectorAll('li, p').forEach(li => { if (li.querySelector('li,p')) return; if (li.textContent.trim().length > 20) add(items, title, '<p>' + li.innerHTML + '</p>'); });
-                return;
-            }
-            c.querySelectorAll('p, li, small, div').forEach(el => {
-                if (el.querySelector('p,li,div,ul,table') || el.closest('.formula')) return;
-                const t = el.textContent.replace(/\s+/g, ' ').trim();
-                if (t.length < 25 || t.length > 420 || SKIP.test(t) || !KW.test(t)) return;
-                if (el.closest('.card-head')) return;
-                add(items, t, '<p>' + el.innerHTML + '</p>');
-                items[items.length - 1].title = title;
-            });
-        });
-        if (items.length) groups.push({ head: h2 ? h2.textContent.trim() : '', num: (sec.querySelector('.chapter-num') || {}).textContent || '', items });
-    });
-    const quiz = [];
-    (raw.match(/exp\s*:\s*"((?:Erreur|Piège)[^"]*)"/g) || []).forEach(m => {
-        const t = m.replace(/^exp\s*:\s*"/, '').replace(/"$/, '');
-        add(quiz, t, '<p>' + _esc(t) + '</p>');
-    });
-    if (quiz.length) groups.push({ head: 'Relevées dans les quiz', num: '', items: quiz });
-    groups.forEach(g => {
-        out += '<section class="chapter" style="display:block;opacity:1;transform:none"><div class="chapter-head"><span class="chapter-num">' + _esc(g.num) + '</span><h2>' + _esc(g.head) + '</h2></div><div class="notions">';
-        const byTitle = new Map();
-        g.items.forEach(it => { const k = it.title || 'À retenir'; byTitle.set(k, (byTitle.get(k) || '') + it.html); });
-        byTitle.forEach((html, k) => {
-            n++;
-            out += '<div class="card"><div class="card-head"><h3>' + _esc(k) + '</h3><span class="tag watch">⚠️ Piège</span></div>' + html + '</div>';
-        });
-        out += '</div></section>';
-    });
-    return { n, html: out };
-}
-async function openFicheView(file, kind) {
-    if (!file || !CHAP_FILES[file]) return;
-    hideChapFlyout(true);
-    const item = [...document.querySelectorAll('.menu-item')].find(i => (i.getAttribute('onclick') || '').includes("'" + file + "'"));
-    let raw = '';
-    try { const r = await fetch(file, { cache: 'no-cache' }); raw = await r.text(); } catch (e) { alert('Fiche indisponible pour le moment.'); return; }
-    const doc = new DOMParser().parseFromString(raw, 'text/html');
-    const styles = [...doc.querySelectorAll('head style, head link[rel="stylesheet"]')].map(x => x.outerHTML).join('\n');
-    const r = kind === 'essentiel' ? essentielBody(doc) : piegesBody(doc, raw);
-    const title = kind === 'essentiel' ? '⭐ L\'essentiel · ' + CHAP_FILES[file] : '⚠️ Pièges et erreurs fréquentes · ' + CHAP_FILES[file];
-    const sub = kind === 'essentiel'
-        ? r.n + ' notions parmi les plus tombées aux annales. Formules et définitions à connaître par cœur, sans le reste.'
-        : r.n + ' pièges et erreurs relevés dans la fiche : ce sont eux qui font perdre des points en examen.';
-    const empty = r.n ? '' : '<p style="padding:30px 0;color:#8a93a6">Rien à afficher pour le moment dans cette fiche.</p>';
-    const light = (localStorage.getItem(THEME_KEY) || 'dark') === 'light';
-    const html = '<!DOCTYPE html><html lang="fr" data-theme="' + (light ? 'light' : 'dark') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + styles +
-        '<style>.chapter{display:block!important;opacity:1!important;transform:none!important}.vw-top{max-width:1100px;margin:0 auto;padding:28px 24px 4px}.vw-top h1{font-size:1.5rem;margin:0 0 6px}.vw-top p{margin:0;opacity:.7;font-size:.9rem}</style></head><body class="' + (light ? 'light-theme' : '') + '">' +
-        '<div class="vw-top"><h1>' + title + '</h1><p>' + sub + '</p></div><div class="wrap">' + r.html + empty + '</div>' +
-        '<script>window.addEventListener("message",function(e){if(e.data&&e.data.type==="theme"){document.body.classList.toggle("light-theme",e.data.theme==="light");document.documentElement.setAttribute("data-theme",e.data.theme==="light"?"light":"dark")}});<\/script></body></html>';
-    loadPage(file, item, CHAP_FILES[file] + ' › ' + (kind === 'essentiel' ? 'Essentiel' : 'Pièges'), html);
-    currentView = kind;
-}
 </script>
 
 <!-- ── ONBOARDING ── -->
